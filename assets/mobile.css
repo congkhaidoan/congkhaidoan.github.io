@@ -1,0 +1,49 @@
+/* =====================================================================
+   Tối ưu xem trên điện thoại (12/12/2026)
+   File riêng, nạp SAU style.css. Chỉ có hiệu lực khi màn hình ≤ 900px,
+   nên giao diện desktop không đổi. Không đụng card "Dự án tiếp theo" (.z-next).
+   ===================================================================== */
+
+@media (max-width:900px){
+  /* Lề an toàn cho iPhone có tai thỏ khi xoay ngang */
+  .shell,.case3{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+
+  /* Vùng chạm tối thiểu 44px (Apple HIG / WCAG 2.5.5) */
+  .menu a,.case3 .menu a{min-height:44px}
+  .menu ul{gap:0 20px}
+  .case3 .menu ul{gap:0 14px}
+  .contact{gap:0 16px}
+  .contact a{min-height:44px}
+  .btn-back{min-width:44px;min-height:44px}
+  .back,.cv-pick .back,.note a,.tl-item li a,.b-card small a{display:inline-flex;align-items:center;min-height:44px}
+  .seg button{min-height:44px}
+  /* Link nằm giữa dòng chữ nhỏ: nới vùng chạm mà không làm xô dòng */
+  .b-big small a{display:inline-block;padding:14px 0;margin:-14px 0}
+  .btn{min-height:44px}
+
+  /* Chữ nội dung 16px như bản Figma (Body/Extra), dễ đọc trên điện thoại */
+  .profile .bio,
+  .tl-item li,
+  .b-card p,.b-callout p,.b-ol li,.z-sec>p:not(.b-note){font-size:16px;line-height:24px}
+  .badge{height:24px;font-size:13px}
+
+  /* Chữ quá nhỏ (11px) nâng lên 12–13px */
+  .c-fig figcaption{font-size:13px;line-height:18px}
+  .b-fig figcaption{font-size:13px;line-height:18px}
+
+  /* Thanh menu trên cùng trang dự án dính trên đầu: chừa chỗ khi nhảy tới mục */
+  .case3 [id]{scroll-margin-top:84px}
+
+  /* Hồ sơ ở đầu trang gọn hơn để thấy nội dung sớm hơn */
+  .side{gap:24px;padding-bottom:24px}
+}
+
+@media (max-width:520px){
+  .display{font-size:36px;line-height:42px;letter-spacing:-1.4px}
+  .case3 .menu a{font-size:14px}
+}
+
+/* Màn cảm ứng: bỏ hiệu ứng hover bị "dính" sau khi chạm */
+@media (hover:none){
+  .b-card:hover,.b-qs li:hover,.b-stat:hover{border-color:var(--border-light);box-shadow:var(--card-sh)}
+}
