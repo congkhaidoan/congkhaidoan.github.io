@@ -40,5 +40,6 @@ var side=document.querySelector('.side'),box=side.querySelector('.proj-info');if
 function show(k){var d=D[k];box.querySelector('[data-f=name]').textContent=d[0];box.querySelector('[data-f=year]').textContent=d[1];box.querySelector('[data-f=role]').textContent=d[2];box.querySelector('[data-f=badges]').innerHTML=d[3].map(function(x){return '<span class="badge">'+x+'</span>'}).join('');side.classList.add('show-proj')}
 document.querySelectorAll('.card[data-p]').forEach(function(c){c.addEventListener('mouseenter',function(){show(c.dataset.p)});c.addEventListener('focus',function(){show(c.dataset.p)});c.addEventListener('mouseleave',function(){side.classList.remove('show-proj')});c.addEventListener('blur',function(){side.classList.remove('show-proj')})});})();
 </script>
+<script src="assets/menu.js" defer></script>
 </body>
 </html>

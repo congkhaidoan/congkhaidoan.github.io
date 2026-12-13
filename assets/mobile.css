@@ -47,3 +47,31 @@
 @media (hover:none){
   .b-card:hover,.b-qs li:hover,.b-stat:hover{border-color:var(--border-light);box-shadow:var(--card-sh)}
 }
+
+/* ===== Menu hamburger (13/12/2026) ===== */
+.menu-toggle{display:none}
+@media (max-width:900px){
+  html.js .menu-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 14px 0 12px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);font:500 15px/20px var(--font);cursor:pointer;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
+  html.js .menu-toggle:active{background:var(--bg-subtle)}
+  html.js .menu-toggle svg{width:22px;height:22px;flex:none}
+  html.js .menu-toggle path{transform-origin:12px 12px;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
+  html.js .menu.open .menu-toggle .l1{transform:translateY(5px) rotate(45deg)}
+  html.js .menu.open .menu-toggle .l2{opacity:0}
+  html.js .menu.open .menu-toggle .l3{transform:translateY(-5px) rotate(-45deg)}
+  html.js .menu-cur{text-transform:uppercase;letter-spacing:.2px;font-size:14px}
+  /* Trang dự án: chỉ icon (đã có nút Quay lại bên cạnh) */
+  html.js .case3 .menu-cur{display:none}
+  html.js .case3 .menu-toggle{padding:0;justify-content:center;width:44px}
+  html.js .menu{z-index:20;background:var(--bg-canvas);padding:8px 0}
+  html.js .case3 .menu{padding:0;position:relative}
+  html.js .menu ul{display:none;position:absolute;top:100%;left:0;right:0;margin-top:4px;flex-direction:column;gap:0;padding:8px;background:var(--bg-surface);border:1px solid var(--border-light);border-radius:var(--r-l);box-shadow:var(--shadow-2)}
+  html.js .case3 .menu ul{left:auto;right:0;min-width:220px}
+  html.js .menu.open ul{display:flex}
+  html.js .menu ul li{display:block}
+  html.js .menu ul a,html.js .case3 .menu ul a{display:flex;width:100%;min-height:48px;padding:0 12px;border-radius:var(--r-m);font-size:20px;line-height:28px}
+  html.js .menu ul a:active{background:var(--bg-subtle)}
+  html.js .menu ul a svg,html.js .case3 .menu ul a svg{display:none!important}
+  html.js .menu ul a[aria-current=page]{background:var(--accent-subtle);color:var(--accent-strongest)}
+  .menu{position:sticky;top:0}
+}
+@media (prefers-reduced-motion:reduce){html.js .menu-toggle,html.js .menu-toggle path{transition:none}}
