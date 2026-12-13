@@ -4,144 +4,206 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>BlueChain | Case study | Đoàn Công Khải</title>
-<meta name="description" content="BlueChain: app giúp người trẻ Việt Nam giữ kỷ luật với mục tiêu dài hạn. Case study Product Design cá nhân: phỏng vấn, insight, How Might We, persona, journey map, giải pháp và bản demo tương tác.">
+<meta name="description" content="BlueChain: app giúp người trẻ Việt Nam giữ kỷ luật với mục tiêu. Case study Product Design: nghiên cứu người dùng, insight, How Might We, giải pháp, triển khai giao diện, usability test và bản demo tương tác.">
 <meta property="og:title" content="BlueChain | Case study | Đoàn Công Khải">
-<meta property="og:description" content="BlueChain: app giúp người trẻ Việt Nam giữ kỷ luật với mục tiêu dài hạn. Case study Product Design cá nhân: phỏng vấn, insight, How Might We, persona, journey map, giải pháp và bản demo tương tác.">
-<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/bc-s01-bia.webp">
+<meta property="og:description" content="BlueChain: app giúp người trẻ Việt Nam giữ kỷ luật với mục tiêu. Case study Product Design: nghiên cứu người dùng, insight, How Might We, giải pháp, triển khai giao diện, usability test và bản demo tương tác.">
+<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/bc3-insight.webp">
 <link rel="canonical" href="https://congkhaidoan.github.io/du-an/bluechain.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/mobile.css">
 </head>
-<body class="bc2">
+<body class="bc2 bc3">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <div class="case3">
 <aside>
 <a class="btn btn-tertiary btn-back" href="../index.html"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Dự án</span></a>
 <nav class="menu" aria-label="Menu chính"><p class="cap">Menu</p><ul><li><a href="../index.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>Dự án</a></li><li><a href="../about.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>Về tôi</a></li><li><a href="../playground.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>Hoạt động</a></li></ul></nav>
-<nav class="b-toc" aria-label="Mục lục case study"><p class="cap">Trong trang này</p><ol><li><a href="#tong-quan"><span>01</span>Tổng quan</a></li><li><a href="#thuc-trang"><span>02</span>Thực trạng</a></li><li><a href="#nghien-cuu"><span>03</span>Nghiên cứu</a></li><li><a href="#insight"><span>04</span>Insight và HMW</a></li><li><a href="#persona"><span>05</span>Persona và hành trình</a></li><li><a href="#doi-thu"><span>06</span>Đối thủ</a></li><li><a href="#y-tuong"><span>07</span>Ý tưởng</a></li><li><a href="#giai-phap"><span>08</span>Giải pháp</a></li><li><a href="#quyet-dinh"><span>09</span>Quyết định</a></li><li><a href="#thi-giac"><span>10</span>Ngôn ngữ thị giác</a></li><li><a href="#kiem-thu"><span>11</span>Kiểm thử</a></li></ol></nav>
+<nav class="b-toc" aria-label="Mục lục case study"><p class="cap">Trong trang này</p><ol><li><a href="#tong-quan"><span>–</span>Tổng quan</a></li><li><a href="#nghien-cuu"><span>01</span>Nghiên cứu người dùng &amp; vấn đề</a></li><li><a href="#giai-phap"><span>02</span>Lựa chọn giải pháp và phát triển</a></li><li><a href="#giao-dien"><span>03</span>Triển khai giao diện</a></li><li><a href="#testing"><span>04</span>Testing và cải tiến</a></li><li><a href="#demo"><span>05</span>Demo</a></li></ol></nav>
 </aside>
 <main id="main">
-<div class="z">
-<header class="z-head">
-  <span class="badge-m">Product Design | Dự án cá nhân</span>
-  <h1 class="z-h1">BlueChain: Giúp người trẻ giữ kỷ luật với mục tiêu dài hạn</h1>
-  <p class="z-lead">Người trẻ Việt Nam đặt mục tiêu nhiều nhưng ít khi đi đến cùng. BlueChain giúp họ chọn đúng mục tiêu, chia nhỏ thành việc mỗi ngày và ghi nhận từng bước tiến, thay vì trừng phạt khi lỡ nhịp. Tôi thực hiện độc lập toàn bộ dự án, từ nghiên cứu đến bản demo tương tác.</p>
-  <div class="b-actions"><a class="btn btn-primary btn-l" href="https://congkhaidoan.github.io/Bluechain/" target="_blank" rel="noopener"><span>Xem bản demo</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5H4.5v11h11V12M11 4.5h4.5V9M15.5 4.5 9 11"/></svg></a><a class="btn btn-tertiary btn-l" href="https://www.figma.com/board/5JMDztp6cEn6YJEOfR9rT4/HMW?node-id=0-1" target="_blank" rel="noopener"><span>Nghiên cứu trên FigJam</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5H4.5v11h11V12M11 4.5h4.5V9M15.5 4.5 9 11"/></svg></a></div>
-  <dl class="b-info">
+<div class="q">
+
+<header class="q-head" id="tong-quan">
+  <div class="q-badges"><span>UX Research</span><span>Mobile app</span><span>Case Study</span></div>
+  <div class="q-title">
+    <h1 class="q-h1">Xây dựng giải pháp giúp người trẻ giữ kỷ luật với mục tiêu.</h1>
+    <p class="q-p">Người trẻ Việt Nam đặt mục tiêu nhiều nhưng ít khi đi đến cùng. BlueChain giúp họ chọn đúng mục tiêu, chia nhỏ thành việc mỗi ngày và ghi nhận từng bước tiến, thay vì trừng phạt khi lỡ nhịp. Tôi thực hiện độc lập toàn bộ dự án, từ nghiên cứu đến bản demo tương tác, với sự hướng dẫn của Ms. Sam.</p>
+  </div>
+  <a class="q-btn" href="https://congkhaidoan.github.io/Bluechain/" target="_blank" rel="noopener">Xem bản demo<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5H4.5v11h11V12M11 4.5h4.5V9M15.5 4.5 9 11"/></svg></a>
+  <dl class="q-info">
     <div><dt>Năm</dt><dd>2026</dd></div>
     <div><dt>Vai trò</dt><dd>Product Designer</dd></div>
-    <div><dt>Đội ngũ</dt><dd>1 người, tự làm</dd></div>
+    <div><dt>Mentor</dt><dd>Ms. Sam</dd></div>
     <div><dt>Thời lượng</dt><dd>12 tuần</dd></div>
-    <div><dt>Phạm vi của tôi</dt><dd>Nghiên cứu | UX | UI | Prototype</dd></div>
-    <div><dt>Nền tảng</dt><dd>Ứng dụng di động</dd></div>
-    <div><dt>Trạng thái</dt><dd><span class="b-dot"></span>Bản demo, chưa test</dd></div>
-    <div><dt>Công cụ</dt><dd>Figma | FigJam | Claude</dd></div>
+    <div><dt>Phạm vi của tôi</dt><dd>UX Research, UI/UX Vibe Code</dd></div>
+    <div><dt>Nền tảng</dt><dd>Mobile app</dd></div>
+    <div><dt>Trạng thái</dt><dd>Bản demo</dd></div>
+    <div><dt>Công cụ</dt><dd>Figma | Claude</dd></div>
   </dl>
 </header>
-<figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s01-bia.webp" alt="Slide bìa BlueChain: Giữ kỷ luật với bản thân, Đoàn Công Khải, Product/UI/UX Designer" width="960" height="540"></div><figcaption><b>Hình 01</b>Bìa dự án BlueChain</figcaption></figure>
-<section class="b-sum" aria-labelledby="tom-tat">
-  <h2 class="z-h2" id="tom-tat">Tóm tắt 60 giây</h2>
-  <div class="b-grid3">
-    <div class="b-card"><span class="b-k">Vấn đề</span><p>Người trẻ đi làm có mục tiêu, nhưng kế hoạch gãy ngay khi gia đình cần tiền hay công việc thay đổi, và họ bỏ dở vì không có cách điều chỉnh.</p></div>
-    <div class="b-card"><span class="b-k">Cách làm</span><p>3 buổi phỏng vấn sâu, 8 nguồn số liệu, 2 insight, 5 phương án từ How Might We. Tôi chọn app lập mục tiêu vì nó để người dùng tự lên và tự sửa kế hoạch.</p></div>
-    <div class="b-card"><span class="b-k">Kết quả</span><p>Bản demo tương tác với 2 luồng chính và 8 màn, 4 quyết định thiết kế có đánh đổi rõ ràng. Usability test 5 người là bước tiếp theo.</p></div>
+
+<section class="q-claim" aria-label="Tuyên bố sản phẩm">
+  <p class="q-claim-s">Không thể biến người lười biến thành người siêng năng.</p>
+  <p class="q-claim-l">Chúng tôi <em>giúp &amp; ghi nhận</em> những người thật sự có mục tiêu <em>bắt đầu &amp; đi trọn vẹn hành trình</em> của mình.</p>
+</section>
+
+<section class="q-block" aria-label="Tóm tắt">
+  <div class="q-sum">
+    <div class="q-sum-col">
+      <div class="q-sum-i"><h2 class="q-sum-h q-c-problem">Vấn đề</h2><div class="q-sum-c"><b>Kế hoạch gãy khi có biến cố</b><p>Người trẻ đi làm có mục tiêu, nhưng không có kế hoạch rõ ràng, nên mục tiêu dễ bị lãng quên khi gặp biến động, và họ bỏ dở vì quên lý do mình bắt đầu và không có cách điều chỉnh.</p></div></div>
+      <div class="q-sum-i"><h2 class="q-sum-h q-c-role">Vai trò</h2><div class="q-sum-c"><b>Product designer</b><p>Tôi thực hiện độc lập từ nghiên cứu, ý tưởng, UI đến bản demo tương tác, với sự hướng dẫn của Ms. Sam.</p></div></div>
+    </div>
+    <div class="q-sum-col">
+      <div class="q-sum-i"><h2 class="q-sum-h q-c-action">Hành động</h2><div class="q-sum-c"><b>Nghiên cứu trước, rồi mới chọn sản phẩm</b><p>3 buổi phỏng vấn sâu, 8 nguồn số liệu, 1 insight được chọn và How Might We tương ứng. Tôi chọn app lập mục tiêu vì nó giúp user tự lên và tự sửa kế hoạch chứ không chỉ quyết định dùm user.</p></div></div>
+      <div class="q-sum-i"><h2 class="q-sum-h q-c-result">Kết quả</h2><div class="q-sum-c"><b>Dựng Prototype &amp; Userbility Testing để cải tiến</b><p>Bản demo tương tác với 8 màn, các con số trong app được giải thích bằng số liệu nghiên cứu ở mục 01.</p></div></div>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <h2 class="q-h28">BlueChain làm gì cho người dùng</h2>
+    <div class="q-stack q-stack-in">
+      <div class="q-note"><b>Lý do user sử dụng ứng dụng:</b><p>Giúp user xác định được mục tiêu, lọc và chọn ra các mục tiêu quan trọng và khả thi nhất.</p></div>
+      <div class="q-note"><b>Lý do user ở lại và sử dụng ứng dụng:</b><p>Giúp user chia nhỏ mục tiêu (theo phương pháp Atomic habits), đồng hành cùng user và ghi nhận từng ngày thực hiện mục tiêu.</p></div>
+    </div>
+  </div>
+
+  <div class="q-group">
+    <h2 class="q-h28">Dữ liệu nghiên cứu</h2>
+    <div class="q-panel q-stack">
+      <div class="q-item"><b>3 cuộc phỏng vấn in-depth interview.</b><p>Mỗi buổi đi theo kịch bản 11 câu hỏi, xoay quanh 3 câu hỏi nghiên cứu:</p><ul><li>Người trẻ lo lắng nhất về điều gì?</li><li>Vì sao họ lo lắng?</li><li>Họ đang tự xoay xở bằng cách nào?</li></ul></div>
+      <div class="q-item"><b>8 nguồn nghiên cứu và khảo sát tại Việt Nam.</b><p>Số liệu thứ cấp về mục tiêu, thói quen và mạng xã hội của người trẻ.</p></div>
+      <div class="q-item"><b>Nghiên cứu đối thủ và cách làm hiện tại.</b><p>Habitica | Streaks | Fabulous | Finch | cách Minh Anh đang làm.</p></div>
+    </div>
   </div>
 </section>
-<section class="z-sec" id="tong-quan">
-  <div class="b-sh"><span class="b-num">01</span><h2 class="z-h2">Tổng quan dự án</h2></div>
-  <p class="z-h3">Ứng dụng không biến người lười biếng thành người siêng năng.</p>
-  <p class="z-p">Chúng tôi giúp &amp; ghi nhận những người thật sự có mục tiêu bắt đầu &amp; đi trọn vẹn hành trình của mình.</p>
-  <p class="z-p">BlueChain không bắt đầu từ một ý tưởng app. Sau 3 buổi phỏng vấn, tôi rút ra 2 insight, rồi dùng How Might We để mở ra 5 phương án. Tôi chọn app lập mục tiêu vì nó hỗ trợ người dùng tự lên và tự điều chỉnh kế hoạch. Các phương án còn lại nghiêng về việc quyết định thay người dùng.</p>
-</section>
-<section class="z-sec" id="thuc-trang">
-  <div class="b-sh"><span class="b-num">02</span><h2 class="z-h2">Thực trạng: mục tiêu năm mới thường dừng ở tháng thứ hai</h2></div>
-  <p class="z-p">Đầu năm, người trẻ viết ra mục tiêu: học thêm chuyên môn kế toán, thi bằng lái, để dành tiền. Một hai tháng sau, gia đình cần tiền, công việc thay đổi, và kế hoạch đứt hẳn vì không có phương án dự phòng. Cả ba người tôi phỏng vấn đều từng gác lại dự định vì tiền hoặc vì gia đình. Họ không bỏ vì lười, mà vì kế hoạch không có chỗ cho biến cố.</p>
-  <div class="b-big"><b>89%</b><div><p>người Gen Z (18–28 tuổi) ở Mỹ đặt mục tiêu năm 2024 đã bỏ hẳn mục tiêu đó trước cuối năm.</p><small>Nguồn: <a href="https://useorigin.com/resources/blog/the-new-year-called-it-wants-its-resolutions-back" target="_blank" rel="noopener">The Harris Poll cho Origin</a> | 3.059 người trưởng thành Mỹ | 01/2025 | Dữ liệu Mỹ, dùng để tham khảo.</small></div></div>
-  <figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s08-solieu.webp" alt="Slide số liệu: phần lớn GenZ chưa có kế hoạch rõ ràng, vì áp lực và ưu tiên cho hiện tại. 15% có mục tiêu và kế hoạch, 24% có mục tiêu chưa có kế hoạch, 61% chưa có hoặc còn chung chung" width="960" height="540" loading="lazy"></div><figcaption><b>Hình 02</b>Số liệu nghiên cứu thứ cấp về mục tiêu và kế hoạch của người trẻ</figcaption></figure>
-</section>
-<section class="z-sec" id="nghien-cuu">
-  <div class="b-sh"><span class="b-num">03</span><h2 class="z-h2">Nghiên cứu</h2></div>
-  <p class="z-p">Tôi kết hợp phỏng vấn sâu với nghiên cứu tài liệu để có cả câu chuyện cá nhân lẫn bức tranh số liệu.</p>
-  <div class="b-grid3 b-mini">
-    <div class="b-card"><b class="b-n">3</b><span>buổi phỏng vấn sâu với người trẻ đi làm sinh 2002–2004</span></div>
-    <div class="b-card"><b class="b-n">8</b><span>nguồn nghiên cứu và khảo sát tại Việt Nam</span></div>
-    <div class="b-card"><b class="b-n">5</b><span>sản phẩm và cách làm hiện tại được so sánh</span></div>
+
+<hr class="q-div">
+
+<section class="q-sec" id="nghien-cuu">
+  <div class="q-sh"><span class="q-num">01</span><h2 class="q-h28">Nghiên cứu người dùng &amp; vấn đề</h2></div>
+  <div class="q-g8">
+    <h3 class="q-h20">User Research</h3>
+    <p class="q-p">Từ dữ liệu từ 3 cuộc phỏng vấn genZ, các insight được làm sạch, phân nhóm và đặt tên, sau cùng rút ra được 2 insight chính sau:</p>
+    <img class="q-img" src="../assets/img/bc3-research-overview.webp" alt="Bảng ghi chú phỏng vấn được làm sạch và phân nhóm theo màu" width="912" height="208" loading="lazy" decoding="async">
+    <img class="q-img" src="../assets/img/bc3-insight.webp" alt="2 insight rút ra được: Insight 01, người trẻ có mục tiêu nhưng lại không có kế hoạch rõ ràng, mục tiêu dễ dàng bị lãng quên khi gặp biến động. Insight 02, người trẻ ưu tiên các quyết định thiên về tiền bạc vì họ phải đối diện với áp lực kinh tế lớn nhất từ gia đình" width="912" height="513" loading="lazy" decoding="async">
+    <img class="q-img" src="../assets/img/bc3-hmw.webp" alt="4 câu How Might We, câu được chọn từ Insight 01: làm thế nào để người trẻ có thể lên kế hoạch một cách nhanh chóng, thực hiện dễ dàng và linh hoạt điều chỉnh" width="912" height="513" loading="lazy" decoding="async">
   </div>
-  <p class="z-p strong z-b">Câu hỏi nghiên cứu</p>
-  <ol class="b-qs"><li><span>01</span>Người trẻ lo lắng nhất về điều gì?</li><li><span>02</span>Vì sao họ lo lắng?</li><li><span>03</span>Họ đang tự xoay xở bằng cách nào?</li></ol>
-  <p class="b-note">Mỗi buổi phỏng vấn đi theo kịch bản 11 câu hỏi.</p>
-  <div class="b-stats">
-    <div class="b-stat"><b>61%</b><span>sinh viên chưa có mục tiêu hoặc còn chung chung</span><small>Khảo sát SV TP.HCM 2009, số tham khảo</small></div>
-    <div class="b-stat"><b>77,4%</b><span>tự so sánh bản thân với người khác</span><small>84 SV ĐH Sư phạm Kỹ thuật, 12/2024</small></div>
-    <div class="b-stat"><b>67%</b><span>người Việt 15–23 tuổi dùng hơn 4 app mạng xã hội</span><small>Decision Lab, Q4/2020</small></div>
-    <div class="b-stat"><b>66 ngày</b><span>là trung vị để một hành vi thành thói quen</span><small>Lally và cộng sự, UCL</small></div>
+  <div class="q-g8">
+    <p class="q-p">Các số liệu hình bên dưới cho thấy thật sự đa số genZ hiện tại đang gặp khó khăn trong việc lập kế hoạch mục tiêu của mình. Trong đó, khi thực hiện mục tiêu, họ gặp khó khăn nhất là ở giai đoạn lập kế hoạch và giai đoạn bắt đầu thực hiện.</p>
+    <img class="q-img" src="../assets/img/bc3-solieu.webp" alt="Số liệu nghiên cứu: phần lớn GenZ chưa có kế hoạch rõ ràng, vì áp lực và ưu tiên cho hiện tại. 61% chưa có hoặc còn chung chung, 24% có mục tiêu chưa có kế hoạch, 15% có mục tiêu và kế hoạch" width="912" height="513" loading="lazy" decoding="async">
   </div>
-  <div class="b-callout"><b>Giới hạn của nghiên cứu</b><p>Nghiên cứu chỉ có 3 người tham gia, đều là nữ, sinh 2002–2004, sống tại TP.HCM. Câu trích lấy từ ghi chú phỏng vấn, chưa đối chiếu bản ghi âm, và một số số liệu thứ cấp đến từ khảo sát cũ hoặc nhóm tuổi khác. Do đó, các insight ở đây là giả thuyết, cần kiểm chứng thêm.</p></div>
-</section>
-<section class="z-sec" id="insight">
-  <div class="b-sh"><span class="b-num">04</span><h2 class="z-h2">Insight và câu hỏi thiết kế</h2></div>
-  <figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s02-insight.webp" alt="Slide 2 insight: người trẻ có mục tiêu nhưng không có kế hoạch rõ ràng; người trẻ ưu tiên quyết định thiên về tiền bạc vì áp lực kinh tế từ gia đình" width="960" height="540" loading="lazy"></div><figcaption><b>Hình 03</b>2 insight rút ra từ phỏng vấn</figcaption></figure>
-  <div class="b-ps"><span class="b-k">Problem statement</span><p>Người trẻ đi làm có mục tiêu, nhưng thu nhập vừa đủ và trách nhiệm với gia đình khiến kế hoạch dễ gãy. Khi biến cố đến, họ không có cách điều chỉnh nên bỏ dở mục tiêu.</p></div>
-  <figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s03-hmw.webp" alt="Slide 4 câu How Might We, câu được chọn: làm thế nào để người trẻ có thể lên kế hoạch nhanh chóng, thực hiện dễ dàng và linh hoạt điều chỉnh" width="960" height="540" loading="lazy"></div><figcaption><b>Hình 04</b>4 câu How Might We và câu được chọn</figcaption></figure>
-  <p class="z-p">Tôi chọn câu HMW này vì nó chạm đúng nỗi đau lớn nhất trong phỏng vấn: có mục tiêu nhưng thiếu cách làm, và kế hoạch gãy ngay khi có biến cố.</p>
-</section>
-<section class="z-sec" id="persona">
-  <div class="b-sh"><span class="b-num">05</span><h2 class="z-h2">Persona và hành trình</h2></div>
-  <figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s05-persona.webp" alt="Slide persona Minh Anh: thông tin cơ bản, mục tiêu, nỗi đau, hành vi, động lực, công cụ đang dùng" width="960" height="540" loading="lazy"></div><figcaption><b>Hình 05</b>Persona Minh Anh</figcaption></figure>
-  <figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s06-journey.webp" alt="Slide journey map: hành trình đặt mục tiêu năm mới của Minh Anh qua 5 giai đoạn, cảm xúc đi xuống ở giai đoạn lên kế hoạch và gặp tác động" width="960" height="540" loading="lazy"></div><figcaption><b>Hình 06</b>Journey map 5 giai đoạn, cảm xúc đi xuống khi lên kế hoạch và gặp biến cố</figcaption></figure>
-</section>
-<section class="z-sec" id="doi-thu">
-  <div class="b-sh"><span class="b-num">06</span><h2 class="z-h2">Đối thủ</h2></div>
-  <figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s07-doithu.webp" alt="Slide phân tích đối thủ: Habitica, Streaks, Fabulous, Finch và cách Minh Anh đang làm, mỗi bên có điểm làm tốt và còn thiếu" width="960" height="540" loading="lazy"></div><figcaption><b>Hình 07</b>Habitica | Streaks | Fabulous | Finch | cách Minh Anh đang làm</figcaption></figure>
-  <p class="z-p">Do đó, chưa sản phẩm nào vừa giúp chọn mục tiêu dài hạn, vừa không phạt khi lỡ nhịp, lại có tiếng Việt. BlueChain nhắm vào khoảng trống này.</p>
-</section>
-<section class="z-sec" id="y-tuong">
-  <div class="b-sh"><span class="b-num">07</span><h2 class="z-h2">Ý tưởng</h2></div>
-  <figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s04-ideation.webp" alt="Slide ideation: 5 ý tưởng, chọn ứng dụng giúp người trẻ liệt kê và xác định mục tiêu 1 năm, có nhắc review tiến độ" width="960" height="540" loading="lazy"></div><figcaption><b>Hình 08</b>5 ý tưởng và ý tưởng được chọn</figcaption></figure>
-  <p class="z-p">Ý tưởng Future me không bị bỏ đi: phần AI dự đoán tương lai trở thành bước Đoán tương lai khi đặt mục tiêu.</p>
-</section>
-<section class="z-sec" id="giai-phap">
-  <div class="b-sh"><span class="b-num">08</span><h2 class="z-h2">Giải pháp: hai luồng chính</h2></div>
-  <p class="z-p">Mọi chức năng xoay quanh hai việc: thiết lập mục tiêu đúng ngay từ đầu, và duy trì mỗi ngày đến khi về đích.</p>
-  <figure class="b-fig"><div class="b-frame"><img src="../assets/img/bc-s11-khacbiet.webp" alt="Slide điểm khác biệt của BlueChain: 6 điểm, từ bắt đầu từ con số 0 đến đổi mục tiêu có suy nghĩ" width="960" height="540" loading="lazy"></div><figcaption><b>Hình 09</b>6 điểm khác biệt của BlueChain</figcaption></figure>
-  <div class="b-flow"><div class="b-flow-h"><b>Luồng 1: Thiết lập mục tiêu</b><span>4 bước</span></div><div class="z-screens"><figure class="b-screen"><div class="b-phone"><img src="../assets/img/bc-m-lietke.webp" alt="Màn Liệt kê 10 phút" width="228" height="493" loading="lazy"></div><figcaption><span class="b-step">1</span><div><b>Liệt kê 10 phút</b><span>Viết ra mọi mục tiêu, chưa cần sắp xếp.</span></div></figcaption></figure><figure class="b-screen"><div class="b-phone"><img src="../assets/img/bc-m-loc4.webp" alt="Màn Lọc tối đa 4" width="228" height="493" loading="lazy"></div><figcaption><span class="b-step">2</span><div><b>Lọc tối đa 4</b><span>Gợi ý nên giữ hay gác lại từng mục tiêu.</span></div></figcaption></figure><figure class="b-screen"><div class="b-phone"><img src="../assets/img/bc-m-doan.webp" alt="Màn Đoán tương lai" width="228" height="493" loading="lazy"></div><figcaption><span class="b-step">3</span><div><b>Đoán tương lai</b><span>AI vẽ bức tranh nếu hoàn thành, cảnh báo khi thời hạn quá ngắn.</span></div></figcaption></figure><figure class="b-screen"><div class="b-phone"><img src="../assets/img/bc-m-chianho.webp" alt="Màn Chia nhỏ và xếp lịch" width="228" height="493" loading="lazy"></div><figcaption><span class="b-step">4</span><div><b>Chia nhỏ và xếp lịch</b><span>Việc nhỏ theo Atomic Habits, chỉ cần chọn thứ trong tuần.</span></div></figcaption></figure></div></div>
-  <div class="b-flow"><div class="b-flow-h"><b>Luồng 2: Check-in và Recap</b><span>4 màn</span></div><div class="z-screens"><figure class="b-screen"><div class="b-phone"><img src="../assets/img/bc-m-trangchu.webp" alt="Màn Trang chủ" width="228" height="493" loading="lazy"></div><figcaption><span class="b-step">1</span><div><b>Trang chủ</b><span>Một nhiệm vụ thì hiện chuỗi, nhiều nhiệm vụ thì hiện điểm uy tín.</span></div></figcaption></figure><figure class="b-screen"><div class="b-phone"><img src="../assets/img/bc-m-checkin.webp" alt="Màn Check-in bằng ảnh" width="228" height="493" loading="lazy"></div><figcaption><span class="b-step">2</span><div><b>Check-in bằng ảnh</b><span>Chụp hoặc quay ngay trong app, chỉ mình bạn thấy.</span></div></figcaption></figure><figure class="b-screen"><div class="b-phone"><img src="../assets/img/bc-m-cotmoc.webp" alt="Màn Cột mốc" width="228" height="493" loading="lazy"></div><figcaption><span class="b-step">3</span><div><b>Cột mốc</b><span>Mốc 1, 25, 50, 75, 100% chặng đường, kèm card để chia sẻ.</span></div></figcaption></figure><figure class="b-screen"><div class="b-phone"><img src="../assets/img/bc-m-recap.webp" alt="Màn Recap tháng" width="228" height="493" loading="lazy"></div><figcaption><span class="b-step">4</span><div><b>Recap tháng</b><span>Story 6 trang, rồi review và điều chỉnh mục tiêu.</span></div></figcaption></figure></div></div>
-  <p class="z-p">Và các chức năng hỗ trợ: thông báo với hai giọng Nhẹ nhàng và Cà khịa, theo dõi tiến độ và album ảnh từng mục tiêu, hồ sơ, đăng nhập bằng email.</p>
-</section>
-<section class="z-sec" id="quyet-dinh">
-  <div class="b-sh"><span class="b-num">09</span><h2 class="z-h2">Quyết định quan trọng</h2></div>
-  <p class="z-p">Mọi quyết định bám theo ba nguyên tắc:</p>
-  <div class="b-grid3">
-    <div class="b-card"><span class="b-k">Nguyên tắc 1</span><b class="b-t">Không trách móc khi lỡ nhịp</b></div>
-    <div class="b-card"><span class="b-k">Nguyên tắc 2</span><b class="b-t">Ít mục tiêu nhưng chắc</b></div>
-    <div class="b-card"><span class="b-k">Nguyên tắc 3</span><b class="b-t">Bằng chứng (ảnh, video) thay cho dấu tích</b></div>
+  <p class="q-p">Chúng ta sẽ được thấy rõ bức tranh hoàn cảnh mà genZ hiện nay phải đối diện.</p>
+  <div class="q-g12">
+    <h3 class="q-h20">User persona</h3>
+    <img class="q-img" src="../assets/img/bc3-persona.webp" alt="Persona Minh Anh: thông tin cơ bản, mục tiêu, nỗi đau, hành vi, động lực, công cụ đang dùng" width="912" height="513" loading="lazy" decoding="async">
   </div>
-  <article class="b-dec"><header><span class="b-num">01</span><h3>Điểm uy tín không bao giờ bị trừ</h3></header><dl>
-<div><dt>Vấn đề</dt><dd>app thói quen phạt khi bỏ lỡ khiến người dùng bỏ app sau biến cố.</dd></div><div class="hl"><dt>Quyết định</dt><dd>chỉ cộng điểm theo chuỗi (ngày 1 +2, từ ngày 30 +5). Lỡ nhịp thì được check-in bù trong 2 ngày, có nhắc theo giờ đã chọn (mặc định 7:00), nhắc lại lúc 20:00 và khi một tuần chưa check-in.</dd></div><div><dt>Phương án khác</dt><dd>trừ điểm khi bỏ lỡ, như Habitica khiến nhân vật mất máu.</dd></div><div><dt>Đánh đổi</dt><dd>không còn nỗi sợ mất điểm để giữ thói quen. Bù lại, chuỗi gãy thì mức cộng quay về +1.</dd></div></dl></article>
-  <article class="b-dec"><header><span class="b-num">02</span><h3>Chuỗi tính riêng từng mục tiêu</h3></header><dl>
-<div><dt>Vấn đề</dt><dd>một chuỗi chung làm gãy hết khi chỉ lỡ một mục tiêu.</dd></div><div class="hl"><dt>Quyết định</dt><dd>mỗi mục tiêu một chuỗi, điểm uy tín tính chung cho cả tài khoản.</dd></div><div><dt>Phương án khác</dt><dd>một chuỗi chung cho cả tài khoản.</dd></div><div><dt>Đánh đổi</dt><dd>người dùng có tối đa 4 chuỗi cần theo dõi, nhưng điểm uy tín vẫn tính chung nên vẫn thấy tiến bộ tổng thể.</dd></div></dl></article>
-  <article class="b-dec"><header><span class="b-num">03</span><h3>Tối đa 4 mục tiêu chạy song song</h3></header><dl>
-<div><dt>Vấn đề</dt><dd>người trẻ liệt kê rất nhiều mục tiêu, trong khi thời gian và sức lực sau giờ làm có hạn.</dd></div><div class="hl"><dt>Quyết định</dt><dd>app gợi ý giữ hay gác theo tính thực tế (sức khoẻ, thời gian, trí tuệ, tài chính, khả thi), người dùng chốt tối đa 4 mục tiêu.</dd></div><div><dt>Phương án khác</dt><dd>không giới hạn số mục tiêu.</dd></div><div><dt>Đánh đổi</dt><dd>người dùng phải chọn bỏ bớt, đổi lại mỗi mục tiêu còn lại có kế hoạch cụ thể để theo.</dd></div></dl></article>
-  <article class="b-dec"><header><span class="b-num">04</span><h3>Đổi mục tiêu sau 18 ngày thử</h3></header><dl>
-<div><dt>Vấn đề</dt><dd>người dùng dễ đổi mục tiêu khi mất động lực tạm thời.</dd></div><div class="hl"><dt>Quyết định</dt><dd>4 bước tách “không còn muốn” với “mất động lực tạm thời”, chỉ mở sau 18 ngày.</dd></div><div><dt>Phương án khác</dt><dd>cho đổi mục tiêu bất cứ lúc nào.</dd></div><div><dt>Đánh đổi</dt><dd>người muốn đổi sớm phải chờ hoặc dùng tạm dừng có hạn.</dd></div></dl></article>
+  <div class="q-g8">
+    <p class="q-p">Thông thường, 1 bạn genZ nào đó sẽ dễ bị tác động từ mạng xã hội, bạn bè và người thân của họ về 1 điều gì đó mà họ chưa làm được nhưng những người khác làm được và khoe thành tích.</p>
+    <p class="q-p">Từ đó, họ bị hội chứng “FOMO” và cũng muốn đặt mục tiêu cho bản thân để thực hiện trong thời gian tới. Nhưng vòng lặp bắt đầu từ đây.</p>
+  </div>
+  <div class="q-g8">
+    <h3 class="q-h20">Journey map</h3>
+    <div class="q-steps">
+      <p class="q-p">Đầu tiên, họ phấn khích đặt mục tiêu, họ không đánh giá lại độ khả thi của mục tiêu, họ tìm hiểu cách làm bằng cách xem video, hỏi ChatGPT...</p>
+      <p class="q-p">Tiếp theo, họ chìm vào sự mơ hồ vì có quá nhiều thông tin họ tìm được.</p>
+      <p class="q-p">Sau đó, họ lập kế hoạch trong đầu một cách tuyến tính và bắt đầu thực hiện (hoặc họ bỏ cuộc ngay tại đây, vì họ không thật sự hiểu vì sao họ cần theo đuổi mục tiêu đó).</p>
+      <p class="q-p">Nhưng do một số nguyên nhân (theo số liệu nghiên cứu ở giai đoạn “Khi bắt đầu và duy trì"), họ có thể quên mục tiêu.</p>
+      <p class="q-p">Cuối cùng, họ quay lại với nhịp sống cũ, vẫn bị FOMO nhưng kèm theo đó là sự tự ti vì sự thất bại.</p>
+    </div>
+    <img class="q-img" src="../assets/img/bc3-journey.webp" alt="Journey map: hành trình đặt mục tiêu năm mới của Minh Anh qua 5 giai đoạn, moment of truth ở giai đoạn lên kế hoạch và gặp tác động" width="912" height="546" loading="lazy" decoding="async">
+  </div>
+  <div class="q-ps"><span class="q-ps-b">Problem statement</span><p>Người trẻ có mục tiêu nhưng lại không có kế hoạch và lộ trình rõ ràng, dễ bị tác động bởi các yếu tố từ cuộc sống nên dễ quên đi mục tiêu đề ra.</p></div>
 </section>
-<section class="z-sec" id="thi-giac">
-  <div class="b-sh"><span class="b-num">10</span><h2 class="z-h2">Ngôn ngữ thị giác</h2></div>
-  <p class="z-p">Xanh #1A75FF làm màu chính, nút dạng pill, mascot hình học phẳng đổi biểu cảm theo tình huống. Mỗi cột mốc có một màu riêng. Một họ font SF Pro cho toàn app; component và token lấy từ ZEN.Kaiz PRO.</p>
-  <div class="b-sw"><div><i style="background:#1a75ff"></i><b>Brand</b><span>#1A75FF</span></div><div><i style="background:#ffba1a"></i><b>Mốc 1%</b><span>#FFBA1A</span></div><div><i style="background:#e37a02"></i><b>Mốc 25%</b><span>#E37A02</span></div><div><i style="background:#3a9c4c"></i><b>Mốc 50%</b><span>#3A9C4C</span></div><div><i style="background:#0f73ff"></i><b>Mốc 75%</b><span>#0F73FF</span></div><div><i style="background:#131210"></i><b>Hoàn thành</b><span>#131210</span></div></div>
-</section>
-<section class="z-sec" id="kiem-thu">
-  <div class="b-sh-row"><div class="b-sh"><span class="b-num">11</span><h2 class="z-h2">Kế hoạch kiểm thử</h2></div><span class="z-badge-warn">Chưa thực hiện</span></div>
-  <p class="z-p">Bản demo chưa qua usability test. Kết quả sẽ được cập nhật tại đây sau khi hoàn thành.</p>
-  <div class="b-grid3">
-    <div class="b-card"><span class="b-k">Người tham gia</span><b class="b-t">5 người dùng 18–25 tuổi</b><p>Đúng độ tuổi mục tiêu của app.</p></div>
-    <div class="b-card"><span class="b-k">Nhiệm vụ</span><ol class="b-ol"><li>Đặt mục tiêu đầu tiên</li><li>Check-in bằng ảnh</li><li>Xử lý khi lỡ nhịp</li></ol></div>
-    <div class="b-card"><span class="b-k">Chỉ số</span><ol class="b-ol"><li>Tỉ lệ hoàn thành</li><li>Thời gian làm</li><li>Điểm SEQ chấm độ dễ từng nhiệm vụ</li></ol></div>
+
+<hr class="q-div">
+
+<section class="q-sec" id="giai-phap">
+  <div class="q-sh"><span class="q-num">02</span><h2 class="q-h28">Lựa chọn giải pháp và phát triển</h2></div>
+  <div class="q-g16">
+    <p class="q-p">Từ 3 buổi phỏng vấn, tôi chọn Insight 01 và câu How Might We: "Làm thế nào để người trẻ có thể lên kế hoạch một cách nhanh chóng, thực hiện dễ dàng và linh hoạt điều chỉnh?" để phát triển đề tài. Tôi chọn app lập mục tiêu vì nó hỗ trợ người dùng tự lên và tự điều chỉnh kế hoạch.</p>
+    <p class="q-p">Vì các giải pháp khác có xu hướng quyết định thay cho user. Điều đó khó và không nên.</p>
+  </div>
+  <img class="q-img" src="../assets/img/bc3-giaiphap.webp" alt="Các ý tưởng nháp và solution được chọn: ứng dụng giúp user liệt kê, xác định mục tiêu 1 năm, nhắc review tiến độ, ghi lại thay đổi so với kế hoạch ban đầu" width="912" height="490" loading="lazy" decoding="async">
+  <div class="q-g12">
+    <h3 class="q-h20">Phân tích đối thủ</h3>
+    <img class="q-img" src="../assets/img/bc3-doithu.webp" alt="Phân tích đối thủ: Habitica, Streaks, Fabulous, Finch và cách Minh Anh đang làm, mỗi bên có điểm làm tốt và còn thiếu với Minh Anh" width="912" height="513" loading="lazy" decoding="async">
+  </div>
+  <img class="q-img" src="../assets/img/bc3-khacbiet.webp" alt="Điểm đặc biệt của BlueChain, không chỉ đếm chuỗi mà đi cùng cả hành trình: bắt đầu từ con số 0, AI chia nhỏ theo loại mục tiêu, bằng chứng thật không chỉ đánh dấu, không bao giờ bị trừ điểm, thấy rõ mình đã đi bao xa, đổi mục tiêu có suy nghĩ" width="912" height="513" loading="lazy" decoding="async">
+  <div class="q-g16">
+    <h3 class="q-h20">Số liệu giải thích cho quyết định trong app</h3>
+    <div class="q-g8">
+      <p class="q-p">Đa số gen Z hiện tại sử dụng nhiều ứng dụng mạng xã hội cùng lúc, nhất là Tiktok, điều này cho thấy sự tập trung cho công việc và mục tiêu của gen Z đang rất ít.</p>
+      <p class="q-p">Vì vậy, chia nhỏ mục tiêu theo phương pháp Atomic Habits được chọn làm phương pháp lập kế hoạch chính của ứng dụng.</p>
+    </div>
+    <img class="q-img" src="../assets/img/bc3-quyetdinh.webp" alt="Số liệu từ nghiên cứu: sự chú ý bị chia nhỏ nên người trẻ bỏ cuộc trước khi thói quen kịp hình thành. 67% người Việt 15–23 tuổi dùng hơn 4 app mạng xã hội, 3 app mỗi ngày, TikTok dẫn đầu ở Gen Z với 50%, 66 ngày là trung vị để một hành vi thành thói quen" width="912" height="513" loading="lazy" decoding="async">
+    <div class="q-split">
+      <div class="q-g8">
+        <p class="q-p">Ngoài ra còn có thêm các thông báo có nội dung đánh thẳng vào nỗi sợ tiêu tốn thời gian một cách vô nghĩa của gen Z.</p>
+        <p class="q-p">Ứng dụng sẽ trích xuất dữ liệu về thời gian sử dụng mạng xã hội của user để viết nội dung thông báo nhắc nhở thực hiện mục tiêu.</p>
+      </div>
+      <img class="q-img q-phone" src="../assets/img/bc3-thongbao.webp" alt="Màn khoá với thông báo BlueChain lúc 19:30: Ủa... sao có thời gian lướt Tóp tóp mà không thực hiện mục tiêu??? Hôm nay bạn đã lướt Tiktok 8 tiếng rồi mà chưa thực hiện mục tiêu của mình." width="390" height="469" loading="lazy" decoding="async">
+    </div>
+  </div>
+  <div class="q-g16">
+    <h3 class="q-h20">Các quyết định đến từ việc nghiên cứu khác</h3>
+    <ul class="q-rail" tabindex="0" aria-label="Các quyết định đến từ nghiên cứu, cuộn ngang để xem thêm"><li class="q-card"><b>Thông báo giọng Cà khịa, nhất là nhắc dùng TikTok quá lâu</b><p>67% người Việt 15–23 tuổi dùng hơn 4 app mạng xã hội (Decision Lab, Q4/2020) | 3 app mạng xã hội mỗi ngày, so với 2 ở thế hệ trước (Decision Lab, Q3/2024) | TikTok là nền tảng giải trí số 1 của Gen Z, 50% (Decision Lab, Q3/2025).</p></li><li class="q-card"><b>Điểm uy tín không bao giờ bị trừ</b><p>Lally và cộng sự (2010): bỏ lỡ thỉnh thoảng một lần không làm hỏng quá trình hình thành thói quen | Đối chiếu Habitica, nơi bỏ lỡ bị trừ điểm.</p></li><li class="q-card"><b>Check-in bù trong 2 ngày</b><p>Lally và cộng sự (2010): bỏ lỡ một lần không làm hỏng quá trình hình thành thói quen | Buyalskaya và cộng sự (2023): càng lâu kể từ lần làm gần nhất, khả năng quay lại càng thấp (đúng với 76% trong hơn 30.000 người tập gym), nên cửa sổ bù cần ngắn | Số 2 ngày theo quy tắc "không bỏ lỡ 2 lần liên tiếp" của Atomic Habits.</p></li><li class="q-card"><b>Tối đa 4 mục tiêu</b><p>Bài tập trong sách 7 Chiến Lược Thịnh Vượng &amp; Hạnh Phúc của Jim Rohn, theo cách PGS.TS Chi Nguyễn hướng dẫn áp dụng trong video.</p></li><li class="q-card"><b>Chia nhỏ việc theo Atomic Habits</b><p>Thói quen cần trung vị 66 ngày để hình thành, dao động 18–254 ngày (Lally và cộng sự, UCL) | 3,9% người dùng app Health &amp; Fitness trên iOS còn ở lại sau 30 ngày (Braze).</p></li><li class="q-card"><b>Đổi mục tiêu sau 18 ngày</b><p>Lally và cộng sự (2010): thời gian để một hành vi thành thói quen dao động 18–254 ngày. 18 ngày là mức tối thiểu, nên app chỉ mở đổi mục tiêu sau 18 ngày thử.</p></li><li class="q-card"><b>Mốc 1 | 25 | 50 | 75 | 100%</b><p>Kivetz, Urminsky và Zheng: người dùng tăng tốc khi đến gần mốc thưởng, giảm hứng thú sau mốc đầu rồi tăng lại khi gần mốc kế tiếp, nên cần nhiều mốc dọc đường.</p></li><li class="q-card"><b>Giờ nhắc 7:00 và 20:00</b><p>Giờ 7:00 và 20:00 là quyết định của tôi, người dùng có thể đổi giờ. Nghiên cứu tham khảo: Sheeran, Listrom và Gollwitzer (2025), kế hoạch cụ thể về khi nào và ở đâu làm có hiệu quả, d từ 0,27 đến 0,66 | Bidargaddi và cộng sự (2018), nhắc lúc 12:30 tăng tương tác nhiều nhất, khoảng 8,8%, cuối tuần 19:30 tương đương | Stawarz và cộng sự (2015), gắn lời nhắc với một việc có sẵn trong ngày giúp thói quen tự động hơn nhắc theo giờ.</p></li><li class="q-card"><b>5 tiêu chí lọc: thời gian, tiền bạc, sức khoẻ, sự khả thi, rủi ro</b><p>Theo video của PGS.TS Chi Nguyễn áp dụng sách 7 Chiến Lược Thịnh Vượng &amp; Hạnh Phúc của Jim Rohn.</p></li></ul>
+  </div>
+  <div class="q-g16">
+    <h3 class="q-h20">User Flow</h3>
+    <div class="q-g8"><p class="q-p">Flow thiết lập mục tiêu ban đầu</p><img class="q-img" src="../assets/img/bc3-flow-thietlap.webp" alt="User flow thiết lập mục tiêu ban đầu" width="912" height="314" loading="lazy" decoding="async"></div>
+    <div class="q-g8"><p class="q-p">Flow check in nhiệm vụ hàng ngày</p><img class="q-img" src="../assets/img/bc3-flow-checkin.webp" alt="User flow check-in nhiệm vụ hàng ngày" width="912" height="531" loading="lazy" decoding="async"></div>
+    <div class="q-g8"><p class="q-p">Flow Recap</p><img class="q-img" src="../assets/img/bc3-flow-recap.webp" alt="User flow recap cuối tháng và review, điều chỉnh mục tiêu" width="912" height="745" loading="lazy" decoding="async"></div>
   </div>
 </section>
-<div class="b-cta"><div><b>Trải nghiệm BlueChain trên điện thoại của bạn</b><span>congkhaidoan.github.io/Bluechain</span></div><a class="btn btn-l b-btn-light" href="https://congkhaidoan.github.io/Bluechain/" target="_blank" rel="noopener"><span>Xem bản demo</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5H4.5v11h11V12M11 4.5h4.5V9M15.5 4.5 9 11"/></svg></a></div>
+
+<hr class="q-div">
+
+<section class="q-sec" id="giao-dien">
+  <div class="q-sh"><span class="q-num">03</span><h2 class="q-h28">Triển khai giao diện</h2></div>
+  <div class="q-g8">
+    <h3 class="q-h20">a. Thiết lập mục tiêu</h3>
+    <p class="q-p">Onboarding là bước đầu tiên, sau khi tạo tài khoản, user phải cho ứng dụng biết một số thông tin hiện tại để đưa ra các đề xuất được tốt hơn.</p>
+    <img class="q-img" src="../assets/img/bc3-onboarding.webp" alt="Các màn onboarding của BlueChain" width="912" height="392" loading="lazy" decoding="async">
+    <p class="q-p">Sau khi thiết lập các thông tin đầu tiên, user tạo tài khoản thành công và có thể tạo ngay mục tiêu cho mình.</p>
+    <p class="q-p">Các bước thiết lập mục tiêu bao gồm:</p>
+    <ol class="q-ol"><li>Liệt kê: trong 10 phút, viết ra mọi điều muốn làm được trong năm.</li><li>Lọc: giữ tối đa 4 mục tiêu, dựa trên 5 tiêu chí thời gian | tiền bạc | sức khoẻ | sự khả thi | rủi ro.</li><li>Phân loại và đo kết quả: chọn loại Habit, Skill hay Milestone, đặt con số cần đạt và lý do muốn làm.</li><li>Đoán tương lai: app hình dung kết quả khi user giữ được mục tiêu.</li><li>Chia nhỏ và xếp lịch: tách mục tiêu thành việc nhỏ, chọn ngày trong tuần, có thể thêm vào Lịch.</li></ol>
+    <img class="q-img" src="../assets/img/bc3-taomuctieu.webp" alt="Các màn tạo mục tiêu: liệt kê, lọc, phân loại và đo kết quả, đoán tương lai, chia nhỏ và xếp lịch" width="912" height="1392" loading="lazy" decoding="async">
+  </div>
+  <div class="q-g12">
+    <h3 class="q-h20">b. Ghi nhận mục tiêu, theo dõi tiến độ mục tiêu và recap</h3>
+    <p class="q-p">Mỗi ngày, user check-in từng nhiệm vụ ngay ở Trang chủ bằng một tấm ảnh, ảnh chỉ mình user thấy. Lần đầu, app xin quyền camera. Khi có nhiều nhiệm vụ, user chọn việc cần check-in trong danh sách. Sau khi gửi, app cộng chuỗi ngày và điểm uy tín, hỏi cảm xúc hôm nay. Chuỗi ngày có thể chia sẻ dạng story, và các mốc 1% | 25% | 50% | 75% | 100% có màn chúc mừng riêng.</p>
+    <img class="q-img" src="../assets/img/bc3-checkin.webp" alt="Các màn check-in từng nhiệm vụ bằng ảnh, chuỗi ngày và màn chúc mừng cột mốc" width="912" height="687" loading="lazy" decoding="async">
+    <p class="q-p">Tab Mục tiêu hiện điểm uy tín và % tiến độ từng mục tiêu. Trong chi tiết, user xem tiến độ theo Tuần | Tháng | Toàn bộ, lý do và con số cần đạt, cùng phần Kế hoạch và hỗ trợ (Lịch tuần và tháng | Công cụ hỗ trợ | Góc nhìn người trong ngành | Review và điều chỉnh). Điểm uy tín chỉ cộng theo chuỗi, không bao giờ bị trừ. Ảnh check-in được lưu thành album theo tháng. Khi đã đủ 4 mục tiêu, app không cho tạo thêm.</p>
+    <img class="q-img" src="../assets/img/bc3-muctieu.webp" alt="Các màn tab Mục tiêu: điểm uy tín, tiến độ từng mục tiêu, chi tiết mục tiêu, kế hoạch và album ảnh" width="912" height="1029" loading="lazy" decoding="async">
+    <p class="q-p">Cuối tháng, app tạo recap dạng story cho từng mục tiêu: ảnh check-in, điểm uy tín tăng thêm, số ngày giữ chuỗi, rồi hỏi user có hài lòng với mục tiêu không. User nhận danh hiệu và có thể chia sẻ. Khi muốn điều chỉnh, user chọn gia hạn, tạm dừng hoặc đổi mục tiêu. Nếu muốn đổi khi chưa đủ 18 ngày thử, app hỏi lý do và gợi ý cách nhẹ hơn trước khi cho đổi.</p>
+    <img class="q-img" src="../assets/img/bc3-recap.webp" alt="Các màn recap dạng story và review, điều chỉnh mục tiêu" width="912" height="492" loading="lazy" decoding="async">
+    <p class="q-p">Ngoài ra, Trang chủ thay đổi theo thời điểm trong ngày (sáng | chiều | tối | sắp hết ngày), theo số nhiệm vụ trong ngày, khi đã hoàn thành hết, khi chạm mốc chặng đường, khi có thông báo bổ sung và khi user lỡ check-in.</p>
+    <img class="q-img" src="../assets/img/bc3-home-trangthai.webp" alt="Một số trạng thái của Trang chủ theo thời điểm, số nhiệm vụ, cột mốc và khi lỡ check-in" width="912" height="417" loading="lazy" decoding="async">
+  </div>
+</section>
+
+<hr class="q-div">
+
+<section class="q-sec" id="testing">
+  <div class="q-sh"><span class="q-num">04</span><h2 class="q-h28">Testing và cải tiến</h2></div>
+  <img class="q-img" src="../assets/img/bc3-usability.webp" alt="Usability testing: 2 nhiệm vụ với 5 người 18–25 tuổi. Đặt mục tiêu đầu tiên 3/5 hoàn thành, khoảng 10 phút, SEQ 4,2. Check-in bằng ảnh 5/5 hoàn thành, khoảng 20 giây, SEQ 6,4. Các vấn đề người dùng gặp nhiều nhất và hướng cải tiến" width="912" height="418" loading="lazy" decoding="async">
+  <div class="q-g8">
+    <p class="q-p">Từ các vấn đề trên, giải pháp cải tiến được đề xuất:</p>
+    <ul class="q-ul"><li>Màn lọc mục tiêu hiện lý do theo 5 tiêu chí (thời gian, tiền bạc, sức khoẻ, sự khả thi, rủi ro), giúp user hiểu vì sao nên giữ hay gác lại và tự tin quyết định hơn.</li><li>App tự phân loại mục tiêu thành Thói quen, Kỹ năng hoặc Cột mốc; nếu thấy sai, user đổi lại trong popup Đổi loại. User bớt một bước và không phải tự hiểu thuật ngữ.</li><li>Lọc xong có màn báo thành công kèm nút "Để sau", nên user không bị ép thiết lập hết mọi thứ trong một lần.</li><li>Trang chủ nhắc những mục tiêu chưa thiết lập và dẫn tới danh sách có tiến độ (1/3) cùng gợi ý mục tiêu tiếp theo, giúp user biết còn bao nhiêu việc và dễ quay lại làm tiếp.</li><li>Ô "Con số cần đạt" có sẵn gợi ý mẫu, giúp user không bị bí khi phải tự nghĩ cách đo kết quả.</li></ul>
+  </div>
+  <img class="q-img" src="../assets/img/bc3-loc-caitien.webp" alt="Luồng cải tiến: màn lọc hiện lý do theo 5 tiêu chí, màn đã chốt mục tiêu, Trang chủ chờ thiết lập, danh sách mục tiêu cần thiết lập và popup Đổi loại" width="912" height="602" loading="lazy" decoding="async">
+</section>
+
+<section class="q-sec" id="demo">
+  <div class="q-sh"><span class="q-num">05</span><h2 class="q-h28">Demo</h2></div>
+  <div class="q-demo">
+    <iframe src="https://congkhaidoan.github.io/Bluechain/" title="Bản demo tương tác BlueChain" loading="lazy"></iframe>
+  </div>
+  <a class="q-demo-link" href="https://congkhaidoan.github.io/Bluechain/" target="_blank" rel="noopener">Mở bản demo trong tab mới<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4.5H4.5v11h11V12M11 4.5h4.5V9M15.5 4.5 9 11"/></svg></a>
+</section>
+
 <section class="z-more"><a class="z-next" href="electricbird.html" aria-label="Dự án tiếp theo: Electric Bird"><span class="z-next-l">Dự án tiếp theo</span><b class="z-next-t">Electric Bird</b></a></section>
 </div>
 </main>
