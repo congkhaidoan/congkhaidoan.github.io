@@ -682,3 +682,21 @@ html,body{overflow-x:clip}
   .q-demo-card-i{flex:none;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--bc-blue);display:flex;align-items:center;justify-content:center}
   .q-demo-card-i svg{width:22px;height:22px}
 }
+
+/* 14/12 – Tối ưu tương tác: bổ sung hover còn thiếu, chỉ áp cho thiết bị có chuột */
+.seg button{transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.seg button:focus-visible{outline:none;box-shadow:var(--ring)}
+.note a,.q-demo-link{transition:color var(--dur) var(--ease),text-decoration-color var(--dur) var(--ease)}
+.q-demo-link svg{transition:transform var(--dur) var(--ease)}
+@media (hover:hover){
+  .seg button[aria-pressed=false]:hover{background:rgba(19,18,16,.06);color:var(--content-strongest)}
+  .tl-item li a:hover,.note a:hover{color:var(--content-strongest)}
+  .z-quote a:hover{color:var(--brand-10)}
+  .q-demo-link:hover{color:var(--brand-10)}
+  .q-demo-link:hover svg{transform:translate(2px,-2px)}
+}
+/* Người dùng bật "giảm chuyển động": tắt cuộn mượt và mọi chuyển động */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
