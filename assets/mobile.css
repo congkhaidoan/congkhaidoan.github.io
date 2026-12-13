@@ -46,6 +46,7 @@
 /* Màn cảm ứng: bỏ hiệu ứng hover bị "dính" sau khi chạm */
 @media (hover:none){
   .b-card:hover,.b-qs li:hover,.b-stat:hover{border-color:var(--border-light);box-shadow:var(--card-sh)}
+  .card:hover .cover>img,.card:hover .open,.next:hover svg,.project:hover .go svg,.z-next:hover .z-next-t{transform:none}
 }
 
 /* ===== Menu hamburger (13/12/2026) ===== */
@@ -62,8 +63,9 @@
   /* Trang dự án: chỉ icon (đã có nút Quay lại bên cạnh) */
   html.js .case3 .menu-cur{display:none}
   html.js .case3 .menu-toggle{padding:0;justify-content:center;width:44px}
-  html.js .menu{z-index:20;background:var(--bg-canvas);padding:8px 0}
-  html.js .case3 .menu{padding:0;position:relative}
+  html.js .menu{z-index:20;background:var(--bg-canvas);padding:8px 0;min-height:60px}
+  /* min-height giữ chỗ cho nút menu trước khi menu.js chạy, tránh nội dung bị đẩy xuống (CLS) */
+  html.js .case3 .menu{padding:0;position:relative;min-height:44px}
   html.js .menu ul{display:none;position:absolute;top:100%;left:0;right:0;margin-top:4px;flex-direction:column;gap:0;padding:8px;background:var(--bg-surface);border:1px solid var(--border-light);border-radius:var(--r-l);box-shadow:var(--shadow-2)}
   html.js .case3 .menu ul{left:auto;right:0;min-width:220px}
   html.js .menu.open ul{display:flex}
