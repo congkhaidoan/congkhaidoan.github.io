@@ -656,3 +656,16 @@ html,body{overflow-x:clip}
   .q-sec,.q-head{scroll-margin-top:84px}
 }
 @media (prefers-reduced-motion:reduce){.q-btn{transition:none}}
+
+/* ===== Trang chi tiết dự án: 2 bên trống, nút "Work" như Figma (13/12/2026) ===== */
+.btn-work{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px 0 12px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);font:500 14px/20px var(--font);letter-spacing:-.14px;text-decoration:none;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
+.btn-work svg{width:16px;height:16px;flex:none}
+.btn-work:hover{background:var(--bg-canvas);border-color:rgba(36,29,2,.28)}
+.btn-work:focus-visible{outline:none;box-shadow:var(--ring)}
+.btn-work-fix{position:fixed;top:40px;left:40px;z-index:30;opacity:0;visibility:hidden;transform:translateY(-6px);box-shadow:0 2px 8px rgba(19,18,16,.08)}
+.btn-work-fix.show{opacity:1;visibility:visible;transform:none}
+.q-head .btn-work{margin-bottom:-8px}
+@media (min-width:901px){.case-clean .case3>aside{display:none}.case-clean .case3>main{grid-column:2}}
+@media (max-width:900px){.btn-work{display:none!important}}
+@media (prefers-reduced-motion:reduce){.btn-work{transition:none}}
+.q-ul-tail{margin-bottom:4px}
