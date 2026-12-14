@@ -487,3 +487,9 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
   .q-2,.q-3,.q-legend{grid-template-columns:1fr}
   .q-jump a{height:44px}
 }
+/* Spacing phân nhóm mục Nghiên cứu (Figma 441:2255): giữa nhóm 56, giữa card 24, tiêu đề tới khối 16–24, tiêu đề với câu dẫn 8 */
+#nghien-cuu.q-sec{gap:64px}
+#nghien-cuu .q-g8{gap:24px}
+#nghien-cuu .q-tiles{gap:24px}
+#nghien-cuu .q-g8>.q-h20+.q-p{margin-top:-16px}
+#nghien-cuu .q-g8>.q-sub{margin-top:32px;margin-bottom:-8px}
