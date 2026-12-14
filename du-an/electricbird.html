@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Electric Bird | Case study | Đoàn Công Khải</title>
+<title>Electric Bird | Dự án | Đoàn Công Khải</title>
 <meta name="description" content="Thiết kế lại web application quản lý dự án điện năng lượng mặt trời: một nền tảng chung cho mọi dự án rooftop và farm, qua Dashboard, hệ thống thông báo và AI Insight.">
-<meta property="og:title" content="Electric Bird | Case study | Đoàn Công Khải">
+<meta property="og:title" content="Electric Bird | Dự án | Đoàn Công Khải">
 <meta property="og:description" content="Thiết kế lại web application quản lý dự án điện năng lượng mặt trời: một nền tảng chung cho mọi dự án rooftop và farm, qua Dashboard, hệ thống thông báo và AI Insight.">
 <meta property="og:image" content="https://congkhaidoan.github.io/assets/img/eb-bia.webp">
 <link rel="canonical" href="https://congkhaidoan.github.io/du-an/electricbird.html">
@@ -28,10 +28,10 @@
 
 <section class="c-profile">
   <h1 class="c-title">Electric Bird</h1>
-  <p class="c-desc">Thiết kế lại web application hệ thống quản lý dự án điện năng lượng mặt trời ở các nhà máy/xưởng sản xuất. Tối ưu giúp người vận hành dự án nắm bắt thông tin nhanh chóng thông qua Dashboard, hệ thống thông báo và AI Insight.</p>
+  <p class="c-desc">Thiết kế lại web application quản lý các dự án điện mặt trời trên mái nhà máy và xưởng sản xuất, giúp người vận hành nắm tình hình nhanh qua Dashboard, hệ thống thông báo và AI Insight.</p>
   <dl class="c-details">
     <div><dt>Năm</dt><dd>2026</dd></div>
-    <div><dt>Trong thời gian</dt><dd>3 tháng</dd></div>
+    <div><dt>Thời lượng</dt><dd>3 tháng</dd></div>
     <div><dt>Vai trò</dt><dd>UI/UX Designer</dd></div>
     <div><dt>Trạng thái</dt><dd>Đã phát hành</dd></div>
   </dl>
@@ -42,12 +42,12 @@
 <section class="c-sec">
   <h2 class="c-h2">Bối cảnh</h2>
   <p>Electric Bird cung cấp dịch vụ O&amp;M (vận hành và bảo trì) cho hệ thống điện mặt trời rooftop trên các nhà máy, xưởng sản xuất lớn và farm (cánh đồng pin mặt trời). <strong>Mỗi dự án có tấm pin và thiết bị khác nhau, đặc biệt là phần mềm vận hành khác nhau.</strong> Muốn nắm tình hình, đội vận hành phải chuyển qua nhiều phần mềm, gọi điện, nhắn Zalo, nên không có cái nhìn chung và không cập nhật ngay được khi có sự cố. Công ty cần một nền tảng quản lý thống nhất toàn bộ thông tin vận hành của mọi dự án.</p>
-  <p>Người dùng chính là <strong>PM quản lý dự án</strong> và <strong>phía chủ đầu tư</strong>, mở hệ thống lên để xem hoạt động của dự án. Yêu cầu đến từ PM kèm các nguồn tham khảo PM cung cấp; tôi đọc và phân tích các nguồn đó để hiểu nghiệp vụ vận hành điện mặt trời.</p>
+  <p>Người dùng hằng ngày là <strong>PM vận hành</strong> và <strong>kỹ thuật viên hiện trường</strong>. Chủ đầu tư chỉ vào xem khoảng 1 lần mỗi tháng. Yêu cầu đến từ PM kèm các nguồn tham khảo PM cung cấp; tôi đọc và phân tích các nguồn đó để hiểu nghiệp vụ vận hành điện mặt trời.</p>
 </section>
 <section class="c-sec">
   <h3 class="c-h3">Persona</h3>
   <p>Project Manager phía Electric Bird, quản lý vận hành các dự án điện mặt trời mà công ty làm O&amp;M.</p>
-  <p>Việc hàng ngày:</p>
+  <p>Việc hằng ngày:</p>
   <ul>
     <li>Mở dashboard xem chỉ số live trong ngày của tất cả dự án.</li>
     <li>Theo dõi danh sách Alarm theo mức Critical, Warning, Info | mở chi tiết sự cố (mã lỗi, thiết bị bị ảnh hưởng, telemetry tại thời điểm lỗi).</li>
@@ -59,39 +59,23 @@
 <section class="c-sec">
   <h3 class="c-h3">Pain point</h3>
   <ul>
-    <li>Mỗi dự án một phần mềm vận hành riêng → phải chuyển qua lại nhiều phần mềm để kiểm tra tình trạng.</li>
+    <li>Mỗi dự án một phần mềm vận hành riêng, nên phải chuyển qua lại nhiều phần mềm để kiểm tra tình trạng.</li>
     <li>Phải đăng nhập nhiều tài khoản trên nhiều phần mềm quản lý của các hãng thiết bị khác nhau.</li>
     <li>Mỗi phần mềm của hãng gọi trạng thái, đặt số liệu theo cách khác nhau, khó so sánh giữa các dự án.</li>
     <li>Ngoài phần mềm, tình hình còn nắm qua báo cáo, gọi điện, nhắn Zalo | không cập nhật ngay khi có sự cố.</li>
-    <li>Dashboard PM tự dựng đang thiếu phân cấp và nhóm thông tin, thiếu cách nói trực tiếp cho user biết</li>
+    <li>Dashboard PM tự dựng thiếu phân cấp, chưa nhóm thông tin và chưa cho user biết ngay điều gì cần chú ý.</li>
   </ul>
 </section>
-<figure class="c-fig"><img class="c-img" src="../assets/img/eb-portal-pm.webp" alt="Dashboard ban đầu do PM dựng: nền tối, nhiều khối số liệu, biểu đồ và bản đồ thế giới" width="901" height="643" loading="lazy"><figcaption>“Dashboard/UI ban đầu được PM cung cấp (file .html)"</figcaption></figure>
+<figure class="c-fig"><img class="c-img" src="../assets/img/eb-portal-pm.webp" alt="Dashboard ban đầu do PM dựng: nền tối, nhiều khối số liệu, biểu đồ và bản đồ thế giới" width="901" height="643" loading="lazy"><figcaption>Dashboard ban đầu do PM dựng (file .html)</figcaption></figure>
 <hr class="c-divider">
 <section class="c-sec">
-  <h2 class="c-h2">Xác định yêu cầu.</h2>
-  <div class="c-callout"><p>Cần thiết kế dashboard chung nhiều dự án, theo định hướng giúp user nắm bắt được tình hệ thống hiện tại đang vận hành, phát hiện ngay có sự cố ở vị trí nào.</p></div>
+  <h2 class="c-h2">Xác định yêu cầu</h2>
+  <div class="c-callout"><p>Cần thiết kế dashboard chung nhiều dự án, theo định hướng giúp user nắm được tình hình vận hành hiện tại và phát hiện ngay sự cố xảy ra ở đâu.</p></div>
 </section>
-<hr class="c-divider">
-<section class="c-sec"><h2 class="c-h2">Phát triển</h2><div class="c-cards">
-<div class="c-card"><ol start="1"><li>Cần cập nhật thông báo ngay khi có sự cố xảy ra.</li></ol></div>
-<div class="c-card"><ol start="2"><li>&#8203;</li></ol></div>
-<div class="c-card"><ol start="1"><li>Cần cập nhật thông báo ngay khi có sự cố xảy ra.</li></ol></div>
-</div></section>
-<section class="c-sec"><h2 class="c-h2">Phát triển</h2><div class="c-cards">
-<div class="c-card"><ol start="1"><li>Cần cập nhật thông báo ngay khi có sự cố xảy ra.</li></ol></div>
-<div class="c-card"><ol start="2"><li>&#8203;</li></ol></div>
-<div class="c-card"><ol start="1"><li>Cần cập nhật thông báo ngay khi có sự cố xảy ra.</li></ol></div>
-</div></section>
-<section class="c-sec"><h2 class="c-h2">Phát triển</h2><div class="c-cards">
-<div class="c-card"><ol start="1"><li>Cần cập nhật thông báo ngay khi có sự cố xảy ra.</li></ol></div>
-<div class="c-card"><ol start="2"><li>&#8203;</li></ol></div>
-<div class="c-card"><ol start="1"><li>Cần cập nhật thông báo ngay khi có sự cố xảy ra.</li></ol></div>
-</div></section>
 <hr class="c-divider">
 <section class="c-sec">
   <h2 class="c-h2">Thực hiện</h2>
-  <figure class="c-fig"><img class="c-img" src="../assets/img/eb-dashboard-moi.webp" alt="Dashboard mới của Electric Bird: lời chào, AI Insight, điểm sức khoẻ hệ thống, tổng năng lượng, bản đồ nhà máy" width="901" height="868" loading="lazy"><figcaption class="strong">“Dashboard/UI ban đầu được PM cung cấp (file .html)"</figcaption></figure>
+  <figure class="c-fig"><img class="c-img" src="../assets/img/eb-dashboard-moi.webp" alt="Dashboard mới của Electric Bird: lời chào, AI Insight, điểm sức khoẻ hệ thống, tổng năng lượng, bản đồ nhà máy" width="901" height="868" loading="lazy"><figcaption class="strong">Dashboard mới: AI Insight, điểm sức khoẻ hệ thống, tổng năng lượng và bản đồ nhà máy</figcaption></figure>
 </section>
 <img class="c-img" src="../assets/img/eb-thongbao.webp" alt="Màn Thông báo: danh sách sự cố bên trái, chi tiết sự cố và AI phân tích bên phải, kèm chú thích thiết kế" width="901" height="686" loading="lazy">
 <hr class="c-divider">
