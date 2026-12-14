@@ -1,6 +1,6 @@
 # Portfolio Đoàn Công Khải
 
-UI/UX Designer | B2B/SaaS. Web tĩnh (HTML/CSS/JS thuần, không build), dựng theo khung Figma "New port – new mindset" và token ZEN.Kaiz PRO, brand MyPFLO.
+Product Designer | B2B/SaaS. Web tĩnh (HTML/CSS/JS thuần, không build), dựng theo khung Figma "New port – new mindset" và token ZEN.Kaiz PRO, brand MyPFLO.
 
 - `index.html`: Dự án (Electric Bird, BlueChain)
 - `du-an/electricbird.html`, `du-an/bluechain.html`: trang chi tiết dự án
