@@ -385,3 +385,44 @@ html,body{overflow-x:clip}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
+
+/* ===== Trang Dự án: micro interaction + bố cục (14/12/2026, theo Figma frame 430:1751 / 430:1849) ===== */
+.home{--ease-out:cubic-bezier(.2,.7,.3,1)}
+/* Cột trái: Hồ sơ và Thông tin dự án chồng cùng một chỗ, đổi bằng mờ dần + trượt 8px, không nhảy bố cục */
+.side-swap{display:grid;align-items:start}
+.side-swap>*{grid-area:1/1}
+@media (hover:hover) and (min-width:901px){
+  .home .proj-info{display:flex;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out),visibility 0s 240ms}
+  .home .profile{transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out),visibility 0s}
+  .home .side.show-proj .profile{display:flex;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity 200ms var(--ease-out),transform 200ms var(--ease-out),visibility 0s 200ms}
+  .home .side.show-proj .proj-info{opacity:1;visibility:visible;transform:none;transition:opacity 240ms var(--ease-out),transform 240ms var(--ease-out),visibility 0s}
+
+  /* Menu: mục chưa chọn hiện mũi tên trượt vào khi rê, giống mục đang chọn */
+  .home .menu a svg{display:block;width:0;margin-right:-4px;opacity:0;transform:translateX(-6px);transition:width 200ms var(--ease-out),margin 200ms var(--ease-out),opacity 200ms var(--ease-out),transform 200ms var(--ease-out)}
+  .home .menu a:hover svg,.home .menu a:focus-visible svg,.home .menu a[aria-current=page] svg{width:20px;margin-right:0;opacity:1;transform:none}
+
+  /* Card bên cạnh mờ đi để tập trung vào dự án đang xem */
+  .home .card{transition:opacity 240ms var(--ease-out)}
+  .home .cards:has(.card:hover) .card:not(:hover),.home .cards:has(.card:focus-visible) .card:not(:focus-visible){opacity:.55}
+}
+/* Bìa phóng nhẹ cho cả 2 card; tên dự án giữ màu chữ (không đổi cam) */
+.home .card .cover>img,.home .card .bc-cover{transition:transform 420ms var(--ease-out)}
+.home .card:hover .cover>img,.home .card:hover .bc-cover,.home .card:focus-visible .cover>img,.home .card:focus-visible .bc-cover{transform:scale(1.03)}
+.home .card:hover .cap b{color:var(--content-strongest)}
+.home .card:active .cover{transform:scale(.985)}
+/* Nút mũi tên: không dịch nút (tránh tràn mép), mũi tên trượt ra phải rồi vào lại từ trái */
+.home .card .open{overflow:hidden;transition:background-color var(--dur) var(--ease)}
+.home .card:hover .open,.home .card:focus-visible .open{transform:none;background:#3a3834}
+.home .card:hover .open svg,.home .card:focus-visible .open svg{animation:arrow-thru 360ms var(--ease-out)}
+@keyframes arrow-thru{0%{transform:none}45%{transform:translateX(140%);opacity:0}46%{transform:translateX(-140%);opacity:0}100%{transform:none;opacity:1}}
+/* Lúc tải trang: 2 card hiện dần từ dưới lên, lệch nhau 80ms */
+html.js .home .card{animation:card-in 500ms var(--ease-out) backwards}
+html.js .home .card:nth-child(2){animation-delay:80ms}
+@keyframes card-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+/* Bố cục: màn 1181–1600px để 2 card nằm cạnh nhau, thấy cả 2 dự án ngay màn đầu */
+@media (min-width:1181px) and (max-width:1600px){
+  .home .shell{grid-template-columns:minmax(340px,460px) minmax(0,1fr)}
+  .home .cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr))}
+}
+@media (hover:none){.home .card:hover .cover>img,.home .card:hover .bc-cover{transform:none}.home .card:hover .open svg{animation:none}}
+@media (prefers-reduced-motion:reduce){html.js .home .card{animation:none}.home .card:hover .open svg{animation:none}}
