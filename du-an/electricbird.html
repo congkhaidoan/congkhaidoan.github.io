@@ -5,86 +5,209 @@
 <script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Electric Bird | Dự án | Đoàn Công Khải</title>
-<meta name="description" content="Thiết kế lại web application quản lý dự án điện năng lượng mặt trời: một nền tảng chung cho mọi dự án rooftop và farm, qua Dashboard, hệ thống thông báo và AI Insight.">
+<meta name="description" content="Electric Bird: dashboard gom số liệu của mọi dự án điện mặt trời về một chỗ cho PM vận hành. Case study Product Design: chọn thông tin, thông báo sự cố gom nhóm, AI Insight và System Health bấm được.">
 <meta property="og:title" content="Electric Bird | Dự án | Đoàn Công Khải">
-<meta property="og:description" content="Thiết kế lại web application quản lý dự án điện năng lượng mặt trời: một nền tảng chung cho mọi dự án rooftop và farm, qua Dashboard, hệ thống thông báo và AI Insight.">
+<meta property="og:description" content="Electric Bird: dashboard gom số liệu của mọi dự án điện mặt trời về một chỗ cho PM vận hành. Case study Product Design: chọn thông tin, thông báo sự cố gom nhóm, AI Insight và System Health bấm được.">
 <meta property="og:image" content="https://congkhaidoan.github.io/assets/img/eb-bia.webp">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://congkhaidoan.github.io/du-an/electricbird.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/mobile.css">
 </head>
-<body class="case-clean">
+<body class="bc3 eb case-clean">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <div class="case3">
-<a class="btn-work btn-work-fix" href="../index.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Work</a>
+<a class="btn-work btn-work-fix" href="../index.html" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Dự án</a>
 <aside>
-<a class="btn btn-tertiary btn-back" href="../index.html"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Work</span></a>
-<nav class="menu" aria-label="Menu chính"><p class="cap">Menu</p><ul><li><a href="../index.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>Dự án</a></li><li><a href="../about.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>Về tôi</a></li><li><a href="../playground.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>Hoạt động</a></li></ul></nav>
+<a class="btn btn-tertiary btn-back" href="../index.html"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg><span>Dự án</span></a>
+<nav class="menu" aria-label="Menu chính"><p class="cap">Menu</p><ul><li><a href="../index.html" aria-current="page"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg><span>Dự án</span></a></li><li><a href="../about.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg><span>Về tôi</span></a></li><li><a href="../playground.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg><span>Hoạt động</span></a></li></ul></nav>
+<nav class="b-toc" aria-label="Mục lục case study"><p class="cap">Trong trang này</p><ol><li><a href="#tong-quan"><span>–</span>Tổng quan</a></li><li><a href="#boi-canh"><span>01</span>Bối cảnh, người dùng và vấn đề</a></li><li><a href="#chon-thong-tin"><span>02</span>Chọn thông tin cho dashboard</a></li><li><a href="#trien-khai"><span>03</span>Triển khai dashboard</a></li><li><a href="#ket-qua"><span>04</span>Kết quả và bài học</a></li></ol></nav>
 </aside>
 <main id="main">
-  <a class="btn-work" href="../index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Work</a>
+<div class="q">
 
-<section class="c-profile">
-  <h1 class="c-title">Electric Bird</h1>
-  <p class="c-desc">Thiết kế lại web application quản lý các dự án điện mặt trời trên mái nhà máy và xưởng sản xuất, giúp người vận hành nắm tình hình nhanh qua Dashboard, hệ thống thông báo và AI Insight.</p>
-  <dl class="c-details">
+<header class="q-head" id="tong-quan">
+  <a class="btn-work" href="../index.html"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5"/></svg>Dự án</a>
+  <div class="q-badges"><span>Dự án thực tế</span><span>B2B SaaS</span><span>Dashboard vận hành</span></div>
+  <div class="q-title">
+    <h1 class="q-h1">Một dashboard cho mọi dự án điện mặt trời mà PM đang vận hành.</h1>
+    <p class="q-p">Electric Bird làm O&amp;M (vận hành và bảo trì) cho các nhà máy và farm điện mặt trời lớn. Thiết bị mỗi dự án đến từ một hãng khác nhau, mỗi hãng một phần mềm. Tôi thiết kế dashboard gom số liệu mọi dự án về một chỗ, xếp theo thứ tự PM cần xem.</p>
+  </div>
+  <dl class="q-info">
     <div><dt>Năm</dt><dd>2026</dd></div>
+    <div><dt>Vai trò</dt><dd>Product Designer</dd></div>
+    <div><dt>Đội ngũ</dt><dd>1 PM | 1 FE | 1 BE</dd></div>
     <div><dt>Thời lượng</dt><dd>3 tháng</dd></div>
-    <div><dt>Vai trò</dt><dd>UI/UX Designer</dd></div>
+    <div><dt>Phạm vi của tôi</dt><dd>Phỏng vấn | UX | UI | UI Kit | Bàn giao dev</dd></div>
+    <div><dt>Nền tảng</dt><dd>Web application</dd></div>
     <div><dt>Trạng thái</dt><dd>Đã phát hành</dd></div>
+    <div><dt>Công cụ</dt><dd>Figma</dd></div>
   </dl>
-  <div class="badges"><span class="badge-m">SaaS</span><span class="badge-m">Solar</span><span class="badge-m">Management</span><span class="badge-m">Web Application</span></div>
-</section>
-<img class="c-img" src="../assets/img/eb-bia.webp" alt="Ảnh bìa Electric Bird: Solar, SaaS, Web App" width="901" height="540">
-<hr class="c-divider">
-<section class="c-sec">
-  <h2 class="c-h2">Bối cảnh</h2>
-  <p>Electric Bird cung cấp dịch vụ O&amp;M (vận hành và bảo trì) cho hệ thống điện mặt trời rooftop trên các nhà máy, xưởng sản xuất lớn và farm (cánh đồng pin mặt trời). <strong>Mỗi dự án có tấm pin và thiết bị khác nhau, đặc biệt là phần mềm vận hành khác nhau.</strong> Muốn nắm tình hình, đội vận hành phải chuyển qua nhiều phần mềm, gọi điện, nhắn Zalo, nên không có cái nhìn chung và không cập nhật ngay được khi có sự cố. Công ty cần một nền tảng quản lý thống nhất toàn bộ thông tin vận hành của mọi dự án.</p>
-  <p>Người dùng hằng ngày là <strong>PM vận hành</strong> và <strong>kỹ thuật viên hiện trường</strong>. Chủ đầu tư chỉ vào xem khoảng 1 lần mỗi tháng. Yêu cầu đến từ PM kèm các nguồn tham khảo PM cung cấp; tôi đọc và phân tích các nguồn đó để hiểu nghiệp vụ vận hành điện mặt trời.</p>
-</section>
-<section class="c-sec">
-  <h3 class="c-h3">Persona</h3>
-  <p>Project Manager phía Electric Bird, quản lý vận hành các dự án điện mặt trời mà công ty làm O&amp;M.</p>
-  <p>Việc hằng ngày:</p>
-  <ul>
-    <li>Mở dashboard xem chỉ số live trong ngày của tất cả dự án.</li>
-    <li>Theo dõi danh sách Alarm theo mức Critical, Warning, Info | mở chi tiết sự cố (mã lỗi, thiết bị bị ảnh hưởng, telemetry tại thời điểm lỗi).</li>
-    <li>Tạo phiếu xử lý (Create Work Order) khi có sự cố cần kiểm tra gấp.</li>
-    <li>Lên lịch bảo trì theo gợi ý, ví dụ vệ sinh panel khi AI báo sụt hiệu suất do bụi.</li>
-    <li>Xem, xuất báo cáo định kỳ cho chủ đầu tư.</li>
-  </ul>
-</section>
-<section class="c-sec">
-  <h3 class="c-h3">Pain point</h3>
-  <ul>
-    <li>Mỗi dự án một phần mềm vận hành riêng, nên phải chuyển qua lại nhiều phần mềm để kiểm tra tình trạng.</li>
-    <li>Phải đăng nhập nhiều tài khoản trên nhiều phần mềm quản lý của các hãng thiết bị khác nhau.</li>
-    <li>Mỗi phần mềm của hãng gọi trạng thái, đặt số liệu theo cách khác nhau, khó so sánh giữa các dự án.</li>
-    <li>Ngoài phần mềm, tình hình còn nắm qua báo cáo, gọi điện, nhắn Zalo | không cập nhật ngay khi có sự cố.</li>
-    <li>Dashboard PM tự dựng thiếu phân cấp, chưa nhóm thông tin và chưa cho user biết ngay điều gì cần chú ý.</li>
-  </ul>
-</section>
-<figure class="c-fig"><img class="c-img" src="../assets/img/eb-portal-pm.webp" alt="Dashboard ban đầu do PM dựng: nền tối, nhiều khối số liệu, biểu đồ và bản đồ thế giới" width="901" height="643" loading="lazy"><figcaption>Dashboard ban đầu do PM dựng (file .html)</figcaption></figure>
-<hr class="c-divider">
-<section class="c-sec">
-  <h2 class="c-h2">Xác định yêu cầu</h2>
-  <div class="c-callout"><p>Cần thiết kế dashboard chung nhiều dự án, theo định hướng giúp user nắm được tình hình vận hành hiện tại và phát hiện ngay sự cố xảy ra ở đâu.</p></div>
-</section>
-<hr class="c-divider">
-<section class="c-sec">
-  <h2 class="c-h2">Thực hiện</h2>
-  <figure class="c-fig"><img class="c-img" src="../assets/img/eb-dashboard-moi.webp" alt="Dashboard mới của Electric Bird: lời chào, AI Insight, điểm sức khoẻ hệ thống, tổng năng lượng, bản đồ nhà máy" width="901" height="868" loading="lazy"><figcaption class="strong">Dashboard mới: AI Insight, điểm sức khoẻ hệ thống, tổng năng lượng và bản đồ nhà máy</figcaption></figure>
-</section>
-<img class="c-img" src="../assets/img/eb-thongbao.webp" alt="Màn Thông báo: danh sách sự cố bên trái, chi tiết sự cố và AI phân tích bên phải, kèm chú thích thiết kế" width="901" height="686" loading="lazy">
-<hr class="c-divider">
-<section class="z-more"><a class="z-next" href="bluechain.html" aria-label="Dự án tiếp theo: BlueChain"><span class="z-next-l">Dự án tiếp theo</span><b class="z-next-t">BlueChain</b></a></section>
+  <nav class="q-jump" aria-label="Các mục trong case study"><a href="#boi-canh">01 Bối cảnh</a><a href="#chon-thong-tin">02 Chọn thông tin</a><a href="#trien-khai">03 Triển khai</a><a href="#ket-qua">04 Kết quả</a></nav>
+</header>
 
+<section class="q-claim" aria-label="Tuyên bố sản phẩm">
+  <p class="q-claim-s" data-word-reveal>PM không thiếu dữ liệu, họ thiếu một chỗ để thấy tất cả.</p>
+  <p class="q-claim-l" data-fade-reveal>Tôi gom số liệu từ nhiều phần mềm của hãng về <em>một dashboard</em>, xếp theo <em>mức khẩn cấp</em>.</p>
+</section>
+
+<section class="q-block" aria-label="Tóm tắt">
+  <div class="q-sum">
+    <div class="q-sum-col">
+      <div class="q-sum-i"><h2 class="q-sum-h">Vấn đề</h2><div class="q-sum-c"><b>Nhiều phần mềm, không có bức tranh chung</b><p>PM phải chuyển qua lại phần mềm của từng hãng, khó định vị sự cố và không thấy tình hình chung của nhiều dự án.</p></div></div>
+      <div class="q-sum-i"><h2 class="q-sum-h">Vai trò</h2><div class="q-sum-c"><b>Product Designer</b><p>Phỏng vấn PM, thiết kế UX/UI, dựng UI Kit và bàn giao cho đội dev.</p></div></div>
+    </div>
+    <div class="q-sum-col">
+      <div class="q-sum-i"><h2 class="q-sum-h">Hành động</h2><div class="q-sum-c"><b>Dùng bản nháp AI làm wireframe để phỏng vấn</b><p>So bản nháp với nhu cầu thật của PM để chọn thông tin cần xem trước, rồi thiết kế thông báo gom nhóm, System Health và AI Insight.</p></div></div>
+      <div class="q-sum-i"><h2 class="q-sum-h">Kết quả</h2><div class="q-sum-c"><b>Dashboard chung đã phát hành</b><p>Gom số liệu, thông báo theo nhóm và System Health bấm được đến danh sách thiết bị.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="q-div">
+
+<section class="q-sec" id="boi-canh">
+  <div class="q-sh"><span class="q-num">01</span><h2 class="q-h28">Bối cảnh, người dùng và vấn đề</h2></div>
+  <div class="q-g8">
+    <h3 class="q-h20">Bối cảnh</h3>
+    <p class="q-p">Các dự án Electric Bird quản lý đều là nhà máy và farm lớn, mỗi dự án hàng nghìn tấm pin. Thiết bị đến từ nhiều hãng như Huawei, GoodWe…, mỗi hãng có phần mềm quản lý và giao diện riêng.</p>
+  </div>
+  <div class="q-g8">
+    <h3 class="q-h20">Người dùng</h3>
+    <p class="q-p">Người dùng chính là đội vận hành, cụ thể là PM của các dự án. Một PM có thể quản lý cùng lúc nhiều dự án.</p>
+    <ul class="q-tiles q-2">
+      <li class="q-tile"><b class="q-tt">PM vận hành (chính)</b><p class="q-tx">Mỗi ngày xem số liệu, cảnh báo và sự cố của mọi dự án mình phụ trách.</p></li>
+      <li class="q-tile"><b class="q-tt">Khách tham quan | Chủ đầu tư (phụ)</b><p class="q-tx">Xem dashboard khi công ty chiếu giới thiệu, hoặc khoảng 1 lần mỗi tháng.</p></li>
+    </ul>
+  </div>
+  <div class="q-g8">
+    <h3 class="q-h20">Phỏng vấn PM: 3 vấn đề</h3>
+    <p class="q-p">Qua trao đổi với PM, tôi xác định 3 vấn đề:</p>
+    <ul class="q-tiles q-3">
+      <li class="q-tile"><b class="q-tt">Chuyển qua lại nhiều phần mềm</b><p class="q-tx">Mỗi ngày phải mở lần lượt ứng dụng của từng hãng để kiểm tra dự án.</p></li>
+      <li class="q-tile"><b class="q-tt">Sự cố khó định vị, phát hiện chậm</b><p class="q-tx">Khó biết vị trí sự cố và không phát hiện được ngay khi xảy ra.</p></li>
+      <li class="q-tile"><b class="q-tt">Thiếu bức tranh tổng</b><p class="q-tx">Phần mềm hãng chỉ có thông tin thiết bị, không có tình hình chung của dự án.</p></li>
+    </ul>
+  </div>
+  <div class="q-ps"><span class="q-ps-b">Vấn đề cần giải</span><p>PM cần nắm tình hình mọi dự án ở một nơi, dù thiết bị đến từ hãng nào, và biết sự cố ngay khi xảy ra.</p></div>
+</section>
+
+<hr class="q-div">
+
+<section class="q-sec" id="chon-thong-tin">
+  <div class="q-sh"><span class="q-num">02</span><h2 class="q-h28">Chọn thông tin cho dashboard</h2></div>
+  <div class="q-g8">
+    <h3 class="q-h20">Bản nháp AI làm wireframe để phỏng vấn</h3>
+    <p class="q-p">PM tổng dùng AI dựng một bản dashboard nháp. Tôi đặt bản nháp trước mặt PM và hỏi: thông tin nào cần xem đầu tiên, thông tin nào xem sau, thông tin nào không cần đặt trên dashboard.</p>
+    <div class="eb-pair">
+      <figure class="q-g8"><img class="q-img" src="../assets/img/eb-portal-pm.webp" alt="Bản dashboard nháp do PM tổng dựng bằng AI: nền tối, nhiều khối số liệu, biểu đồ và bản đồ thế giới" width="901" height="643" loading="lazy" decoding="async"><figcaption class="q-cap">Bản nháp AI của PM tổng</figcaption></figure>
+      <figure class="q-g8"><img class="q-img" src="../assets/img/eb-dashboard-moi.webp" alt="Dashboard sau khi thiết kế lại: cập nhật trong ngày, AI Insight, System Health, năng lượng, công suất và phần General" width="901" height="868" loading="lazy" decoding="async"><figcaption class="q-cap">Bản tôi thiết kế sau phỏng vấn</figcaption></figure>
+    </div>
+  </div>
+  <div class="q-g8">
+    <h3 class="q-h20">Phân loại thông tin</h3>
+    <p class="q-p">Từ so sánh 2 bản, tôi phân loại thông tin thành 3 nhóm:</p>
+    <ul class="q-tiles q-3">
+      <li class="q-tile"><span class="q-k">Ưu tiên cao</span><b class="q-tt">Đặt trên cùng</b><ul class="eb-ul"><li>Sản lượng trong ngày</li><li>Yield | Performance Ratio</li><li>AI Insight</li><li>System Health Score</li><li>Năng lượng thực tế so với kỳ vọng</li><li>Công suất</li></ul></li>
+      <li class="q-tile"><span class="q-k">Ít ưu tiên hơn</span><b class="q-tt">Dời xuống mục General</b><ul class="eb-ul"><li>Số nhà máy và trạng thái</li><li>Bản đồ dọc theo lãnh thổ VN</li><li>Tổng công suất PV | BESS</li><li>Inverter theo hãng</li><li>Doanh thu, CO₂, than, cây từ COD</li></ul></li>
+      <li class="q-tile"><span class="q-k">Không hiển thị</span><b class="q-tt">Bỏ khỏi dashboard</b><ul class="eb-ul"><li>Bảng tài chính và tổn thất</li><li>Dự báo tháng sau</li><li>Bản đồ thế giới</li><li>Lời chào, hình minh hoạ lớn</li></ul></li>
+    </ul>
+  </div>
+  <div class="q-g8">
+    <h3 class="q-h20">Hai nhóm thông tin</h3>
+    <p class="q-p">Từ phân loại trên, tôi chia thông tin thành 2 nhóm. Nhóm 2 có lý do riêng: khi có khách tham quan, công ty chiếu dashboard lên để giới thiệu các dự án đã thầu.</p>
+    <ul class="q-tiles q-3">
+      <li class="q-tile"><b class="q-tt">1a. Thông số hoạt động trong ngày</b><p class="q-tx">Nhóm 1: thông số trực tiếp và tình hình hệ thống</p></li>
+      <li class="q-tile"><b class="q-tt">1b. Thông số chung về tình hình các dự án</b><p class="q-tx">Nhóm 1: thông số trực tiếp và tình hình hệ thống</p></li>
+      <li class="q-tile"><b class="q-tt">2. Thông tin tổng thể (General)</b><p class="q-tx">Nhóm 2: tổng quan các dự án đã thầu. Bản đồ đặt dạng dọc vì dự án trải dài Bắc–Nam.</p></li>
+    </ul>
+  </div>
+</section>
+
+<hr class="q-div">
+
+<section class="q-sec" id="trien-khai">
+  <div class="q-sh"><span class="q-num">03</span><h2 class="q-h28">Triển khai dashboard</h2></div>
+  <div class="q-g8">
+    <h3 class="q-h20">a. Cấu trúc dashboard cuối</h3>
+    <p class="q-p">Dashboard đọc từ trên xuống theo mức khẩn cấp: số liệu trong ngày và cảnh báo ở trên, thông tin tổng thể ở dưới.</p>
+    <figure class="q-g8"><img class="q-img" src="../assets/img/eb-dashboard-moi.webp" alt="Dashboard cuối của Electric Bird" width="901" height="868" loading="lazy" decoding="async"><figcaption class="q-cap">Dashboard sau khi thiết kế lại</figcaption></figure>
+    <ul class="q-tiles q-3">
+      <li class="q-tile"><b class="q-tt">1. Updates</b><p class="q-tx">Sản lượng hôm nay, Yield, PR</p></li>
+      <li class="q-tile"><b class="q-tt">2. AI Insight</b><p class="q-tx">Cảnh báo cần xử lý</p></li>
+      <li class="q-tile"><b class="q-tt">3. System Health</b><p class="q-tx">Điểm sức khoẻ, 5 trạng thái</p></li>
+    </ul>
+    <ul class="q-tiles q-2">
+      <li class="q-tile"><b class="q-tt">4. Năng lượng, công suất</b><p class="q-tx">Thực tế so với kỳ vọng</p></li>
+      <li class="q-tile"><b class="q-tt">5. General</b><p class="q-tx">Nhà máy, bản đồ dọc VN, công suất, COD</p></li>
+    </ul>
+  </div>
+  <div class="q-g8">
+    <h3 class="q-h20">b. Phát hiện sự cố kịp thời</h3>
+    <p class="q-p">Để PM nắm được sự cố bất ngờ hoặc suy hao thiết bị, phụ tùng, tôi kết hợp AI Insight, System Health và thông báo sự cố. Mỗi chức năng đến từ một ràng buộc hoặc góp ý thật, tóm lại ở 4 quyết định sau:</p>
+    <ul class="q-tiles q-2">
+      <li class="q-tile"><span class="q-k">Ràng buộc quyền dữ liệu</span><b class="q-tt">Bỏ ảnh đính kèm khỏi thông báo sự cố</b><p class="q-tx"><strong>Vấn đề:</strong> Ban đầu thông báo có kèm ảnh lúc sự cố xảy ra. Dự án có camera giám sát, nhưng quyền truy cập thuộc chủ đầu tư, Electric Bird không được vào hệ thống camera.</p><p class="q-tx"><strong>Quyết định:</strong> Tôi bỏ phần ảnh. Thông báo chỉ dùng dữ liệu của hệ thống: mức độ, thiết bị bị ảnh hưởng, bước khắc phục.</p></li>
+      <li class="q-tile"><span class="q-k">Nguy cơ quá tải thông báo</span><b class="q-tt">Gom nhóm thông báo theo 3 tiêu chí</b><p class="q-tx"><strong>Vấn đề:</strong> Hệ thống kiểm soát đến từng thiết bị (tấm PV, inverter…). Một sự cố cấp dự án có thể sinh hàng nghìn thông báo cùng lúc, PM không đọc nổi và hệ thống có nguy cơ treo.</p><p class="q-tx"><strong>Quyết định:</strong> Tôi gom nhóm theo: thuộc dự án nào | loại sự cố hoặc lỗi | khoảng thời gian xảy ra. Nhóm này cũng là cơ sở để tạo nội dung gợi ý cho AI Insight.</p></li>
+      <li class="q-tile"><span class="q-k">Edge case: báo sai</span><b class="q-tt">Phân biệt trời tối với thiết bị hỏng</b><p class="q-tx"><strong>Vấn đề:</strong> Từ chiều đến khi mặt trời lặn, bức xạ đo được giảm về 0, nhìn giống suy hao hoặc hỏng thiết bị. Nếu không xử lý, hệ thống báo sự cố sai.</p><p class="q-tx"><strong>Quyết định:</strong> Cách giải không nằm ở UI. Tôi đề xuất hệ thống so xu hướng chỉ số với các dự án khác, nhất là dự án gần nhau: khi cùng giảm đồng bộ thì không coi là sự cố.</p></li>
+      <li class="q-tile"><span class="q-k">Góp ý của PM sau khi dùng thử</span><b class="q-tt">System Health: bấm vào biểu đồ để xem thiết bị</b><p class="q-tx"><strong>Vấn đề:</strong> Bản đầu là biểu đồ phần trăm tình trạng thiết bị của mọi dự án PM quản lý. PM muốn bấm vào từng phần để biết thiết bị nào đang ở trạng thái đó.</p><p class="q-tx"><strong>Quyết định:</strong> Tôi thiết kế lại biểu đồ để nhìn ra được là bấm được. Bấm vào phần nào sẽ mở danh sách thiết bị, đã lọc sẵn theo trạng thái đó.</p></li>
+    </ul>
+    <div class="eb-pair eb-pair-top">
+      <figure class="q-g8"><img class="q-img" src="../assets/img/eb-thongbao.webp" alt="Màn Thông báo sự cố đã gom nhóm: danh sách sự cố bên trái, chi tiết và AI phân tích bên phải, không có ảnh camera" width="901" height="686" loading="lazy" decoding="async"><figcaption class="q-cap">Thông báo sự cố đã gom nhóm, không còn ảnh camera</figcaption></figure>
+      <figure class="q-g8">
+        <div class="eb-hs" data-eb-hs>
+          <div class="eb-hs-card">
+            <div class="eb-hs-top"><span class="eb-hs-t">System Health Score</span><b class="eb-hs-n">92</b><span class="eb-hs-hint">Bấm vào từng phần</span></div>
+            <div class="eb-hs-bar" role="group" aria-label="Biểu đồ trạng thái thiết bị, bấm để lọc danh sách"></div>
+            <ul class="eb-hs-leg" aria-hidden="true"></ul>
+          </div>
+          <div class="eb-hs-card">
+            <div class="eb-hs-top"><span class="eb-hs-t">Devices</span><span class="eb-hs-chip" aria-live="polite"></span></div>
+            <div class="eb-hs-list" role="table" aria-label="Danh sách thiết bị đã lọc"></div>
+          </div>
+        </div>
+        <figcaption class="q-cap">System Health sau khi PM góp ý. Bấm thử vào từng phần của biểu đồ.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<hr class="q-div">
+
+<section class="q-sec" id="ket-qua">
+  <div class="q-sh"><span class="q-num">04</span><h2 class="q-h28">Kết quả và bài học</h2></div>
+  <div class="q-g8">
+    <h3 class="q-h20">Kết quả</h3>
+    <p class="q-p">Dashboard đã phát hành. Ba kết quả dưới đây đến từ ràng buộc và góp ý khi dùng thật.</p>
+    <ul class="q-tiles q-3">
+      <li class="q-tile"><b class="q-tt">Một nơi xem mọi dự án</b><p class="q-tx">Số liệu từ nhiều phần mềm của hãng gom về một dashboard, PM không phải mở từng ứng dụng.</p></li>
+      <li class="q-tile"><b class="q-tt">Sự cố đến PM theo nhóm</b><p class="q-tx">Thông báo gom theo dự án, loại lỗi và thời gian, không bị ngập khi sự cố lớn xảy ra.</p></li>
+      <li class="q-tile"><b class="q-tt">Từ biểu đồ đến thiết bị</b><p class="q-tx">System Health bấm được, danh sách thiết bị lọc sẵn theo trạng thái PM chọn.</p></li>
+    </ul>
+  </div>
+  <div class="q-g8">
+    <h3 class="q-h20">Bài học</h3>
+    <ul class="q-tiles q-2">
+      <li class="q-tile"><b class="q-tt">Bản nháp AI là công cụ phỏng vấn tốt</b><p class="q-tx">PM chỉ ra ngay cái cần và cái thừa khi có bản nháp trước mặt.</p></li>
+      <li class="q-tile"><b class="q-tt">Một dashboard, hai kiểu người xem</b><p class="q-tx">Tách 2 nhóm thông tin để phục vụ cả PM và khách tham quan.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="z-more"><a class="z-next" href="bluechain.html" aria-label="Dự án tiếp theo: BlueChain"><span class="z-next-l">Dự án tiếp theo</span><b class="z-next-t">BlueChain</b></a></section>
+</div>
 </main>
 <div class="right" aria-hidden="true"></div>
 </div>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.b-toc a'));if(!('IntersectionObserver' in window))return;var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.classList.add('on');a.setAttribute('aria-current','location')}}})},{rootMargin:'-30% 0px -60% 0px'});
+Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});})();
+</script>
 <script src="../assets/menu.js" defer></script>
+<script src="../assets/reveal.js" defer></script>
 <script src="../assets/case-nav.js" defer></script>
+<script src="../assets/eb-health.js" defer></script>
 </body>
 </html>

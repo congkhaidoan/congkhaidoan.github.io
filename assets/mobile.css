@@ -70,3 +70,9 @@
   html.js .menu ul a svg,html.js .case3 .menu ul a svg{display:none!important}
   html.js .menu ul a[aria-current=page]{background:var(--accent-subtle);color:var(--accent-strongest)}
 }
+
+/* Trang Electric Bird */
+@media (max-width:900px){
+  .eb .q-sum{grid-template-columns:1fr}
+  .eb-pair{grid-template-columns:1fr}
+}
