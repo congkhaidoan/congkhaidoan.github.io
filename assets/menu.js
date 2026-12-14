@@ -1,6 +1,6 @@
-/* Menu mobile: thu gọn thành nút hamburger (≤900px). Desktop không dùng. */
+/* Menu mobile: thu gọn thành nút hamburger (≤900px). Desktop không dùng.
+   Class "js" đã gắn sẵn trong <head> mỗi trang (tránh xô lệch bố cục). */
 (function(){
-  var root=document.documentElement;root.classList.add('js');
   var nav=document.querySelector('nav.menu');if(!nav)return;
   var ul=nav.querySelector('ul');if(!ul)return;
   ul.id=ul.id||'menu-list';

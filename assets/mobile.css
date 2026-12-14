@@ -15,21 +15,17 @@
   .contact{gap:0 16px}
   .contact a{min-height:44px}
   .btn-back{min-width:44px;min-height:44px}
-  .back,.cv-pick .back,.note a,.tl-item li a,.b-card small a{display:inline-flex;align-items:center;min-height:44px}
+  .back,.cv-pick .back,.note a,.tl-item li a{display:inline-flex;align-items:center;min-height:44px}
   .seg button{min-height:44px}
   /* Link nằm giữa dòng chữ nhỏ: nới vùng chạm mà không làm xô dòng */
-  .b-big small a{display:inline-block;padding:14px 0;margin:-14px 0}
   .btn{min-height:44px}
 
   /* Chữ nội dung 16px như bản Figma (Body/Extra), dễ đọc trên điện thoại */
-  .profile .bio,
-  .tl-item li,
-  .b-card p,.b-callout p,.b-ol li,.z-sec>p:not(.b-note){font-size:16px;line-height:24px}
+  .profile .bio,.tl-item li{font-size:16px;line-height:24px}
   .badge{height:24px;font-size:13px}
 
   /* Chữ quá nhỏ (11px) nâng lên 12–13px */
   .c-fig figcaption{font-size:13px;line-height:18px}
-  .b-fig figcaption{font-size:13px;line-height:18px}
 
   /* Thanh menu trên cùng trang dự án dính trên đầu: chừa chỗ khi nhảy tới mục */
   .case3 [id]{scroll-margin-top:84px}
@@ -45,8 +41,7 @@
 
 /* Màn cảm ứng: bỏ hiệu ứng hover bị "dính" sau khi chạm */
 @media (hover:none){
-  .b-card:hover,.b-qs li:hover,.b-stat:hover{border-color:var(--border-light);box-shadow:var(--card-sh)}
-  .card:hover .cover>img,.card:hover .open,.next:hover svg,.project:hover .go svg,.z-next:hover .z-next-t{transform:none}
+  .card:hover .cover>img,.card:hover .open,.z-next:hover .z-next-t{transform:none}
 }
 
 /* ===== Menu hamburger (13/12/2026) ===== */
@@ -74,6 +69,4 @@
   html.js .menu ul a:active{background:var(--bg-subtle)}
   html.js .menu ul a svg,html.js .case3 .menu ul a svg{display:none!important}
   html.js .menu ul a[aria-current=page]{background:var(--accent-subtle);color:var(--accent-strongest)}
-  .menu{position:sticky;top:0}
 }
-@media (prefers-reduced-motion:reduce){html.js .menu-toggle,html.js .menu-toggle path{transition:none}}
