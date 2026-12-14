@@ -426,3 +426,14 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 }
 @media (hover:none){.home .card:hover .cover>img,.home .card:hover .bc-cover{transform:none}.home .card:hover .open svg{animation:none}}
 @media (prefers-reduced-motion:reduce){html.js .home .card{animation:none}.home .card:hover .open svg{animation:none}}
+
+/* ===== Căn giữa trang Dự án + Về tôi (14/12/2026, theo Figma 434:1818 / 434:1864 / 434:1910 / 434:1956) ===== */
+/* Menu ở trên cùng; hồ sơ (cột trái) và card/ảnh (bên phải) cùng nằm trên trục ngang giữa màn hình */
+@media (min-width:901px){
+  .home .side,.about3>.side{display:grid;grid-template-rows:1fr auto 1fr;row-gap:32px;padding:0}
+  .home .side>.menu,.about3>.side>.menu{align-self:start;padding-top:96px}
+  .home .side-swap{align-items:center}
+  .home .main{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0}
+}
+/* Tóm tắt dự án ở cột trái khi rê chuột vào card */
+.proj-info .sum{max-width:560px;font-size:16px;line-height:24px;color:var(--content-base)}
