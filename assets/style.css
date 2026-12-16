@@ -488,17 +488,49 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 #nghien-cuu .q-g8>.q-h20+.q-p{margin-top:-16px}
 #nghien-cuu .q-g8>.q-sub{margin-top:32px;margin-bottom:-8px}
 
-/* ---- Trang Electric Bird (dựng theo Figma 463:1442) ---- */
-.eb .q-cap{font:500 11px/16px var(--font);color:var(--content-light)}
+/* ---- Trang Electric Bird (dựng theo Figma "Work/Electric Bird – Đã chốt" 470:3211, 16/12) ---- */
+@media (min-width:901px){.eb .case3{grid-template-columns:minmax(0,1fr) minmax(0,912px) minmax(0,1fr)}}
+.eb .q-badges span{background:var(--bg-subtle);color:var(--content-strongest);padding:4px 8px}
+.eb .q-h1{font-size:36px;line-height:44px;letter-spacing:-.72px}
+.eb .q-num{color:var(--content-light);letter-spacing:-2.38px}
+.eb .q-h28{font-weight:600;letter-spacing:-.56px}
+.eb .q-h20{font-weight:600;letter-spacing:-.4px}
+.eb .q-cap{font:400 12px/16px var(--font);color:var(--content-light);text-align:center}
+.eb .q-sum{padding:24px;border-radius:24px}
 .eb .q-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
-.eb .q-sum-h{font:600 20px/28px var(--q-head);letter-spacing:-.2px;color:var(--content-strongest);padding:8px 16px 0}
-.eb .q-tile .q-k{font-size:12px;line-height:16px;font-weight:500;color:var(--content-light)}
+.eb .q-sum-h{font:600 28px/36px var(--q-head);letter-spacing:-.56px;padding:0 12px}
+.eb .q-sum-h.q-c-problem{color:#932600}.eb .q-sum-h.q-c-role{color:var(--content-base)}.eb .q-sum-h.q-c-action{color:#006023}.eb .q-sum-h.q-c-result{color:#00479f}
+.eb .q-tiles{gap:12px}
+.eb .q-g24{display:flex;flex-direction:column;gap:24px}
+.eb-claim{gap:12px}
+.eb-claim p{font:600 28px/36px var(--q-head);letter-spacing:-.56px;color:var(--content-base)}
+.eb-claim em{font-style:normal;color:var(--q-orange)}
+.eb-claim .eb-claim-b{color:var(--content-light)}
+.eb-hd{display:flex;flex-direction:column;gap:2px}
+.eb .q-ps{gap:12px}
+.eb .q-ps-b{background:#fff;padding:4px 8px;color:var(--content-strongest)}
+.eb .q-ps p{font:600 36px/44px var(--q-head);letter-spacing:-.72px;color:var(--on-dark)}
+.eb-r12{border-radius:12px}.eb-r0{border-radius:0}
+.eb-steps{align-items:end}
+.eb-steps>.q-tile{gap:12px}
+.eb-c-or{color:var(--q-orange)!important}.eb-c-bl{color:var(--q-blue)!important}
 .eb-ul{list-style:none;display:flex;flex-direction:column;gap:4px;padding:0;margin:0}
-.eb-ul li{font-size:14px;line-height:20px;letter-spacing:-.14px;color:var(--content-base)}
-.eb .q-tx strong{color:var(--content-strongest);font-weight:600}
-.eb .q-sec .q-tiles{gap:16px}
-.eb-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
-.eb-pair-top{margin-top:8px}
+.eb-ul li{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--content-base)}
+@media (min-width:901px){.eb-steps .eb-ul li{letter-spacing:-.4px}}
+.eb-g1{gap:12px}
+.eb-sub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.eb-sub span{border:1px dashed rgba(35,24,1,.17);border-radius:8px;padding:13px 8px;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.16px;color:var(--content-strongest)}
+.eb-dec2{grid-template-columns:minmax(0,434fr) minmax(0,466fr)}
+.eb-dec{gap:12px}
+.eb-k{font-size:12px;line-height:16px;color:var(--content-light)}
+.eb-dt{font:600 20px/28px var(--q-head);letter-spacing:-.4px;color:var(--content-strongest)}
+.eb-pr{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--q-orange)}
+.eb-quote{display:flex;gap:12px;margin:0;align-items:flex-start}
+.eb-quote span{flex:none;width:20px;font:600 58px/60px var(--q-head);color:var(--q-blue);overflow:visible}
+.eb-quote p{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--q-blue)}
+.eb-try{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.eb .z-next{min-height:372px}
+.eb .z-next-t{color:var(--q-orange)}
 .eb-hs{display:flex;flex-direction:column;gap:12px}
 .eb-hs-card{background:#fff;border:1px solid var(--border-light);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
 .eb-hs-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
