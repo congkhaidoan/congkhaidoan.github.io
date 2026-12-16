@@ -44,16 +44,13 @@
   .card:hover .cover>img,.card:hover .open,.z-next:hover .z-next-t{transform:none}
 }
 
-/* ===== Menu hamburger (13/12/2026) ===== */
-.menu-toggle{display:none}
+/* ===== Menu hamburger (13/12/2026; menu toàn màn hình 16/12/2026) ===== */
+.menu-toggle,.mnav{display:none}
 @media (max-width:900px){
   html.js .menu-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 14px 0 12px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);font:500 15px/20px var(--font);cursor:pointer;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
   html.js .menu-toggle:active{background:var(--bg-subtle)}
+  html.js .menu-toggle:focus-visible{outline:none;box-shadow:var(--ring)}
   html.js .menu-toggle svg{width:22px;height:22px;flex:none}
-  html.js .menu-toggle path{transform-origin:12px 12px;transition:transform var(--dur) var(--ease),opacity var(--dur) var(--ease)}
-  html.js .menu.open .menu-toggle .l1{transform:translateY(5px) rotate(45deg)}
-  html.js .menu.open .menu-toggle .l2{opacity:0}
-  html.js .menu.open .menu-toggle .l3{transform:translateY(-5px) rotate(-45deg)}
   html.js .menu-cur{text-transform:uppercase;letter-spacing:.2px;font-size:14px}
   /* Trang dự án: chỉ icon (đã có nút Quay lại bên cạnh) */
   html.js .case3 .menu-cur{display:none}
@@ -61,15 +58,41 @@
   html.js .menu{z-index:20;background:var(--bg-canvas);padding:8px 0;min-height:60px}
   /* min-height giữ chỗ cho nút menu trước khi menu.js chạy, tránh nội dung bị đẩy xuống (CLS) */
   html.js .case3 .menu{padding:0;position:relative;min-height:44px}
-  html.js .menu ul{display:none;position:absolute;top:100%;left:0;right:0;margin-top:4px;flex-direction:column;gap:0;padding:8px;background:var(--bg-surface);border:1px solid var(--border-light);border-radius:var(--r-l);box-shadow:var(--shadow-2)}
-  html.js .case3 .menu ul{left:auto;right:0;min-width:220px}
-  html.js .menu.open ul{display:flex}
-  html.js .menu ul li{display:block}
-  html.js .menu ul a,html.js .case3 .menu ul a{display:flex;width:100%;min-height:48px;padding:0 12px;border-radius:var(--r-m);font-size:20px;line-height:28px}
-  html.js .menu ul a:active{background:var(--bg-subtle)}
-  html.js .menu ul a svg,html.js .case3 .menu ul a svg{display:none!important}
-  html.js .menu ul a[aria-current=page]{background:var(--accent-subtle);color:var(--accent-strongest)}
+  /* Danh sách gốc + nút giao diện trên thanh trên cùng: ẩn trên mobile, đã chuyển vào menu toàn màn hình */
+  html.js .menu ul,html.js .theme-seg.in-menu,html.js [data-theme-slot]{display:none}
+
+  /* Menu toàn màn hình */
+  html.mnav-lock,html.mnav-lock body{overflow:hidden}
+  html.js .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:var(--bg-surface);color:var(--content-strongest);
+    padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+    opacity:0;transform:translateY(-8px);transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease)}
+  html.js .mnav[hidden]{display:none}
+  html.js .mnav.on{opacity:1;transform:none}
+  .mnav-top{display:flex;justify-content:flex-end;min-height:44px}
+  .mnav-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);cursor:pointer;transition:background-color var(--dur) var(--ease)}
+  .mnav-x:active{background:var(--bg-subtle)}
+  .mnav-x:focus-visible{outline:none;box-shadow:var(--ring)}
+  .mnav-x svg{width:22px;height:22px}
+  .mnav nav{flex:1;display:flex;min-height:0}
+  .mnav-list{list-style:none;margin:0 -16px;padding:0;flex:1;display:flex;flex-direction:column}
+  .mnav-list li{flex:1;display:flex;min-height:72px}
+  /* Vạch đứt giữa các mục (màu --dash theo mode) */
+  .mnav-list li+li{border-top:1px dashed var(--dash)}
+  /* Heading/1: Bricolage SemiBold 28/36, ls -0.56 */
+  .mnav-list a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;text-decoration:none;font:600 28px/36px var(--display);letter-spacing:-.56px;text-transform:uppercase;color:var(--content-strongest);transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
+  .mnav-list a svg{width:24px;height:24px;flex:none;transition:transform var(--dur) var(--ease)}
+  .mnav-list a:active{background:var(--bg-subtle)}
+  .mnav-list a:active svg{transform:translateX(4px)}
+  .mnav-list a:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--brand-9)}
+  .mnav-list a[aria-current=page]{color:var(--accent-light)}
+  .mnav-theme{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px dashed var(--dash);margin:0 -16px;padding-left:24px;padding-right:24px}
+  .mnav-theme .cap{margin:0;font:500 12px/16px var(--font);color:var(--content-base)}
+  .mnav .theme-seg{margin:0;display:flex;width:100%}
+  .theme-seg.has-text button{flex:1;width:auto;height:44px;gap:6px;font:500 14px/20px var(--font);color:var(--content-base)}
+  .theme-seg.has-text button[aria-pressed=true]{color:var(--content-strongest)}
+  .theme-seg.has-text button svg{width:18px;height:18px}
 }
+@media (max-width:900px) and (prefers-reduced-motion:reduce){html.js .mnav{transition:none;transform:none}}
 
 /* Trang Electric Bird */
 @media (max-width:900px){

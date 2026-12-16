@@ -9,22 +9,30 @@
     light:'<circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7 14 6M6 14l-1.3 1.3"/>',
     dark:'<path d="M16.5 11.6A6.6 6.6 0 0 1 8.4 3.5a6.6 6.6 0 1 0 8.1 8.1Z"/>'};
   var LABEL={system:"Theo hệ thống",light:"Giao diện sáng",dark:"Giao diện tối"};
-  var box=document.createElement("div");box.className="theme-seg";box.setAttribute("role","group");box.setAttribute("aria-label","Chọn giao diện");
-  ["system","light","dark"].forEach(function(k){
-    var b=document.createElement("button");b.type="button";b.dataset.set=k;b.setAttribute("aria-label",LABEL[k]);b.title=LABEL[k];
-    b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>';
-    b.addEventListener("click",function(){set(k)});box.appendChild(b);
-  });
-  function sync(){var p=pref();box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.set===p))})}
+  var SHORT={system:"Hệ thống",light:"Sáng",dark:"Tối"},boxes=[];
+  /* Tạo 1 nút segmented; withText = có chữ dưới icon (dùng trong menu mobile toàn màn hình) */
+  function make(withText){
+    var box=document.createElement("div");box.className="theme-seg"+(withText?" has-text":"");box.setAttribute("role","group");box.setAttribute("aria-label","Chọn giao diện");
+    ["system","light","dark"].forEach(function(k){
+      var b=document.createElement("button");b.type="button";b.dataset.set=k;
+      b.setAttribute("aria-label",LABEL[k]);if(!withText)b.title=LABEL[k];
+      b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>'+(withText?'<span>'+SHORT[k]+'</span>':'');
+      b.addEventListener("click",function(){set(k)});box.appendChild(b);
+    });
+    boxes.push(box);sync();return box;
+  }
+  function sync(){var p=pref();boxes.forEach(function(box){box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.set===p))})})}
   function set(k){
     if(!matchMedia("(prefers-reduced-motion:reduce)").matches){root.classList.add("theme-anim");setTimeout(function(){root.classList.remove("theme-anim")},300)}
     try{if(k==="system")localStorage.removeItem("theme");else localStorage.setItem("theme",k)}catch(e){}
     apply();sync();
   }
   mq.addEventListener("change",function(){if(pref()==="system")apply()});
+  /* Menu mobile (menu.js) gọi hàm này để đặt nút trong menu toàn màn hình; nếu menu.js chạy trước thì gắn vào chỗ đã chừa sẵn */
+  window.mountThemeSeg=function(el){el.appendChild(make(true))};
+  document.querySelectorAll("[data-theme-slot-m]").forEach(function(el){if(!el.firstChild)window.mountThemeSeg(el)});
   var slot=document.querySelector("[data-theme-slot]"),nav=document.querySelector("nav.menu");
-  if(slot)slot.appendChild(box);
-  else if(nav){box.classList.add("in-menu");nav.appendChild(box)}
-  else return;
+  if(slot)slot.appendChild(make(false));
+  else if(nav){var bx=make(false);bx.classList.add("in-menu");nav.appendChild(bx)}
   apply();sync();
 })();
