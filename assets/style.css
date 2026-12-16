@@ -528,30 +528,8 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .eb-quote{display:flex;gap:12px;margin:0;align-items:flex-start}
 .eb-quote span{flex:none;width:20px;font:600 58px/60px var(--q-head);color:var(--q-blue);overflow:visible}
 .eb-quote p{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--q-blue)}
-.eb-try{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 .eb .z-next{min-height:372px}
 .eb .z-next-t{color:var(--q-orange)}
-.eb-hs{display:flex;flex-direction:column;gap:12px}
-.eb-hs-card{background:#fff;border:1px solid var(--border-light);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.eb-hs-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.eb-hs-t{font-size:14px;line-height:20px;font-weight:600;color:var(--content-strongest)}
-.eb-hs-n{font-size:20px;line-height:24px;font-weight:600;color:#2bc48a}
-.eb-hs-hint{font-size:11px;line-height:16px;font-weight:600;padding:2px 8px;border-radius:100px;background:#eef2ff;color:#3b5bdb;margin-left:auto}
-.eb-hs-bar{display:flex;gap:3px;height:32px}
-.eb-hs-seg{appearance:none;border:0;border-radius:6px;min-width:8px;padding:0 8px;color:#fff;font:600 12px/16px var(--font);text-align:left;cursor:pointer;opacity:.4;outline:2px solid transparent;outline-offset:0;transition:opacity var(--dur) var(--ease),outline-color var(--dur) var(--ease)}
-.eb-hs-seg:hover{opacity:.8}
-.eb-hs-seg[aria-pressed="true"]{opacity:1;outline-color:var(--content-strongest)}
-.eb-hs-seg:focus-visible{box-shadow:var(--ring);opacity:1}
-.eb-hs-leg{list-style:none;display:flex;flex-wrap:wrap;gap:4px 12px;padding:0;margin:0}
-.eb-hs-leg li{display:flex;align-items:center;gap:4px;font-size:11px;line-height:16px;color:var(--content-base)}
-.eb-hs-leg li.on{color:var(--content-strongest);font-weight:600}
-.eb-hs-leg i{width:8px;height:8px;border-radius:50%;display:block}
-.eb-hs-chip{--c:#a66be8;font-size:11px;line-height:16px;font-weight:600;padding:4px 10px;border-radius:100px;background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--content-strongest)}
-.eb-hs-row{display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center;padding:8px 0;font-size:12px;line-height:16px;color:var(--content-strongest);border-top:1px solid var(--border-light)}
-.eb-hs-row b{font-weight:600}
-.eb-hs-row em{font-style:normal;font-size:11px;font-weight:600;padding:2px 8px;border-radius:100px;background:color-mix(in srgb,var(--c) 16%,#fff)}
-.eb-hs-head{border-top:0;font-size:11px;color:var(--content-light)}
-@media (prefers-reduced-motion:reduce){.eb-hs-seg{transition:none}}
 
 /* 15/12 – Hiện dần khi cuộn (case study). Class .rv do reveal.js thêm, nên tắt JS thì nội dung vẫn hiện. */
 .q .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
