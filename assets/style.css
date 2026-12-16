@@ -135,7 +135,6 @@ h3{font:500 20px/28px var(--display);letter-spacing:-.4px}
 .card .cap div{flex:1;min-width:0}
 .card .cap b{display:block;font:600 16px/24px var(--font);letter-spacing:-.14px;color:var(--content-strongest);transition:color var(--dur) var(--ease)}
 .card .cap div span{display:block;font-size:14px;line-height:20px;letter-spacing:0;color:var(--content-base)}
-.card .cap div span.sm{margin-top:4px}
 .card .open{flex:none;width:40px;height:40px;border-radius:1000px;background:var(--ink-dark);color:var(--on-dark);display:flex;align-items:center;justify-content:center;transition:transform var(--dur) var(--ease)}
 .card .open svg{width:18px;height:18px}
 .card:hover .open{transform:translateX(3px)}
