@@ -63,36 +63,71 @@
 
   /* Menu toàn màn hình */
   html.mnav-lock,html.mnav-lock body{overflow:hidden}
-  html.js .mnav{display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:var(--bg-surface);color:var(--content-strongest);
+  html.js .mnav{--e-out:cubic-bezier(.16,1,.3,1);--e-in:cubic-bezier(.7,0,.84,0);
+    display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:var(--bg-surface);color:var(--content-strongest);
     padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-    opacity:0;transform:translateY(-8px);transition:opacity var(--dur-slow) var(--ease),transform var(--dur-slow) var(--ease)}
+    /* Mở: lan tròn từ nút hamburger; đóng: thu về đúng chỗ đó */
+    clip-path:circle(22px at var(--cx,50%) var(--cy,40px));visibility:hidden;
+    transition:clip-path .38s var(--e-in),visibility 0s linear .38s}
   html.js .mnav[hidden]{display:none}
-  html.js .mnav.on{opacity:1;transform:none}
-  .mnav-top{display:flex;justify-content:flex-end;min-height:44px}
-  .mnav-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);cursor:pointer;transition:background-color var(--dur) var(--ease)}
-  .mnav-x:active{background:var(--bg-subtle)}
+  html.js .mnav.on{clip-path:circle(var(--rr,150vmax) at var(--cx,50%) var(--cy,40px));visibility:visible;transition:clip-path .62s var(--e-out),visibility 0s}
+  /* Nút hamburger lùi nhẹ khi menu mở */
+  html.js .menu-toggle{transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform .3s var(--e-out,ease),opacity .2s}
+  html.mnav-open .menu-toggle{transform:scale(.85);opacity:0}
+
+  .mnav-top{display:flex;align-items:center;justify-content:space-between;min-height:44px}
+  .mnav-x{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);cursor:pointer;
+    opacity:0;transform:rotate(-90deg) scale(.6);transition:opacity .2s,transform .3s var(--e-in),background-color var(--dur) var(--ease)}
+  .mnav.on .mnav-x{opacity:1;transform:none;transition:opacity .3s .12s,transform .5s .12s var(--e-out),background-color var(--dur) var(--ease)}
+  .mnav-x:active{background:var(--bg-subtle);transform:scale(.92)!important}
   .mnav-x:focus-visible{outline:none;box-shadow:var(--ring)}
   .mnav-x svg{width:22px;height:22px}
-  .mnav nav{flex:1;display:flex;min-height:0}
+
+  /* Segmented giao diện góc trên phải, chỉ icon, nền trượt theo lựa chọn */
+  .mnav-theme{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--e-in)}
+  .mnav.on .mnav-theme{opacity:1;transform:none;transition:opacity .3s .18s,transform .5s .18s var(--e-out)}
+  .mnav .theme-seg{position:relative;margin:0;padding:2px;gap:0}
+  .mnav .theme-seg button{position:relative;z-index:1;width:44px;height:40px;background:transparent!important;box-shadow:none;color:var(--content-base)}
+  .mnav .theme-seg button[aria-pressed=true]{color:var(--content-strongest)}
+  .mnav .theme-seg button:active svg{transform:scale(.85)}
+  .mnav .theme-seg button svg{transition:transform .2s var(--e-out)}
+  .mnav .theme-seg button:focus-visible{box-shadow:inset 0 0 0 2px var(--brand-9)}
+  .seg-thumb{position:absolute;top:2px;left:2px;width:44px;height:40px;border-radius:var(--r-pill);background:var(--bg-surface);box-shadow:var(--shadow-2),inset 0 0 0 1px var(--border);
+    transform:translateX(calc(var(--i,0) * 44px));transition:transform .4s var(--e-out),background-color .25s}
+
+  .mnav nav{flex:1;display:flex;min-height:0;margin-top:8px}
   .mnav-list{list-style:none;margin:0 -16px;padding:0;flex:1;display:flex;flex-direction:column}
-  .mnav-list li{flex:1;display:flex;min-height:72px}
-  /* Vạch đứt giữa các mục (màu --dash theo mode) */
-  .mnav-list li+li{border-top:1px dashed var(--dash)}
+  .mnav-list li{flex:1;display:flex;min-height:72px;position:relative}
+  /* Vạch đứt giữa các mục (màu --dash theo mode), kéo dài từ trái sang khi mở */
+  .mnav-list li+li::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px dashed var(--dash);transform:scaleX(0);transform-origin:left;transition:transform .25s var(--e-in)}
+  .mnav.on .mnav-list li+li::before{transform:none;transition:transform .8s var(--e-out) calc(.2s + var(--n,0) * .07s)}
   /* Heading/1: Bricolage SemiBold 28/36, ls -0.56 */
   .mnav-list a{flex:1;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;text-decoration:none;font:600 28px/36px var(--display);letter-spacing:-.56px;text-transform:uppercase;color:var(--content-strongest);transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
-  .mnav-list a svg{width:24px;height:24px;flex:none;transition:transform var(--dur) var(--ease)}
+  .mnav-list a span,.mnav-list a svg{opacity:0;transform:translateY(28px);transition:opacity .15s,transform .25s var(--e-in)}
+  .mnav-list a svg{transform:translateX(-16px)}
+  .mnav.on .mnav-list a span{opacity:1;transform:none;transition:opacity .45s calc(.14s + var(--n,0) * .07s),transform .7s var(--e-out) calc(.14s + var(--n,0) * .07s)}
+  .mnav.on .mnav-list a svg{opacity:1;transform:none;transition:opacity .45s calc(.24s + var(--n,0) * .07s),transform .7s var(--e-out) calc(.24s + var(--n,0) * .07s)}
+  .mnav-list a svg{width:24px;height:24px;flex:none}
   .mnav-list a:active{background:var(--bg-subtle)}
-  .mnav-list a:active svg{transform:translateX(4px)}
+  .mnav.on .mnav-list a:active span{transform:translateX(6px);transition:transform .2s var(--e-out)}
+  .mnav.on .mnav-list a:active svg{transform:translateX(6px);transition:transform .2s var(--e-out)}
   .mnav-list a:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--brand-9)}
   .mnav-list a[aria-current=page]{color:var(--accent-light)}
-  .mnav-theme{display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px dashed var(--dash);margin:0 -16px;padding-left:24px;padding-right:24px}
-  .mnav-theme .cap{margin:0;font:500 12px/16px var(--font);color:var(--content-base)}
-  .mnav .theme-seg{margin:0;display:flex;width:100%}
-  .theme-seg.has-text button{flex:1;width:auto;height:44px;gap:6px;font:500 14px/20px var(--font);color:var(--content-base)}
-  .theme-seg.has-text button[aria-pressed=true]{color:var(--content-strongest)}
-  .theme-seg.has-text button svg{width:18px;height:18px}
 }
-@media (max-width:900px) and (prefers-reduced-motion:reduce){html.js .mnav{transition:none;transform:none}}
+/* Thanh trên cùng tự ẩn khi cuộn xuống (menu.js thêm class .bar-hide) */
+@media (max-width:900px){
+  html.js .case3>aside,html.js .home .menu,html.js .shell .menu{transition:transform .35s cubic-bezier(.16,1,.3,1)}
+  html.js .bar-hide{transform:translateY(calc(-100% - 2px))}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){html.js .case3>aside,html.js .shell .menu{transition:none}}
+/* Khi đổi giao diện, style.css ép transition màu cho mọi phần tử: giữ chuyển động trượt của nền segmented */
+html.theme-anim .mnav .seg-thumb{transition:transform .4s cubic-bezier(.16,1,.3,1),background-color .25s!important}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){
+  html.js .mnav,html.js .mnav.on{clip-path:none;opacity:0;transition:opacity .15s,visibility 0s linear .15s}
+  html.js .mnav.on{opacity:1;transition:opacity .15s}
+  .mnav *,.mnav *::before,.mnav.on *,.mnav.on *::before{transition:none!important;transform:none!important;opacity:1!important}
+  html.mnav-open .menu-toggle{transform:none}
+}
 
 /* Trang Electric Bird */
 @media (max-width:900px){
