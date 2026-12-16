@@ -23,17 +23,19 @@
     var c=a.getAttribute('aria-current')?' aria-current="page"':'';
     return '<li style="--n:'+i+'"><a href="'+a.getAttribute('href')+'"'+c+'><span>'+a.textContent.trim()+'</span>'+ARROW+'</a></li>';
   }).join('');
-  m.innerHTML='<div class="mnav-top"><button type="button" class="mnav-x" aria-label="Đóng menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="mnav-theme" data-theme-slot-m></div></div>'+
+  m.innerHTML='<div class="mnav-top"><div class="mnav-theme" data-theme-slot-m></div><button type="button" class="mnav-x" aria-label="Đóng menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
     '<nav aria-label="Trang"><ul class="mnav-list">'+items+'</ul></nav>';
   document.body.appendChild(m);
   var x=m.querySelector('.mnav-x'),slot=m.querySelector('[data-theme-slot-m]');
   if(window.mountThemeSeg)window.mountThemeSeg(slot);
 
   var root=document.documentElement,t;
-  /* Hàng trên cùng (X trái, giao diện phải) ngang hàng nút hamburger; menu mở lan ra từ tâm nút hamburger */
+  /* Hàng trên cùng (giao diện trái, X phải đúng chỗ nút hamburger) ngang hàng nút hamburger; menu mở lan ra từ tâm nút hamburger */
   function place(){
     var r=b.getBoundingClientRect();
-    m.querySelector('.mnav-top').style.marginTop=(r.top+(r.height-44)/2-parseFloat(getComputedStyle(m).paddingTop))+'px';
+    var cs=getComputedStyle(m),top=m.querySelector('.mnav-top');
+    top.style.marginTop=(r.top+(r.height-44)/2-parseFloat(cs.paddingTop))+'px';
+    top.style.marginRight=(innerWidth-r.right-parseFloat(cs.paddingRight))+'px';
     var cx=r.left+r.width/2,cy=r.top+r.height/2;
     m.style.setProperty('--cx',cx+'px');m.style.setProperty('--cy',cy+'px');
     m.style.setProperty('--rr',Math.ceil(Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy)))+'px');
@@ -44,15 +46,24 @@
     root.classList.add('mnav-open');
     b.setAttribute('aria-expanded','true');
   }
+  var RM=matchMedia('(prefers-reduced-motion:reduce)');
+  /* Đóng: chữ trượt lên và mờ dần (mục dưới đi trước), vạch đứt rút lại, rồi menu thu tròn về nút hamburger */
   function close(back){
     if(m.hidden)return;
-    m.classList.remove('on');root.classList.remove('mnav-lock','mnav-open');b.setAttribute('aria-expanded','false');
-    t=setTimeout(function(){m.hidden=true},matchMedia('(prefers-reduced-motion:reduce)').matches?0:420);
+    m.classList.add('out');m.classList.remove('on','go');root.classList.remove('mnav-lock','mnav-open');b.setAttribute('aria-expanded','false');
+    t=setTimeout(function(){m.hidden=true;m.classList.remove('out')},RM.matches?0:620);
     if(back!==false)b.focus();
   }
+  /* Chọn trang khác: mục được chọn đẩy sang phải, các mục còn lại lùi đi, rồi chuyển trang (mobile có hiệu ứng chuyển trang mờ dần, xem mobile.css) */
+  m.addEventListener('click',function(e){
+    var a=e.target.closest('.mnav-list a');if(!a)return;
+    if(a.getAttribute('aria-current')){e.preventDefault();close(false);return}
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||RM.matches)return;
+    e.preventDefault();a.parentNode.classList.add('pick');m.classList.add('go');
+    setTimeout(function(){location.href=a.href},360);
+  });
   b.addEventListener('click',open);
   x.addEventListener('click',function(){close()});
-  m.addEventListener('click',function(e){if(e.target.closest('.mnav-list a'))close(false)});
   document.addEventListener('keydown',function(e){
     if(m.hidden)return;
     if(e.key==='Escape'){close();return}
@@ -64,7 +75,7 @@
   });
   matchMedia('(min-width:901px)').addEventListener('change',function(q){if(q.matches){close(false);m.hidden=true}});
   /* Quay lại trang bằng nút Back (bfcache): đảm bảo menu đã đóng */
-  addEventListener('pageshow',function(){m.classList.remove('on');m.hidden=true;root.classList.remove('mnav-lock');b.setAttribute('aria-expanded','false')});
+  addEventListener('pageshow',function(){m.classList.remove('on','out','go');[].forEach.call(m.querySelectorAll('.pick'),function(l){l.classList.remove('pick')});m.hidden=true;root.classList.remove('mnav-lock');b.setAttribute('aria-expanded','false')});
 
   /* Thanh trên cùng (mobile): tạm ẩn khi cuộn xuống đọc, hiện lại ngay khi cuộn lên hoặc về đầu trang */
   var bar=document.querySelector('.case3>aside')||nav,mob=matchMedia('(max-width:900px)'),lastY=scrollY,tick=false;

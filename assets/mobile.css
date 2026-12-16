@@ -56,6 +56,8 @@
   html.js .case3 .menu-cur{display:none}
   html.js .case3 .menu-toggle{padding:0;justify-content:center;width:44px}
   html.js .menu{z-index:20;background:var(--bg-canvas);padding:8px 0;min-height:60px}
+  /* Nút hamburger nằm bên phải ở mọi trang (17/12) */
+  html.js .shell .menu{display:flex;align-items:center;justify-content:flex-end}
   /* min-height giữ chỗ cho nút menu trước khi menu.js chạy, tránh nội dung bị đẩy xuống (CLS) */
   html.js .case3 .menu{padding:0;position:relative;min-height:44px}
   /* Danh sách gốc + nút giao diện trên thanh trên cùng: ẩn trên mobile, đã chuyển vào menu toàn màn hình */
@@ -120,6 +122,27 @@
   html.js .bar-hide{transform:translateY(calc(-100% - 2px))}
 }
 @media (max-width:900px) and (prefers-reduced-motion:reduce){html.js .case3>aside,html.js .shell .menu{transition:none}}
+/* Thoát menu (17/12): .out = đang đóng, .go = đang chuyển sang trang khác */
+@media (max-width:900px){
+  html.js .mnav.out{transition:clip-path .44s var(--e-in) .16s,visibility 0s linear .6s}
+  .mnav.out .mnav-list a span,.mnav.out .mnav-list a svg{opacity:0;transform:translateY(-18px);
+    transition:opacity .2s calc((2 - var(--n,0)) * .05s),transform .3s var(--e-in) calc((2 - var(--n,0)) * .05s)}
+  .mnav.out .mnav-list li+li::before{transform:scaleX(0);transform-origin:right;transition:transform .3s var(--e-in)}
+  .mnav.out .mnav-x{opacity:0;transform:rotate(90deg) scale(.6);transition:opacity .2s,transform .3s var(--e-in)}
+  .mnav.out .mnav-theme{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--e-in)}
+  .mnav.go .mnav-list li:not(.pick) a span,.mnav.go .mnav-list li:not(.pick) a svg{opacity:0;transform:translateX(-24px);transition:opacity .22s,transform .32s var(--e-in)}
+  .mnav.go .mnav-list li.pick a span{transform:translateX(10px);transition:transform .35s var(--e-out)}
+  .mnav.go .mnav-list li.pick a svg{transform:translateX(24px);opacity:0;transition:transform .32s var(--e-in),opacity .2s .14s}
+  .mnav.go .mnav-list li+li::before,.mnav.go .mnav-top{opacity:0;transition:opacity .2s}
+}
+/* Chuyển trang trên mobile: trang cũ mờ đi, trang mới trồi lên nhẹ (View Transitions; trình duyệt cũ chuyển trang bình thường) */
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition-old(root){animation:vt-out .22s cubic-bezier(.7,0,.84,0) both}
+  ::view-transition-new(root){animation:vt-in .42s cubic-bezier(.16,1,.3,1) both}
+}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
 /* Khi đổi giao diện, style.css ép transition màu cho mọi phần tử: giữ chuyển động trượt của nền segmented */
 html.theme-anim .mnav .seg-thumb{transition:transform .4s cubic-bezier(.16,1,.3,1),background-color .25s!important}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){
