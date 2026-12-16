@@ -27,6 +27,10 @@ html[data-theme=dark]{
   --shadow-1:0 1px 1px rgba(0,0,0,.4);color-scheme:dark;
 }
 html[data-theme=dark] .bc3{--q-orange:#ff8661;--q-blue:#5094ff;--q-card:#1c1c1a}
+html[data-theme=dark] .q-badges span{background:rgba(45,122,254,.22);color:#8bbbff}
+html[data-theme=dark] .q-btn:hover{background:#d7d5d0}
+html[data-theme=dark] .home .card:hover .open{background:#d7d5d0}
+html[data-theme=dark] .seg button[aria-pressed=false]:hover{background:rgba(255,243,242,.09)}
 html[data-theme=dark] .q-ps{background:var(--bg-surface)}
 html[data-theme=dark] .q-ps p{color:var(--content-strongest)}
 html[data-theme=dark] .eb .q-ps-b{background:#fefdfb;color:#131210}
@@ -514,7 +518,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 /* ---- Trang Electric Bird (dựng theo Figma "Work/Electric Bird – Đã chốt" 470:3211, 16/12) ---- */
 @media (min-width:901px){.eb .case3{grid-template-columns:minmax(0,1fr) minmax(0,912px) minmax(0,1fr)}}
 .eb .q-badges span{background:var(--bg-subtle);color:var(--content-strongest);padding:4px 8px}
-.eb .q-h1{font-size:36px;line-height:44px;letter-spacing:-.72px}
+.eb .q-h1{font-size:40px;line-height:44px;letter-spacing:-1.21px}
 .eb .q-num{color:var(--content-light);letter-spacing:-2.38px}
 .eb .q-h28{font-weight:600;letter-spacing:-.56px}
 .eb .q-h20{font-weight:600;letter-spacing:-.4px}
@@ -532,7 +536,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .eb-hd{display:flex;flex-direction:column;gap:2px}
 .eb .q-ps{gap:12px}
 .eb .q-ps-b{background:var(--ps-badge);padding:4px 8px;color:var(--content-strongest)}
-.eb .q-ps p{font:600 36px/44px var(--q-head);letter-spacing:-.72px;color:var(--on-dark)}
+.eb .q-ps p{font:600 40px/44px var(--q-head);letter-spacing:-1.21px;color:var(--on-dark)}
 .eb-r12{border-radius:12px}.eb-r0{border-radius:0}
 .eb-steps{align-items:end}
 .eb-steps>.q-tile{gap:12px}
@@ -558,3 +562,17 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .q .rv{opacity:0;transform:translate3d(0,16px,0);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1);will-change:opacity,transform}
 .q .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.q .rv{opacity:1;transform:none;transition:none}}
+
+/* 16/12 – Cải tiến P0/P1 (Figma 501:5130) */
+.eb-order{font:500 12px/16px var(--font);color:var(--content-light);text-align:right;letter-spacing:0}
+.eb-pr{color:var(--q-orange)}
+.eb-zoomwrap{position:relative;cursor:zoom-in}
+.eb-zoomwrap>img{width:100%;height:auto}
+.eb-mk{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--q-orange);color:#fff;font:600 14px/28px var(--font);font-style:normal;text-align:center;pointer-events:none;box-shadow:0 0 0 2px #fff}
+.eb-crop{aspect-ratio:912/400;object-fit:cover;object-position:top;width:100%;height:auto}
+#ket-qua>.q-g12{gap:16px}
+.eb .q-jump{margin-top:0}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,8,.88);display:flex;align-items:center;justify-content:center;padding:56px 24px 24px;overflow:auto}
+.lb img{max-width:min(1824px,100%);height:auto;margin:auto;border-radius:12px;background:#fff}
+.lb-x{position:fixed;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#fefdfb;color:#131210;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb-x svg{width:20px;height:20px}
