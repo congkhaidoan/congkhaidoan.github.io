@@ -576,3 +576,6 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .lb img{max-width:min(1824px,100%);height:auto;margin:auto;border-radius:12px;background:#fff}
 .lb-x{position:fixed;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#fefdfb;color:#131210;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .lb-x svg{width:20px;height:20px}
+.theme-seg.in-menu{margin-top:var(--gap-l);align-self:flex-start}
+@media (max-width:900px){.theme-seg.in-menu{margin-top:8px}}
+[data-theme-slot]{margin-left:auto}

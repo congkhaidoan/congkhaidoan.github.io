@@ -45,6 +45,7 @@ function show(k){var d=D[k];box.querySelector('[data-f=name]').textContent=d[0];
 var t;function hide(){clearTimeout(t);t=setTimeout(function(){side.classList.remove('show-proj')},120)}
 document.querySelectorAll('.card[data-p]').forEach(function(c){function on(){clearTimeout(t);show(c.dataset.p)}c.addEventListener('mouseenter',on);c.addEventListener('focus',on);c.addEventListener('mouseleave',hide);c.addEventListener('blur',hide)});})();
 </script>
+<script src="assets/theme.js" defer></script>
 <script src="assets/menu.js" defer></script>
 </body>
 </html>

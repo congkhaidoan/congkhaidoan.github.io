@@ -1,15 +1,30 @@
-/* Chọn giao diện sáng/tối (trang Electric Bird). Giá trị màu lấy từ ZEN Kaiz PRO › Mode Colors (Semantic), mode Dark. */
+/* Chọn giao diện: Hệ thống (mặc định) | Sáng | Tối. Màu tối theo ZEN Kaiz PRO › Mode Colors (Semantic).
+   Lưu localStorage "theme" = light | dark; không có giá trị = theo hệ thống. Script trong <head> mỗi trang áp màu trước khi vẽ. */
 (function(){
-  var root=document.documentElement,box=document.querySelector("[data-theme-toggle]");
-  if(!box)return;
-  var btns=box.querySelectorAll("button[data-set]");
-  function sync(){var t=root.dataset.theme==="dark"?"dark":"light";btns.forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.set===t))})}
-  function set(t){
-    var calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-    if(!calm){root.classList.add("theme-anim");setTimeout(function(){root.classList.remove("theme-anim")},300)}
-    root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}
-    sync();
+  var root=document.documentElement,mq=matchMedia("(prefers-color-scheme:dark)");
+  function pref(){try{var t=localStorage.getItem("theme");return t==="light"||t==="dark"?t:"system"}catch(e){return"system"}}
+  function apply(){var p=pref();root.dataset.theme=p==="system"?(mq.matches?"dark":"light"):p}
+  var ICON={
+    system:'<path d="M3.5 4.5h13a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1ZM7 16.5h6M10 13.5v3"/>',
+    light:'<circle cx="10" cy="10" r="3.5"/><path d="M10 2.5v1.8M10 15.7v1.8M2.5 10h1.8M15.7 10h1.8M4.7 4.7l1.3 1.3M14 14l1.3 1.3M15.3 4.7 14 6M6 14l-1.3 1.3"/>',
+    dark:'<path d="M16.5 11.6A6.6 6.6 0 0 1 8.4 3.5a6.6 6.6 0 1 0 8.1 8.1Z"/>'};
+  var LABEL={system:"Theo hệ thống",light:"Giao diện sáng",dark:"Giao diện tối"};
+  var box=document.createElement("div");box.className="theme-seg";box.setAttribute("role","group");box.setAttribute("aria-label","Chọn giao diện");
+  ["system","light","dark"].forEach(function(k){
+    var b=document.createElement("button");b.type="button";b.dataset.set=k;b.setAttribute("aria-label",LABEL[k]);b.title=LABEL[k];
+    b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>';
+    b.addEventListener("click",function(){set(k)});box.appendChild(b);
+  });
+  function sync(){var p=pref();box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.set===p))})}
+  function set(k){
+    if(!matchMedia("(prefers-reduced-motion:reduce)").matches){root.classList.add("theme-anim");setTimeout(function(){root.classList.remove("theme-anim")},300)}
+    try{if(k==="system")localStorage.removeItem("theme");else localStorage.setItem("theme",k)}catch(e){}
+    apply();sync();
   }
-  btns.forEach(function(b){b.addEventListener("click",function(){set(b.dataset.set)})});
-  sync();
+  mq.addEventListener("change",function(){if(pref()==="system")apply()});
+  var slot=document.querySelector("[data-theme-slot]"),nav=document.querySelector("nav.menu");
+  if(slot)slot.appendChild(box);
+  else if(nav){box.classList.add("in-menu");nav.appendChild(box)}
+  else return;
+  apply();sync();
 })();
