@@ -523,7 +523,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 @media (min-width:901px){.eb .case3{grid-template-columns:minmax(0,1fr) minmax(0,912px) minmax(0,1fr)}}
 .eb .q-badges span{background:var(--bg-subtle);color:var(--content-strongest);padding:4px 8px}
 .eb .q-h1{font-size:40px;line-height:44px;letter-spacing:-1.21px}
-.eb .q-num{color:var(--content-light);letter-spacing:-2.38px}
+.eb .q-num{color:var(--q-orange);letter-spacing:-2.38px}
 .eb .q-h28{font-weight:600;letter-spacing:-.56px}
 .eb .q-h20{font-weight:600;letter-spacing:-.4px}
 .eb .q-cap{font:400 12px/16px var(--font);color:var(--content-light);text-align:center}
