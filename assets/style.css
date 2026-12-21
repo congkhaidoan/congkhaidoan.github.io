@@ -724,3 +724,8 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
   .q-marquee:hover .q-rail-auto,.q-marquee:focus-within .q-rail-auto{animation-play-state:paused}
 }
 @keyframes q-marquee{to{transform:translate3d(calc(-1 * var(--loop,50%) - 6px),0,0)}}
+
+/* 21/12 – Trang Dự án: cột trái đổi bằng JS (trượt lên + mờ dần), bỏ chuyển màu mờ bằng CSS để không chồng 2 hiệu ứng */
+@media (hover:hover) and (min-width:901px){
+  .home .side.swap-js .profile,.home .side.swap-js .proj-info,.home .side.swap-js.show-proj .profile,.home .side.swap-js.show-proj .proj-info{transition:none}
+}
