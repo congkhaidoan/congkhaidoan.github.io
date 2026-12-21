@@ -619,7 +619,6 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 @keyframes mv-fade-out{to{opacity:0}}
 @keyframes mv-fade-in{from{opacity:0}}
 @keyframes mv-rise{from{opacity:0;transform:translate3d(0,14px,0)}}
-@keyframes mv-unveil{from{clip-path:inset(100% 0 0 0 round 0);transform:scale(1.06)}to{clip-path:inset(0 0 0 0 round 0);transform:none}}
 
 @media (min-width:901px) and (prefers-reduced-motion:no-preference){
   /* Vào trang: hồ sơ cột trái, nội dung chính, đầu case study hiện lần lượt cách nhau 60ms */
@@ -629,8 +628,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
   html.js .side .profile>:nth-child(4),html.js .q-head>:nth-child(4){animation-delay:180ms}
   html.js .side .profile>:nth-child(5),html.js .q-head>:nth-child(5){animation-delay:240ms}
   html.js .q-head>:nth-child(n+6){animation-delay:300ms}
-  html.js .about3 .portrait{overflow:hidden;border-radius:2px}
-  html.js .about3 .portrait img{animation:mv-unveil .9s var(--e-io) .08s backwards}
+  html.js .about3 .portrait img{animation:mv-rise .8s var(--e-out) .12s backwards}
   html.js .grid3 .col>figure:nth-child(-n+2){animation:mv-rise .8s var(--e-out) backwards}
   html.js .grid3 .col:nth-child(2)>figure:nth-child(-n+2){animation-delay:80ms}
   html.js .grid3 .col:nth-child(3)>figure:nth-child(-n+2){animation-delay:160ms}
