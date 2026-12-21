@@ -24,6 +24,8 @@
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var q=document.querySelector('.q');if(!q)return;
   var all=[].slice.call(q.querySelectorAll('.q-sec .q-sh,.q-sec>.q-g8,.q-sec>.q-g12,.q-sec>.q-g16,.q-sec>.q-g24,.q-sec>.q-ps,.q-sec>.q-p,.q-sec>.q-group,.q-sec>.q-tiles,.q-sec>figure,.q-block .q-sum,.q-block .q-group,.q-more,.z-more'));
+  /* 21/12 – Desktop: ảnh lớn và khung demo cũng hiện dần */
+  if(matchMedia('(min-width:901px)').matches)all=all.concat([].slice.call(q.querySelectorAll('.q-sec>img,.q-sec>.q-demo')));
   var vh=innerHeight,list=all.filter(function(el){
     if(el.parentElement.closest('.rv-c'))return false;
     el.classList.add('rv-c');return true;
@@ -32,7 +34,13 @@
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;
     var el=e.target;io.unobserve(el);el.classList.add('in');
-    setTimeout(function(){el.classList.remove('rv','in')},1000);
+    setTimeout(function(){el.classList.remove('rv','in','rv-stg')},1500);
   })},{threshold:.06,rootMargin:'0px 0px -8% 0px'});
-  list.forEach(function(el){el.classList.add('rv');io.observe(el)});
+  /* 21/12 – Desktop: lưới thẻ (tiles, tóm tắt, card ngang) hiện từng thẻ lần lượt thay vì cả khối */
+  var desk=matchMedia('(min-width:901px)').matches;
+  list.forEach(function(el){
+    el.classList.add('rv');
+    if(desk&&el.matches('.q-tiles,.q-sum')){el.classList.add('rv-stg');[].forEach.call(el.children,function(c,i){c.style.setProperty('--si',Math.min(i,6))})}
+    io.observe(el);
+  });
 })();
