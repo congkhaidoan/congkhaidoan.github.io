@@ -81,3 +81,21 @@
     }
   }
 })();
+
+/* 21/12 – BlueChain "Các quyết định khác đến từ nghiên cứu" (desktop): dải thẻ tràn hết chiều ngang màn hình,
+   tự chạy sang trái đều và tuyến tính, lặp vô tận; dừng khi rê chuột hoặc focus. Giảm chuyển động: giữ cuộn tay như cũ. */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(min-width:901px)').matches)return;
+  document.querySelectorAll('.q-rail').forEach(function(rail){
+    var items=[].slice.call(rail.children);if(items.length<2)return;
+    var wrap=document.createElement('div');wrap.className='q-marquee';
+    rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(rail);
+    /* Nhân đôi dải thẻ (bản sao ẩn với trình đọc màn hình) để chạy vòng không có chỗ hở */
+    items.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.add('q-card-dup');rail.appendChild(c)});
+    rail.classList.add('q-rail-auto');rail.removeAttribute('tabindex');rail.setAttribute('aria-label','Các quyết định đến từ nghiên cứu');
+    function speed(){var w=rail.scrollWidth/2,L=w+6,col=wrap.parentNode.getBoundingClientRect().left;
+      rail.style.setProperty('--loop',w+'px');rail.style.setProperty('--dur',(L/40)+'s'); /* 40px mỗi giây */
+      rail.style.animationDelay=(-(L-col)/40)+'s'} /* lúc đầu thẻ đầu tiên thẳng hàng với tiêu đề */
+    speed();addEventListener('resize',speed);if(document.fonts)document.fonts.ready.then(speed);
+  });
+})();
