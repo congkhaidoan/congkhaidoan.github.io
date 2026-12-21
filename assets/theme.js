@@ -13,19 +13,34 @@
   /* Tạo 1 nút segmented chỉ icon; mobile = bản trong menu mobile toàn màn hình (có nền trượt theo lựa chọn) */
   function make(mobile){
     var box=document.createElement("div");box.className="theme-seg"+(mobile?" seg-m":"");box.setAttribute("role","group");box.setAttribute("aria-label","Chọn giao diện");
-    if(mobile)box.innerHTML='<span class="seg-thumb" aria-hidden="true"></span>';
+    box.innerHTML='<span class="seg-thumb" aria-hidden="true"></span>';
     KEYS.forEach(function(k){
       var b=document.createElement("button");b.type="button";b.dataset.set=k;
       b.setAttribute("aria-label",LABEL[k]);b.title=LABEL[k];
       b.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICON[k]+'</svg>';
-      b.addEventListener("click",function(){set(k)});box.appendChild(b);
+      b.addEventListener("click",function(e){set(k,e,b)});box.appendChild(b);
     });
     boxes.push(box);sync();return box;
   }
   function sync(){var p=pref();boxes.forEach(function(box){box.style.setProperty("--i",KEYS.indexOf(p));box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.set===p))})})}
-  function set(k){
-    if(!matchMedia("(prefers-reduced-motion:reduce)").matches){root.classList.add("theme-anim");setTimeout(function(){root.classList.remove("theme-anim")},300)}
+  function set(k,ev,btn){
+    var rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
     try{if(k==="system")localStorage.removeItem("theme");else localStorage.setItem("theme",k)}catch(e){}
+    var before=root.dataset.theme;
+    /* Desktop (21/12): màu mới lan tròn từ nút vừa bấm (View Transitions). Trình duyệt không hỗ trợ thì đổi màu mờ dần như cũ. */
+    if(!rm&&document.startViewTransition&&matchMedia("(min-width:901px)").matches&&btn){
+      sync();
+      var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+      var rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+      apply();var after=root.dataset.theme;root.dataset.theme=before;
+      if(after===before)return;
+      root.classList.add("vt-theme");
+      var vt=document.startViewTransition(function(){root.dataset.theme=after});
+      vt.ready.then(function(){root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+rad+"px at "+x+"px "+y+"px)"]},{duration:560,easing:"cubic-bezier(.65,0,.35,1)",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
+      vt.finished.finally(function(){root.classList.remove("vt-theme")});
+      return;
+    }
+    if(!rm){root.classList.add("theme-anim");setTimeout(function(){root.classList.remove("theme-anim")},300)}
     apply();sync();
   }
   mq.addEventListener("change",function(){if(pref()==="system")apply()});
