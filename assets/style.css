@@ -606,7 +606,9 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
   ::view-transition-new(root){animation:mv-fade-in .36s var(--e-out) .06s both}
   ::view-transition-group(cover-eb),::view-transition-group(cover-bc){animation-duration:.6s;animation-timing-function:var(--e-out);overflow:hidden;border-radius:16px}
   ::view-transition-old(cover-eb),::view-transition-old(cover-bc),::view-transition-new(cover-eb),::view-transition-new(cover-bc){height:100%;object-fit:cover;animation-duration:.6s;animation-timing-function:var(--e-out)}
-  ::view-transition-group(side-menu){animation-duration:.3s}
+  /* Menu trái đứng yên tuyệt đối khi chuyển trang (khung menu mỗi trang cao khác nhau nên không cho nội suy vị trí/kích thước) */
+  ::view-transition-group(side-menu),::view-transition-new(side-menu){animation:none}
+  ::view-transition-old(side-menu){display:none}
   /* Ảnh bìa không có cặp ở trang kia: chỉ mờ dần cùng nhịp với trang */
   ::view-transition-old(cover-eb):only-child,::view-transition-old(cover-bc):only-child{animation:mv-fade-out .18s cubic-bezier(.4,0,1,1) both}
   ::view-transition-new(cover-eb):only-child,::view-transition-new(cover-bc):only-child{animation:mv-fade-in .36s var(--e-out) .06s both}
