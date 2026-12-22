@@ -99,3 +99,18 @@
     speed();addEventListener('resize',speed);if(document.fonts)document.fonts.ready.then(speed);
   });
 })();
+
+/* 22/12 – Menu trái desktop: bấm sang trang khác thì mũi tên ở mục cũ rút đi mượt (cùng nhịp lúc xuất hiện) rồi mới chuyển trang */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var links=[].slice.call(document.querySelectorAll('.side .menu a'));if(!links.length)return;
+  var orig=links.filter(function(a){return a.getAttribute('aria-current')})[0];
+  links.forEach(function(a){a.addEventListener('click',function(e){
+    if(!matchMedia('(min-width:901px)').matches||a.getAttribute('aria-current')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+    e.preventDefault();
+    links.forEach(function(l){l.removeAttribute('aria-current')});a.setAttribute('aria-current','page');
+    setTimeout(function(){location.href=a.href},200);
+  })});
+  /* Quay lại bằng nút Back (bfcache): trả menu về đúng trang hiện tại */
+  addEventListener('pageshow',function(){links.forEach(function(l){l.removeAttribute('aria-current')});if(orig)orig.setAttribute('aria-current','page')});
+})();
