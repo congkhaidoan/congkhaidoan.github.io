@@ -729,3 +729,6 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 @media (hover:hover) and (min-width:901px){
   .home .side.swap-js .profile,.home .side.swap-js .proj-info,.home .side.swap-js.show-proj .profile,.home .side.swap-js.show-proj .proj-info{transition:none}
 }
+
+/* 22/12 – Khải: bỏ phóng to ảnh bìa khi rê chuột vào card dự án (giữ các hiệu ứng hover khác) */
+.card:hover .cover>img,.home .card:hover .cover>img,.home .card:focus-visible .cover>img{transform:none}
