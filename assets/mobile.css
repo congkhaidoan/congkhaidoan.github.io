@@ -15,7 +15,9 @@
   .contact{gap:0 16px}
   .contact a{min-height:44px}
   .btn-back{min-width:44px;min-height:44px}
-  .back,.cv-pick .back,.note a,.tl-item li a{display:inline-flex;align-items:center;min-height:44px}
+  .back,.cv-pick .back,.note a{display:inline-flex;align-items:center;min-height:44px}
+  /* Link nằm giữa đoạn văn: vùng chạm nới bằng padding để không làm giãn dòng */
+  .tl-item li a{padding-block:10px}
   .seg button{min-height:44px}
   /* Link nằm giữa dòng chữ nhỏ: nới vùng chạm mà không làm xô dòng */
   .btn{min-height:44px}

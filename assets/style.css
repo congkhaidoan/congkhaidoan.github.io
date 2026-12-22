@@ -732,3 +732,8 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 
 /* 22/12 – Khải: bỏ phóng to ảnh bìa khi rê chuột vào card dự án (giữ các hiệu ứng hover khác) */
 .card:hover .cover>img,.home .card:hover .cover>img,.home .card:focus-visible .cover>img{transform:none}
+
+/* 23/12 – Ngắt dòng: tiêu đề chia đều các dòng, đoạn văn không để một chữ lẻ ở dòng cuối */
+h1,h2,h3,.display,.cap b,.q-tt,.q-sum-c b,.q-item b,.q-card b,.eb-dt,.eb-sub span,.q-demo-card-t b{text-wrap:balance}
+p,li,dd,figcaption,.q-legend span,.q-demo-card-t span{text-wrap:pretty}
+.nw{white-space:nowrap}
