@@ -122,7 +122,9 @@ h3{font:600 20px/28px var(--display);letter-spacing:-.4px}
 .seg button{border:0;background:transparent;font:500 14px/20px var(--font);padding:7px 16px;border-radius:var(--r-pill);cursor:pointer;color:var(--content-base);transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
 .seg button[aria-pressed=true]{background:var(--bg-surface);color:var(--content-strongest);box-shadow:var(--shadow-2)}
 .cv-page{max-width:860px;background:#fff;border:1px solid var(--border-light);border-radius:var(--r-l);box-shadow:var(--shadow-2);overflow:hidden}
-.cv-page img{width:100%;height:auto}
+.cv-page img{display:block;width:100%;height:auto}
+.cv-pages{display:grid;gap:24px;max-width:860px}
+.cv-pages .cv-page{margin:0;min-width:0}
 
 /* ===== Responsive: cột trái thành header ===== */
 @media (max-width:1180px){
@@ -624,9 +626,9 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 
 @media (min-width:901px) and (prefers-reduced-motion:no-preference){
   /* Vào trang: hồ sơ cột trái, nội dung chính, đầu case study hiện lần lượt cách nhau 60ms */
-  html.js .side .profile>*,html.js .about .timeline>*,html.js .cv-bar,html.js .cv-page,html.js .cv-page+.note,html.js .q-head>*{animation:mv-rise .7s var(--e-out) backwards}
+  html.js .side .profile>*,html.js .about .timeline>*,html.js .cv-bar,html.js .cv-page,html.js .cv-pages+.note,html.js .q-head>*{animation:mv-rise .7s var(--e-out) backwards}
   html.js .side .profile>:nth-child(2),html.js .about .timeline>:nth-child(2),html.js .cv-page,html.js .q-head>:nth-child(2){animation-delay:60ms}
-  html.js .side .profile>:nth-child(3),html.js .about .timeline>:nth-child(3),html.js .cv-page+.note,html.js .q-head>:nth-child(3){animation-delay:120ms}
+  html.js .side .profile>:nth-child(3),html.js .about .timeline>:nth-child(3),html.js .cv-pages+.note,html.js .q-head>:nth-child(3){animation-delay:120ms}
   html.js .side .profile>:nth-child(4),html.js .q-head>:nth-child(4){animation-delay:180ms}
   html.js .side .profile>:nth-child(5),html.js .q-head>:nth-child(5){animation-delay:240ms}
   html.js .q-head>:nth-child(n+6){animation-delay:300ms}

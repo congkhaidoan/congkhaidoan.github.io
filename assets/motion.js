@@ -68,16 +68,16 @@
   }
 
   /* 5. CV: nền trượt dưới nút đang chọn + ảnh CV đổi bằng mờ dần */
-  var seg=document.querySelector('.cv-bar .seg'),page=document.querySelector('.cv-page'),img=document.getElementById('cvimg');
+  var seg=document.querySelector('.cv-bar .seg'),pages=[].slice.call(document.querySelectorAll('.cv-page'));
   if(seg){
     var th=document.createElement('span');th.className='seg-glide';th.setAttribute('aria-hidden','true');seg.insertBefore(th,seg.firstChild);seg.classList.add('has-glide');
     function place(){var b=seg.querySelector('[aria-pressed=true]');if(!b)return;th.style.width=b.offsetWidth+'px';th.style.transform='translateX('+(b.offsetLeft-3)+'px)'}
     place();requestAnimationFrame(function(){th.classList.add('ready')});
     new MutationObserver(place).observe(seg,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
-    if(page&&img){
-      seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;page.classList.add('swap')},true);
-      img.addEventListener('load',function(){requestAnimationFrame(function(){page.classList.remove('swap')})});
+    if(pages.length){
+      seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;pages.forEach(function(p){p.classList.add('swap')})},true);
+      pages.forEach(function(p){p.querySelector('img').addEventListener('load',function(){requestAnimationFrame(function(){p.classList.remove('swap')})})});
     }
   }
 })();
