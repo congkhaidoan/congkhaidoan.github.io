@@ -746,3 +746,13 @@ p,li,dd,figcaption,.q-legend span,.q-demo-card-t span{text-wrap:pretty}
   .side .menu ul:has(a:hover) a[aria-current=page]:not(:hover) svg{opacity:0;transform:translateX(-6px)}
   .side .menu ul:has(a:hover) a[aria-current=page]:not(:hover) span{transform:none}
 }
+
+/* ===== 23/12 – Khối thông tin (Khải) ===== */
+/* Desktop: bỏ hàng badge dưới phần giới thiệu; mobile giữ nguyên. Badge của từng dự án (.proj-info) không đổi */
+@media (min-width:901px){
+  .profile>.badges{display:none}
+}
+/* Mobile: nút Xem CV cùng trục giữa với ảnh chân dung */
+@media (max-width:900px){
+  .about3 .cv-pick{justify-content:center}
+}
