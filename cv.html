@@ -34,25 +34,25 @@
       <button type="button" aria-pressed="true" data-lang="VN">Tiếng Việt</button>
       <button type="button" aria-pressed="false" data-lang="EN">Tiếng Anh</button>
     </div>
-    <a class="btn btn-primary" id="dl" href="assets/cv/DoanCongKhai_CV_VN.pdf?v=20261223q" download><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12"/></svg><span>Tải PDF</span></a>
+    <a class="btn btn-primary" id="dl" href="assets/cv/DoanCongKhai_CV_VN.pdf?v=20261223r" download><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16.5h12"/></svg><span>Tải PDF</span></a>
   </div>
 </div>
 <div class="cv-pages">
-  <figure class="cv-page"><img src="assets/cv/cv-vn.webp?v=20261223q" data-suffix="" alt="CV Đoàn Công Khải, bản tiếng Việt, trang 1" width="1240" height="1754"></figure>
-  <figure class="cv-page"><img src="assets/cv/cv-vn-2.webp?v=20261223q" data-suffix="-2" alt="CV Đoàn Công Khải, bản tiếng Việt, trang 2" width="1240" height="1754"></figure>
+  <figure class="cv-page"><img src="assets/cv/cv-vn.webp?v=20261223r" data-suffix="" alt="CV Đoàn Công Khải, bản tiếng Việt, trang 1" width="1240" height="1754"></figure>
+  <figure class="cv-page"><img src="assets/cv/cv-vn-2.webp?v=20261223r" data-suffix="-2" alt="CV Đoàn Công Khải, bản tiếng Việt, trang 2" width="1240" height="1754"></figure>
 </div>
-<p class="note">Ảnh xem trước của file PDF. <a id="open" href="assets/cv/DoanCongKhai_CV_VN.pdf?v=20261223q" target="_blank" rel="noopener">Mở bản PDF gốc trong tab mới</a>.</p>
+<p class="note">Ảnh xem trước của file PDF. <a id="open" href="assets/cv/DoanCongKhai_CV_VN.pdf?v=20261223r" target="_blank" rel="noopener">Mở bản PDF gốc trong tab mới</a>.</p>
 
 </main>
 </div>
 <script>
 document.querySelectorAll('.seg button').forEach(function(b){
   b.addEventListener('click',function(){
-    var f='assets/cv/DoanCongKhai_CV_'+b.dataset.lang+'.pdf?v=20261223q';
+    var f='assets/cv/DoanCongKhai_CV_'+b.dataset.lang+'.pdf?v=20261223r';
     document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
     var en=b.dataset.lang==='EN';
     document.querySelectorAll('.cv-page img').forEach(function(img,i){
-      img.src='assets/cv/cv-'+b.dataset.lang.toLowerCase()+img.dataset.suffix+'.webp?v=20261223q';
+      img.src='assets/cv/cv-'+b.dataset.lang.toLowerCase()+img.dataset.suffix+'.webp?v=20261223r';
       img.alt=(en?'CV Doan Cong Khai, bản tiếng Anh':'CV Đoàn Công Khải, bản tiếng Việt')+', trang '+(i+1);
     });
     ['dl','open'].forEach(function(id){document.getElementById(id).href=f});
