@@ -4,7 +4,7 @@ Product Designer | B2B/SaaS. Web tĩnh (HTML/CSS/JS thuần, không build), dự
 
 - `index.html`: Dự án (Electric Bird, BlueChain)
 - `du-an/electricbird.html`, `du-an/bluechain.html`: trang chi tiết dự án
-- `about.html`: Về tôi (kinh nghiệm, học vấn, tải CV)
+- `about.html`: Tóm tắt (kinh nghiệm, học vấn, tải CV)
 - `playground.html`: Hoạt động 2021 – 2026
 - `cv.html`: xem trước CV tiếng Việt và tiếng Anh
 
