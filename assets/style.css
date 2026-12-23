@@ -737,3 +737,10 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 h1,h2,h3,.display,.cap b,.q-tt,.q-sum-c b,.q-item b,.q-card b,.eb-dt,.eb-sub span,.q-demo-card-t b{text-wrap:balance}
 p,li,dd,figcaption,.q-legend span,.q-demo-card-t span{text-wrap:pretty}
 .nw{white-space:nowrap}
+
+/* 23/12 – Menu trái desktop: đang rê vào mục khác thì chỉ mục đó sáng + có mũi tên; mục hiện hành tạm về trạng thái thường, rời chuột khỏi menu thì quay lại */
+@media (min-width:901px) and (hover:hover){
+  .side .menu ul:has(a:hover) a[aria-current=page]:not(:hover){color:var(--content-light)}
+  .side .menu ul:has(a:hover) a[aria-current=page]:not(:hover) svg{opacity:0;transform:translateX(-6px)}
+  .side .menu ul:has(a:hover) a[aria-current=page]:not(:hover) span{transform:none}
+}
