@@ -77,7 +77,7 @@
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
     if(pages.length){
       seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;pages.forEach(function(p){p.classList.add('swap')})},true);
-      pages.forEach(function(p){p.querySelector('img').addEventListener('load',function(){requestAnimationFrame(function(){p.classList.remove('swap')})})});
+      pages.forEach(function(p){var im=p.querySelector('img');['load','error'].forEach(function(n){im.addEventListener(n,function(){requestAnimationFrame(function(){p.classList.remove('swap')})})})});
     }
   }
 })();
@@ -87,16 +87,18 @@
    Chạy bằng JS (không dùng biến CSS trong keyframes vì Safari không cập nhật), số bản sao tự tính theo bề rộng màn hình
    nên màn rộng tới đâu cũng không có khoảng trống. Giảm chuyển động: giữ cuộn tay như cũ. */
 (function(){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(min-width:901px)').matches)return;
+  var DESK=matchMedia('(min-width:901px)');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!DESK.matches)return;
   document.querySelectorAll('.q-rail').forEach(function(rail){
     var items=[].slice.call(rail.children);if(items.length<2)return;
     var wrap=document.createElement('div');wrap.className='q-marquee';
     rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(rail);
     rail.classList.add('q-rail-auto');rail.removeAttribute('tabindex');rail.setAttribute('aria-label','Các quyết định đến từ nghiên cứu');
-    var W=0,x=0,last=0,run=false,started=false;
+    var W=0,x=0,last=0,run=false,started=false,seen=!('IntersectionObserver' in window);
     function addSet(){items.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.add('q-card-dup');rail.appendChild(c)})}
     /* Đo bề rộng 1 bộ thẻ (kể cả khoảng cách) và thêm bản sao tới khi phủ kín màn hình + 1 bộ */
     function measure(){
+      if(!DESK.matches)return;
       if(!rail.querySelector('.q-card-dup'))addSet();
       W=rail.children[items.length].offsetLeft-items[0].offsetLeft;
       while(rail.scrollWidth<innerWidth+W*2)addSet();
@@ -110,11 +112,16 @@
       rail.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
       requestAnimationFrame(frame);
     }
-    function play(on){if(on===run)return;run=on;last=0;if(on)requestAnimationFrame(frame)}
+    function play(on){on=on&&DESK.matches;if(on===run)return;run=on;last=0;if(on)requestAnimationFrame(frame)}
     measure();rail.style.transform='translate3d('+x+'px,0,0)';
     addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
     /* Chỉ chạy khi dải thẻ đang trong màn hình */
-    if('IntersectionObserver' in window)new IntersectionObserver(function(es){play(es[0].isIntersecting)}).observe(wrap);else play(true);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[es.length-1].isIntersecting;play(seen)}).observe(wrap);else play(true);
+    /* Xoay iPad hoặc thu cửa sổ xuống ≤900px: dừng chạy, trả dải thẻ về kiểu vuốt tay; rộng lại thì chạy tiếp */
+    DESK.addEventListener('change',function(){
+      if(DESK.matches){rail.scrollLeft=0;rail.removeAttribute('tabindex');measure();play(seen)}
+      else{play(false);rail.style.transform='';rail.setAttribute('tabindex','0')}
+    });
   });
 })();
 

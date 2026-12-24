@@ -40,7 +40,7 @@ html[data-theme=dark] .home .card:hover .open{background:#d7d5d0}
 html[data-theme=dark] .seg button[aria-pressed=false]:hover{background:rgba(255,243,242,.09)}
 html[data-theme=dark] .q-ps{background:var(--bg-surface)}
 html[data-theme=dark] .q-ps p{color:var(--content-strongest)}
-html[data-theme=dark] .eb .q-ps-b{background:#fefdfb;color:#131210}
+html[data-theme=dark] .bc3 .q-ps-b{background:#fefdfb;color:#131210}
 html.theme-anim,html.theme-anim *{transition:background-color .25s,color .25s,border-color .25s!important}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -49,7 +49,7 @@ img{max-width:100%;display:block}
 a{color:inherit}
 p{color:var(--content-base)}
 p strong{color:var(--content-strongest);font-weight:600}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:#fff;padding:8px 12px;border-radius:8px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:99;background:var(--bg-surface);color:var(--content-strongest);padding:8px 12px;border-radius:8px}
 :focus-visible{outline:2px solid var(--brand-9);outline-offset:3px;border-radius:var(--r-s)}
 .card:focus-visible{outline:none}.card:focus-visible .cover{box-shadow:var(--ring)}
 [id]{scroll-margin-top:24px}
@@ -526,7 +526,8 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 #nghien-cuu .q-g8>.q-sub{margin-top:32px;margin-bottom:-8px}
 
 /* ---- Trang Electric Bird (dựng theo Figma "Work/Electric Bird – Đã chốt" 470:3211, 16/12) ---- */
-@media (min-width:901px){.eb .case3{grid-template-columns:minmax(0,1fr) minmax(0,912px) minmax(0,1fr)}}
+/* Từ 1181px: 2 bên đủ chỗ cho nút "Dự án" cố định. 901–1180px dùng chung khung với BlueChain (chừa cột trái 200px) để nút không đè lên chữ */
+@media (min-width:1181px){.eb .case3{grid-template-columns:minmax(0,1fr) minmax(0,912px) minmax(0,1fr)}}
 .eb .q-badges span{background:var(--bg-subtle);color:var(--content-strongest);padding:4px 8px}
 .eb .q-h1{font-size:40px;line-height:44px;letter-spacing:-1.21px}
 .eb .q-num{color:var(--q-orange);letter-spacing:-2.38px}
@@ -583,7 +584,10 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 #ket-qua>.q-g12{gap:16px}
 .eb .q-jump{margin-top:0}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,8,.88);display:flex;align-items:center;justify-content:center;padding:56px 24px 24px;overflow:auto}
-.lb img{max-width:min(1824px,100%);height:auto;margin:auto;border-radius:12px;background:#fff}
+.lb img{flex:none;width:min(var(--lb-w,1824px),100%);max-width:none;height:auto;margin:auto;border-radius:12px;background:#fff}
+html.lb-open{overflow:hidden}
+/* Điện thoại: ảnh rộng hơn màn hình để đọc được chữ, vuốt để xem các phần còn lại */
+@media (max-width:900px){.lb{justify-content:flex-start;overscroll-behavior:contain;padding:72px 16px 24px}.lb img{width:min(var(--lb-w,1824px),max(100%,960px))}}
 .lb-x{position:fixed;top:16px;right:16px;width:40px;height:40px;border:0;border-radius:50%;background:#fefdfb;color:#131210;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .lb-x svg{width:20px;height:20px}
 .theme-seg.in-menu{margin-top:var(--gap-l);align-self:flex-start}
@@ -757,4 +761,27 @@ p,li,dd,figcaption,.q-legend span,.q-demo-card-t span{text-wrap:pretty}
 /* Mobile: nút Xem CV cùng trục giữa với ảnh chân dung */
 @media (max-width:900px){
   .about3 .cv-pick{justify-content:center}
+}
+
+/* 25/12 – Màn hình thấp (laptop 1366×768, cửa sổ thu nhỏ): cột trái gọn lại để thông tin liên hệ không bị cắt dưới mép màn hình.
+   Mọi trang dùng chung một khoảng trên để menu đứng yên khi chuyển trang. */
+@media (min-width:901px) and (max-height:720px){
+  .side{padding:40px 0 24px}
+  .main{padding-top:40px}
+  .menu .cap{margin-bottom:12px}
+  .home .side,.about3>.side{row-gap:20px;padding:0 0 16px}
+  .home .side>.menu,.about3>.side>.menu{padding-top:40px}
+  .home .main{padding:40px 0}
+  .about3>.main{padding-top:82px}
+  .theme-seg.in-menu{margin-top:16px}
+  .side .display{font-size:48px;line-height:54px;letter-spacing:-2px}
+  .side .profile{gap:12px}
+}
+@media (min-width:901px) and (max-width:1180px) and (max-height:720px){
+  .about3>.mid{padding-top:40px}
+  .about3>.main{padding-top:var(--gap-2xl)}
+}
+/* Rất thấp (iPhone Pro Max xoay ngang): cột trái cuộn theo trang thay vì dính, để không mất phần giới thiệu và liên hệ */
+@media (min-width:901px) and (max-height:560px){
+  .side{position:static;height:auto;align-self:start;gap:20px}
 }
