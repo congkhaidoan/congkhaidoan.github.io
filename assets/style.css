@@ -721,11 +721,9 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 /* 21/12 – Dải thẻ tự chạy ngang (motion.js thêm .q-marquee/.q-rail-auto, chỉ desktop) */
 @media (min-width:901px){
   .q-marquee{width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .q-rail.q-rail-auto{width:max-content;overflow:visible;scroll-snap-type:none;padding:0;border-radius:0;align-items:stretch;animation:q-marquee var(--dur,60s) linear infinite;will-change:transform}
+  .q-rail.q-rail-auto{width:max-content;overflow:visible;scroll-snap-type:none;padding:0;border-radius:0;align-items:stretch;will-change:transform}
   .q-rail-auto .q-card{flex:0 0 360px}
-  .q-marquee:hover .q-rail-auto,.q-marquee:focus-within .q-rail-auto{animation-play-state:paused}
 }
-@keyframes q-marquee{to{transform:translate3d(calc(-1 * var(--loop,50%) - 6px),0,0)}}
 
 /* 21/12 – Trang Dự án: cột trái đổi bằng JS (trượt lên + mờ dần), bỏ chuyển màu mờ bằng CSS để không chồng 2 hiệu ứng */
 @media (hover:hover) and (min-width:901px){

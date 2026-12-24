@@ -82,21 +82,39 @@
   }
 })();
 
-/* 21/12 – BlueChain "Các quyết định khác đến từ nghiên cứu" (desktop): dải thẻ tràn hết chiều ngang màn hình,
-   tự chạy sang trái đều và tuyến tính, lặp vô tận; dừng khi rê chuột hoặc focus. Giảm chuyển động: giữ cuộn tay như cũ. */
+/* BlueChain "Các quyết định khác đến từ nghiên cứu" (desktop): dải thẻ tràn hết chiều ngang màn hình,
+   chạy sang trái đều 40px/giây như một dòng chảy vô tận, không dừng khi rê chuột (24/12, Khải).
+   Chạy bằng JS (không dùng biến CSS trong keyframes vì Safari không cập nhật), số bản sao tự tính theo bề rộng màn hình
+   nên màn rộng tới đâu cũng không có khoảng trống. Giảm chuyển động: giữ cuộn tay như cũ. */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(min-width:901px)').matches)return;
   document.querySelectorAll('.q-rail').forEach(function(rail){
     var items=[].slice.call(rail.children);if(items.length<2)return;
     var wrap=document.createElement('div');wrap.className='q-marquee';
     rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(rail);
-    /* Nhân đôi dải thẻ (bản sao ẩn với trình đọc màn hình) để chạy vòng không có chỗ hở */
-    items.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.add('q-card-dup');rail.appendChild(c)});
     rail.classList.add('q-rail-auto');rail.removeAttribute('tabindex');rail.setAttribute('aria-label','Các quyết định đến từ nghiên cứu');
-    function speed(){var w=rail.scrollWidth/2,L=w+6,col=wrap.parentNode.getBoundingClientRect().left;
-      rail.style.setProperty('--loop',w+'px');rail.style.setProperty('--dur',(L/40)+'s'); /* 40px mỗi giây */
-      rail.style.animationDelay=(-(L-col)/40)+'s'} /* lúc đầu thẻ đầu tiên thẳng hàng với tiêu đề */
-    speed();addEventListener('resize',speed);if(document.fonts)document.fonts.ready.then(speed);
+    var W=0,x=0,last=0,run=false,started=false;
+    function addSet(){items.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.add('q-card-dup');rail.appendChild(c)})}
+    /* Đo bề rộng 1 bộ thẻ (kể cả khoảng cách) và thêm bản sao tới khi phủ kín màn hình + 1 bộ */
+    function measure(){
+      if(!rail.querySelector('.q-card-dup'))addSet();
+      W=rail.children[items.length].offsetLeft-items[0].offsetLeft;
+      while(rail.scrollWidth<innerWidth+W*2)addSet();
+      if(!started){started=true;x=wrap.parentNode.getBoundingClientRect().left-wrap.getBoundingClientRect().left;} /* thẻ đầu thẳng hàng tiêu đề */
+      while(x>0)x-=W;
+    }
+    function frame(t){
+      if(!run)return;
+      var dt=last?Math.min(t-last,64):16;last=t;
+      x-=dt*.04;if(x<=-W)x+=W;
+      rail.style.transform='translate3d('+x.toFixed(2)+'px,0,0)';
+      requestAnimationFrame(frame);
+    }
+    function play(on){if(on===run)return;run=on;last=0;if(on)requestAnimationFrame(frame)}
+    measure();rail.style.transform='translate3d('+x+'px,0,0)';
+    addEventListener('resize',measure);if(document.fonts)document.fonts.ready.then(measure);
+    /* Chỉ chạy khi dải thẻ đang trong màn hình */
+    if('IntersectionObserver' in window)new IntersectionObserver(function(es){play(es[0].isIntersecting)}).observe(wrap);else play(true);
   });
 })();
 
