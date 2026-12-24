@@ -33,7 +33,7 @@ html[data-theme=dark]{
 html[data-theme=dark] .bc3{--q-orange:#ff8661;--q-blue:#5094ff;--q-card:#1c1c1a}
 html[data-theme=dark] .q-badges span{background:rgba(45,122,254,.22);color:#8bbbff}
 /* 25/12 – Trạng thái hover ở mode Tối: nút nền trắng/nút phụ không được đổi sang nền sáng (lỗi chữ trắng trên nền trắng) */
-html[data-theme=dark]{--brand-1:#262523}
+html[data-theme=dark]{--brand-1:rgba(251,251,251,.043)} /* = Button-Tertiary/Background/Hover (Dark) của ZEN Kaiz PRO */
 html[data-theme=dark] .btn-primary:hover{background:#d7d5d0}
 html[data-theme=dark] .q-btn:hover{background:#d7d5d0}
 html[data-theme=dark] .home .card:hover .open{background:#d7d5d0}
