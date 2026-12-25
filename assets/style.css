@@ -785,3 +785,15 @@ p,li,dd,figcaption,.q-legend span,.q-demo-card-t span{text-wrap:pretty}
 @media (min-width:901px) and (max-height:560px){
   .side{position:static;height:auto;align-self:start;gap:20px}
 }
+
+/* 25/12 – BlueChain: video thay ảnh bìa, nút icon bật/tắt tiếng (assets/cover-video.js) */
+.q-video{position:relative;width:100%;border-radius:var(--r-l);overflow:hidden;background:var(--bc-blue)}
+.q-video video{display:block;width:100%;height:100%;object-fit:cover}
+.q-mute{position:absolute;right:16px;bottom:16px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:var(--r-pill);background:rgba(19,18,16,.68);color:#fefdfb;cursor:pointer;transition:background-color var(--dur) var(--ease)}
+.q-mute[hidden]{display:none}
+.q-mute:hover{background:rgba(19,18,16,.88)}
+.q-mute:focus-visible{outline:2px solid #fefdfb;outline-offset:-4px;background:rgba(19,18,16,.88)}
+.q-mute svg{width:20px;height:20px}
+.q-mute .on,.q-mute.is-on .off{display:none}
+.q-mute.is-on .on{display:inline}
+@media (max-width:900px){.q-mute{right:8px;bottom:8px}}
