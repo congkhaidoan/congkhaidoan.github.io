@@ -5,7 +5,7 @@
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/bricolage-grotesque-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-display:swap;font-weight:200 800;src:url(fonts/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --brand-1:#fffcfa;--brand-9:#f05a24;--brand-10:#d54100;
+  --brand-9:#f05a24;--brand-10:#d54100;
   --accent-subtle:rgba(255,65,1,.13);--accent-strongest:#580d00;--accent-light:#d54100;
   --content-strongest:#131210;--content-base:rgba(11,7,0,.71);--content-light:rgba(23,14,0,.51);--content-disabled:rgba(32,21,1,.29);--on-color:#fff;
   --bg-canvas:#f8f7f6;--bg-surface:#ffffff;--bg-subtle:rgba(38,26,2,.08);
@@ -18,7 +18,9 @@
   --dur:180ms;--ease:cubic-bezier(.2,.7,.3,1);--dur-slow:220ms;
   --ink-dark:#131210;--on-dark:#fefdfb;--bc-blue:#1a75ff;--ring:0 0 0 2px var(--bg-canvas),0 0 0 4px var(--brand-9);
   --accent-base:#932600;--border-subtle:rgba(38,26,2,.08);
-  --btn-on:#fefdfb;--ps-badge:#fff;--c-pos:#006023;--c-info:#00479f;--hover-b:rgba(36,29,2,.28);--dash:rgba(35,24,1,.17);color-scheme:light;
+  --btn-on:#fefdfb;--ps-badge:#fff;--c-pos:#006023;--c-info:#00479f;--dash:rgba(35,24,1,.17);color-scheme:light;
+  /* Hover nút = Button-Primary | Button-Tertiary › Background › Hover (ZEN.Kaiz PRO, Base Colors MyPFLO) */
+  --btn-primary-hover:#53504b;--btn-tertiary-hover:rgba(61,33,5,.035);
 }
 /* Giao diện tối: giá trị lấy từ ZEN Kaiz PRO › Mode Colors (Semantic), mode Dark */
 html[data-theme=dark]{
@@ -27,17 +29,12 @@ html[data-theme=dark]{
   --border:rgba(254,253,240,.16);--border-light:rgba(255,243,242,.09);--border-subtle:rgba(255,243,242,.09);
   --accent-base:#ffa68b;--accent-light:#ff8661;--accent-strongest:#ffece7;
   --ink-dark:#fefdfb;--on-dark:#131210;--btn-on:#131210;--ps-badge:#131210;
-  --c-pos:#89f099;--c-info:#8bbbff;--hover-b:rgba(254,253,240,.3);--dash:rgba(254,253,240,.2);
+  --c-pos:#89f099;--c-info:#8bbbff;--dash:rgba(254,253,240,.2);
+  --btn-primary-hover:#d7d5d0;--btn-tertiary-hover:rgba(228,251,226,.043);
   --shadow-1:0 1px 1px rgba(0,0,0,.4);color-scheme:dark;
 }
 html[data-theme=dark] .bc3{--q-orange:#ff8661;--q-blue:#5094ff;--q-card:#1c1c1a}
 html[data-theme=dark] .q-badges span{background:rgba(45,122,254,.22);color:#8bbbff}
-/* 25/12 – Trạng thái hover ở mode Tối: nút nền trắng/nút phụ không được đổi sang nền sáng (lỗi chữ trắng trên nền trắng) */
-html[data-theme=dark]{--brand-1:rgba(251,251,251,.043)} /* = Button-Tertiary/Background/Hover (Dark) của ZEN Kaiz PRO */
-html[data-theme=dark] .btn-primary:hover{background:#d7d5d0}
-html[data-theme=dark] .q-btn:hover{background:#d7d5d0}
-html[data-theme=dark] .home .card:hover .open{background:#d7d5d0}
-html[data-theme=dark] .seg button[aria-pressed=false]:hover{background:rgba(255,243,242,.09)}
 html[data-theme=dark] .q-ps{background:var(--bg-surface)}
 html[data-theme=dark] .q-ps p{color:var(--content-strongest)}
 html[data-theme=dark] .bc3 .q-ps-b{background:#fefdfb;color:#131210}
@@ -89,9 +86,9 @@ p strong{color:var(--content-strongest);font-weight:600}
 .btn span{padding:0 4px}
 .btn svg{width:20px;height:20px}
 .btn-tertiary{background:var(--bg-surface);border-color:var(--border);box-shadow:var(--shadow-1);color:var(--content-strongest)}
-.btn-tertiary:hover{background:var(--brand-1)}
+.btn-tertiary:hover{background:var(--btn-tertiary-hover)}
 .btn-primary{background:var(--content-strongest);color:var(--btn-on)}
-.btn-primary:hover{background:#000}
+.btn-primary:hover{background:var(--btn-primary-hover)}
 
 /* Type trong nội dung */
 h2{font:600 28px/36px var(--display);letter-spacing:-.56px}
@@ -284,7 +281,7 @@ html,body{overflow-x:clip}
 .q-p{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--content-base)}
 .q-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--r-pill);background:var(--ink-dark);color:var(--on-dark);font:600 14px/20px var(--font);text-decoration:none;transition:background-color var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .q-btn svg{width:16px;height:16px}
-.q-btn:hover{background:#2b2925}
+.q-btn:hover{background:var(--btn-primary-hover)}
 .q-btn:focus-visible,.q-demo-link:focus-visible,.q-rail:focus-visible{outline:none;box-shadow:var(--ring)}
 .q-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--q-card);border-radius:var(--r-l);padding:16px}
 .q-info div{display:flex;flex-direction:column;gap:4px;padding:16px 20px}
@@ -368,16 +365,19 @@ html,body{overflow-x:clip}
 /* ===== Trang chi tiết dự án: 2 bên trống, nút "Work" như Figma (13/12/2026) ===== */
 .btn-work{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px 0 12px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);font:500 14px/20px var(--font);letter-spacing:-.14px;text-decoration:none;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
 .btn-work svg{width:16px;height:16px;flex:none}
-.btn-work:hover{background:var(--bg-canvas);border-color:var(--hover-b)}
+.btn-work:hover{background:var(--btn-tertiary-hover)}
 .btn-work:focus-visible{outline:none;box-shadow:var(--ring)}
 .btn-work-fix{position:fixed;top:40px;left:40px;z-index:30;opacity:0;visibility:hidden;transform:translateY(-6px);box-shadow:0 2px 8px rgba(19,18,16,.08)}
 .btn-work-fix.show{opacity:1;visibility:visible;transform:none}
+/* Nút nổi trên nội dung: màu hover trong suốt cần lót nền trang để không lộ chữ phía dưới */
+.btn-work-fix:hover{background:linear-gradient(var(--btn-tertiary-hover),var(--btn-tertiary-hover)),var(--bg-canvas)}
 .q-head .btn-work{margin-bottom:0}
 .q-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:-8px}
 .theme-seg{margin-left:auto;display:inline-flex;gap:2px;padding:4px;border-radius:var(--r-pill);background:var(--bg-subtle)}
 .theme-seg button{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--content-light);cursor:pointer;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
 .theme-seg button svg{width:20px;height:20px}
 .theme-seg button:hover{color:var(--content-strongest)}
+.theme-seg button[aria-pressed=false]:hover{background:var(--bg-subtle)}
 .theme-seg button[aria-pressed=true]{background:var(--bg-surface);color:var(--content-strongest);box-shadow:var(--shadow-1)}
 .theme-seg button:focus-visible{outline:none;box-shadow:var(--ring)}
 @media (min-width:901px){.case-clean .case3>aside{display:none}.case-clean .case3>main{grid-column:2}}
@@ -401,7 +401,7 @@ html,body{overflow-x:clip}
 .seg button:focus-visible{outline:none;box-shadow:var(--ring)}
 .note a,.q-demo-link{transition:color var(--dur) var(--ease),text-decoration-color var(--dur) var(--ease)}
 @media (hover:hover){
-  .seg button[aria-pressed=false]:hover{background:rgba(19,18,16,.06);color:var(--content-strongest)}
+  .seg button[aria-pressed=false]:hover{background:var(--bg-subtle);color:var(--content-strongest)}
   .tl-item li a:hover,.note a:hover{color:var(--content-strongest)}
   .q-demo-link:hover{color:var(--brand-10)}
   .q-demo-link:hover svg{transform:translate(2px,-2px)}
@@ -434,7 +434,7 @@ html,body{overflow-x:clip}
 .home .card:active .cover{transform:scale(.985)}
 /* Nút mũi tên: không dịch nút (tránh tràn mép), mũi tên trượt ra phải rồi vào lại từ trái */
 .home .card .open{overflow:hidden;transition:background-color var(--dur) var(--ease)}
-.home .card:hover .open,.home .card:focus-visible .open{transform:none;background:#3a3834}
+.home .card:hover .open,.home .card:focus-visible .open{transform:none;background:var(--btn-primary-hover)}
 .home .card:hover .open svg,.home .card:focus-visible .open svg{animation:arrow-thru 360ms var(--ease-out)}
 @keyframes arrow-thru{0%{transform:none}45%{transform:translateX(140%);opacity:0}46%{transform:translateX(-140%);opacity:0}100%{transform:none;opacity:1}}
 /* Lúc tải trang: 2 card hiện dần từ dưới lên, lệch nhau 80ms */
@@ -476,7 +476,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 /* ===== BlueChain 14/12: link mục, thẻ chữ thật, biểu đồ, màn đại diện (Figma "cải tiến 14/12") ===== */
 .q-jump{display:flex;flex-wrap:wrap;gap:8px}
 .q-jump a{display:inline-flex;align-items:center;height:40px;padding:0 16px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);font:600 14px/20px var(--font);color:var(--content-strongest);text-decoration:none;box-shadow:var(--shadow-1);transition:background-color var(--dur) var(--ease)}
-.q-jump a:hover{background:var(--brand-1)}
+.q-jump a:hover{background:var(--btn-tertiary-hover)}
 .q-cover{aspect-ratio:16/9}
 .bc3 .q-sum{grid-template-columns:repeat(3,minmax(0,1fr))}
 .bc3 .q-sum-i{gap:8px}
@@ -533,7 +533,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .eb .q-num{color:var(--q-orange);letter-spacing:-2.38px}
 .eb .q-h28{font-weight:600;letter-spacing:-.56px}
 .eb .q-h20{font-weight:600;letter-spacing:-.4px}
-.eb .q-cap{font:400 12px/16px var(--font);color:var(--content-light);text-align:center}
+.eb .q-cap{font:400 12px/16px var(--font);color:var(--content-base);text-align:center}
 .eb .q-sum{padding:24px;border-radius:24px}
 .eb .q-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
 .eb .q-sum-h{font:600 28px/36px var(--q-head);letter-spacing:-.56px;padding:0 12px}
@@ -560,7 +560,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .eb-sub span{border:1px dashed var(--dash);border-radius:8px;padding:13px 8px;font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.16px;color:var(--content-strongest)}
 .eb-dec2{grid-template-columns:minmax(0,434fr) minmax(0,466fr)}
 .eb-dec{gap:12px}
-.eb-k{font-size:12px;line-height:16px;color:var(--content-light)}
+.eb-k{font-size:12px;line-height:16px;color:var(--content-base)}
 .eb-dt{font:600 20px/28px var(--q-head);letter-spacing:-.4px;color:var(--content-strongest)}
 .eb-pr{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--q-orange)}
 .eb-quote{display:flex;gap:12px;margin:0;align-items:flex-start}
@@ -575,7 +575,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 @media (prefers-reduced-motion:reduce){.q .rv{opacity:1;transform:none;transition:none}}
 
 /* 16/12 – Cải tiến P0/P1 (Figma 501:5130) */
-.eb-order{font:500 12px/16px var(--font);color:var(--content-light);text-align:right;letter-spacing:0}
+.eb-order{font:500 12px/16px var(--font);color:var(--content-base);text-align:right;letter-spacing:0}
 .eb-pr{color:var(--q-orange)}
 .eb-zoomwrap{position:relative;cursor:zoom-in}
 .eb-zoomwrap>img{width:100%;height:auto}
@@ -597,11 +597,11 @@ html.lb-open{overflow:hidden}
 .prefs{display:flex;align-items:center;gap:8px}
 .prefs .theme-seg{margin-left:0}
 .lang-sw{display:inline-flex;align-items:center;height:40px;padding:0 4px;border-radius:var(--r-pill);background:var(--bg-subtle);font:500 14px/20px var(--font)}
-.lang-sw a,.lang-on{display:flex;align-items:center;justify-content:center;min-width:36px;height:32px;border-radius:var(--r-pill);color:var(--content-base);text-decoration:none;transition:color var(--dur) var(--ease)}
+.lang-sw a,.lang-on{display:flex;align-items:center;justify-content:center;min-width:36px;height:32px;border-radius:var(--r-pill);color:var(--content-base);text-decoration:none;transition:color var(--dur) var(--ease),background-color var(--dur) var(--ease)}
 .lang-sw .lang-on{color:var(--content-strongest);font-weight:700}
 .lang-sw i{font-style:normal;color:var(--content-disabled)}
 .menu .lang-sw a{gap:0;padding:0;font:inherit;letter-spacing:0;text-transform:none;color:var(--content-base)} /* trong cột menu: không ăn kiểu chữ to của mục menu */
-.lang-sw a:hover,.menu .lang-sw a:hover{color:var(--content-strongest)}
+.lang-sw a:hover,.menu .lang-sw a:hover{color:var(--content-strongest);background:var(--bg-subtle)}
 .lang-sw a:focus-visible{outline:none;box-shadow:var(--ring)}
 
 /* Text style ZEN.Kaiz PRO: Body/Extra 16 ls -0.16, Body/Small 12 ls 0, Button-Label ls 0 */
