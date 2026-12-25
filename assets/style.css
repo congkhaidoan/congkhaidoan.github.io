@@ -118,7 +118,8 @@ h3{font:600 20px/28px var(--display);letter-spacing:-.4px}
 
 /* CV */
 .cv-bar{display:flex;flex-wrap:wrap;gap:var(--gap-s);align-items:center;justify-content:space-between;margin-bottom:var(--gap-l)}
-.seg{margin-left:auto;display:inline-flex;background:var(--bg-subtle);border-radius:var(--r-pill);padding:3px}
+.cv-act{display:flex;flex-wrap:wrap;gap:var(--gap-s);align-items:center}
+.seg{display:inline-flex;background:var(--bg-subtle);border-radius:var(--r-pill);padding:3px}
 .seg button{border:0;background:transparent;font:500 14px/20px var(--font);padding:7px 16px;border-radius:var(--r-pill);cursor:pointer;color:var(--content-base);transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
 .seg button[aria-pressed=true]{background:var(--bg-surface);color:var(--content-strongest);box-shadow:var(--shadow-2)}
 .cv-page{max-width:860px;background:#fff;border:1px solid var(--border-light);border-radius:var(--r-l);box-shadow:var(--shadow-2);overflow:hidden}

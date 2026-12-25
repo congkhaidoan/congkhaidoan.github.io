@@ -18,7 +18,9 @@
   .back,.cv-pick .back,.note a{display:inline-flex;align-items:center;min-height:44px}
   /* Link nằm giữa đoạn văn: vùng chạm nới bằng padding để không làm giãn dòng */
   .tl-item li a{padding-block:10px}
-  .seg button{min-height:44px}
+  /* Cụm nút trang CV: hai nút cao bằng nhau 44px; vùng chạm của nút ngôn ngữ nới ra hết viền */
+  .seg button{position:relative;min-height:38px}
+  .seg button::after{content:"";position:absolute;inset:-3px 0}
   /* Link nằm giữa dòng chữ nhỏ: nới vùng chạm mà không làm xô dòng */
   .btn{min-height:44px}
 
@@ -34,9 +36,15 @@
 
   /* Hồ sơ ở đầu trang gọn hơn để thấy nội dung sớm hơn */
   .side{gap:24px;padding-bottom:24px}
+  /* Ô trống chỉ để căn cột trái ở desktop, trên điện thoại làm dư 24px phía trên đường kẻ */
+  .side>span:empty{display:none}
 }
 
 @media (max-width:520px){
+  /* Trang CV: đủ chỗ thì hai nút chung một hàng, thiếu chỗ (chữ tiếng Anh dài) thì mỗi nút một hàng, luôn kín hai mép */
+  .cv-act{flex:1;gap:8px}
+  .cv-act>*{flex:1 1 auto}
+  .cv-act .seg button{flex:1 1 auto;padding-inline:10px;white-space:nowrap}
   .display{font-size:36px;line-height:42px;letter-spacing:-1.4px}
   .case3 .menu a{font-size:14px}
 }
