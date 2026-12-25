@@ -604,6 +604,27 @@ html.lb-open{overflow:hidden}
 .menu .lang-sw a{gap:0;padding:0;font:inherit;letter-spacing:0;text-transform:none;color:var(--content-base)} /* trong cột menu: không ăn kiểu chữ to của mục menu */
 .lang-sw a:hover,.menu .lang-sw a:hover{color:var(--content-strongest);background:var(--bg-subtle)}
 .lang-sw a:focus-visible{outline:none;box-shadow:var(--ring)}
+/* 25/12 – Trang dự án: cụm nút cố định góc trên phải, đối xứng .btn-work-fix. Nền lót màu trang để không lộ nội dung phía dưới */
+.prefs-fix{display:none}
+@media (min-width:901px){
+  .prefs-fix{display:flex;position:fixed;top:40px;right:40px;z-index:30;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
+  .prefs-fix.show{opacity:1;visibility:visible;transform:none}
+  .prefs-fix .theme-seg,.prefs-fix .lang-sw{background:linear-gradient(var(--bg-subtle),var(--bg-subtle)),var(--bg-canvas)}
+}
+/* Lề phải không đủ cho một hàng: xếp hai cụm thành hai hàng */
+@media (min-width:901px) and (max-width:1425px){.prefs-fix{flex-direction:column;align-items:flex-end}}
+/* Lề hẹp hơn nữa: cụm dọc rộng 40px */
+@media (min-width:901px) and (max-width:1239px){
+  .prefs-fix .theme-seg{flex-direction:column}
+  .prefs-fix .theme-seg .seg-thumb{transform:translateY(calc(var(--i,0)*34px))}
+  .prefs-fix .lang-sw{flex-direction:column;height:auto;width:40px;padding:4px;gap:2px}
+  .prefs-fix .lang-sw i{display:none}
+  .prefs-fix .lang-sw a,.prefs-fix .lang-on{min-width:32px;width:32px}
+}
+/* 901–1180px: chia lại hai lề để có chỗ cho cụm bên phải, cột nội dung gần như giữ nguyên bề rộng */
+@media (min-width:901px) and (max-width:1180px){.case3{grid-template-columns:140px minmax(0,1fr) 56px}}
+/* 1181–1239px: chừa đủ chỗ cho nút "Projects" (bản Anh dài hơn) và cụm bên phải */
+@media (min-width:1181px) and (max-width:1239px){.case3,.eb .case3{grid-template-columns:minmax(116px,1fr) minmax(0,901px) minmax(56px,1fr)}}
 
 /* Text style ZEN.Kaiz PRO: Body/Extra 16 ls -0.16, Body/Small 12 ls 0, Button-Label ls 0 */
 .q-p,.q-tx,.q li,.q-sum-c p,.z-next-l{letter-spacing:-.16px}
