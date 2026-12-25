@@ -2,6 +2,8 @@
    mũi tên phải, vạch đứt) + nút X để đóng + nút chọn giao diện Hệ thống/Sáng/Tối. Desktop không dùng.
    Class "js" đã gắn sẵn trong <head> mỗi trang (tránh xô lệch bố cục). */
 (function(){
+  /* Bản tiếng Anh (trang có <html lang="en">, thư mục en/): đổi chữ do JS tạo ra */
+  var EN=document.documentElement.lang==="en";
   var nav=document.querySelector('nav.menu');if(!nav)return;
   var ul=nav.querySelector('ul');if(!ul)return;
   var cur=ul.querySelector('[aria-current="page"]');
@@ -11,20 +13,20 @@
   var b=document.createElement('button');
   b.type='button';b.className='menu-toggle';
   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mnav');
-  b.setAttribute('aria-label',cur?'Mở menu, đang ở mục '+cur.textContent.trim():'Mở menu');
+  b.setAttribute('aria-label',(EN?'Open menu':'Mở menu')+(cur?(EN?', current section: ':', đang ở mục ')+cur.textContent.trim():''));
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'+(cur?'<span class="menu-cur">'+cur.textContent.trim()+'</span>':'');
   nav.insertBefore(b,ul);
 
   /* Menu toàn màn hình */
   var m=document.createElement('div');
   m.className='mnav';m.id='mnav';m.hidden=true;
-  m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Menu chính');
+  m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label',EN?'Main menu':'Menu chính');
   var items=[].map.call(ul.querySelectorAll('a'),function(a,i){
     var c=a.getAttribute('aria-current')?' aria-current="page"':'';
     return '<li style="--n:'+i+'"><a href="'+a.getAttribute('href')+'"'+c+'><span>'+a.textContent.trim()+'</span>'+ARROW+'</a></li>';
   }).join('');
-  m.innerHTML='<div class="mnav-top"><div class="mnav-theme" data-theme-slot-m></div><button type="button" class="mnav-x" aria-label="Đóng menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
-    '<nav aria-label="Trang"><ul class="mnav-list">'+items+'</ul></nav>';
+  m.innerHTML='<div class="mnav-top"><div class="mnav-theme" data-theme-slot-m></div><button type="button" class="mnav-x" aria-label="'+(EN?'Close menu':'Đóng menu')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
+    '<nav aria-label="'+(EN?'Pages':'Trang')+'"><ul class="mnav-list">'+items+'</ul></nav>';
   document.body.appendChild(m);
   var x=m.querySelector('.mnav-x'),slot=m.querySelector('[data-theme-slot-m]');
   if(window.mountThemeSeg)window.mountThemeSeg(slot);

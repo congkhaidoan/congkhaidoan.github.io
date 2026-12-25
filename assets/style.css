@@ -581,7 +581,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .eb-zoomwrap>img{width:100%;height:auto}
 .eb-mk{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--q-orange);color:#fff;font:600 14px/28px var(--font);font-style:normal;text-align:center;pointer-events:none;box-shadow:0 0 0 2px #fff}
 .eb-crop{aspect-ratio:912/400;object-fit:cover;object-position:top;width:100%;height:auto}
-#ket-qua>.q-g12{gap:16px}
+#ket-qua>.q-g12,#results>.q-g12{gap:16px}
 .eb .q-jump{margin-top:0}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,8,.88);display:flex;align-items:center;justify-content:center;padding:56px 24px 24px;overflow:auto}
 .lb img{flex:none;width:min(var(--lb-w,1824px),100%);max-width:none;height:auto;margin:auto;border-radius:12px;background:#fff}

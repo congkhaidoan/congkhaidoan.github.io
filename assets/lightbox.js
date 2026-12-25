@@ -1,6 +1,8 @@
 /* Bấm ảnh có [data-zoom] để phóng to; Esc hoặc nút X để đóng.
    21/12 – Desktop: ảnh bay từ vị trí gốc ra giữa màn hình và bay về khi đóng (FLIP); nền mờ dần. */
 (function(){
+  /* Bản tiếng Anh (trang có <html lang="en">, thư mục en/): đổi chữ do JS tạo ra */
+  var EN=document.documentElement.lang==="en";
   var last,RM=matchMedia("(prefers-reduced-motion:reduce)"),DESK=matchMedia("(min-width:901px)");
   function anim(){return !RM.matches&&DESK.matches&&!!Element.prototype.animate}
   /* Tính transform đưa ảnh lớn về đúng khung ảnh gốc */
@@ -27,7 +29,7 @@
     else if(e.key==="Tab"){var x=document.querySelector(".lb-x");if(x){e.preventDefault();x.focus()}}} /* giữ focus trong khung ảnh */
   function open(w){
     var src=w.querySelector("img");if(!src)return;last=w;
-    var l=document.createElement("div");l.className="lb";l.setAttribute("role","dialog");l.setAttribute("aria-modal","true");l.setAttribute("aria-label","Ảnh phóng to");
+    var l=document.createElement("div");l.className="lb";l.setAttribute("role","dialog");l.setAttribute("aria-modal","true");l.setAttribute("aria-label",EN?"Zoomed image":"Ảnh phóng to");
     var im=new Image();im.src=src.currentSrc||src.src;
     /* Bề rộng thật của bản ảnh lớn nhất: naturalWidth của ảnh có srcset chỉ trả về bề rộng đang hiển thị, dùng nó thì ảnh không to lên */
     var full=src.naturalWidth;
@@ -35,7 +37,7 @@
     im.alt=src.alt;
     /* Giữ đúng tỉ lệ ngay từ đầu để tính vị trí bay khi ảnh lớn chưa tải xong */
     if(src.naturalWidth){im.style.setProperty("--lb-w",full+"px");im.style.aspectRatio=src.naturalWidth+"/"+src.naturalHeight}
-    var x=document.createElement("button");x.className="lb-x";x.type="button";x.setAttribute("aria-label","Đóng");
+    var x=document.createElement("button");x.className="lb-x";x.type="button";x.setAttribute("aria-label",EN?"Close":"Đóng");
     x.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>';
     l.appendChild(im);l.appendChild(x);
     var go=anim();if(go)l.classList.add("lb-pre");
@@ -49,7 +51,7 @@
     document.addEventListener("keydown",onKey);
   }
   document.querySelectorAll("[data-zoom]").forEach(function(w){
-    w.tabIndex=0;w.setAttribute("role","button");w.setAttribute("aria-label","Phóng to ảnh");
+    w.tabIndex=0;w.setAttribute("role","button");w.setAttribute("aria-label",EN?"Zoom image":"Phóng to ảnh");
     w.addEventListener("click",function(){open(w)});
     w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(w)}});
   });

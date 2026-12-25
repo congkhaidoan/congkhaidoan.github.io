@@ -3,6 +3,8 @@
    thanh tiến độ đọc ở case study, đèn rọi theo chuột trên thẻ "Dự án tiếp theo", hiện dần khi cuộn ở Về tôi/Hoạt động,
    nền trượt của nút chọn ngôn ngữ CV. Tắt hết khi người dùng bật "giảm chuyển động". */
 (function(){
+  /* Bản tiếng Anh (trang có <html lang="en">, thư mục en/): đổi chữ do JS tạo ra */
+  var EN=document.documentElement.lang==="en";
   var RM=matchMedia('(prefers-reduced-motion:reduce)'),DESK=matchMedia('(min-width:901px)'),FINE=matchMedia('(hover:hover) and (pointer:fine)');
   var root=document.documentElement;
 
@@ -26,7 +28,7 @@
   var covers=document.querySelectorAll('.home .card .cover');
   if(covers.length&&FINE.matches){
     var chip=document.createElement('span');chip.className='cur-chip';chip.setAttribute('aria-hidden','true');
-    chip.innerHTML='Xem dự án<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>';
+    chip.innerHTML=(EN?'View project':'Xem dự án')+'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>';
     document.body.appendChild(chip);document.body.classList.add('has-chip');
     var tx=0,ty=0,cx=0,cy=0,raf=0,on=false;
     function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;chip.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
@@ -93,7 +95,7 @@
     var items=[].slice.call(rail.children);if(items.length<2)return;
     var wrap=document.createElement('div');wrap.className='q-marquee';
     rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(rail);
-    rail.classList.add('q-rail-auto');rail.removeAttribute('tabindex');rail.setAttribute('aria-label','Các quyết định đến từ nghiên cứu');
+    rail.classList.add('q-rail-auto');rail.removeAttribute('tabindex');rail.setAttribute('aria-label',document.documentElement.lang==='en'?'Decisions that came from research':'Các quyết định đến từ nghiên cứu');
     var W=0,x=0,last=0,run=false,started=false,seen=!('IntersectionObserver' in window);
     function addSet(){items.forEach(function(li){var c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.classList.add('q-card-dup');rail.appendChild(c)})}
     /* Đo bề rộng 1 bộ thẻ (kể cả khoảng cách) và thêm bản sao tới khi phủ kín màn hình + 1 bộ */
