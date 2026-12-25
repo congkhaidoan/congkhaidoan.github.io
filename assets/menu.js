@@ -1,4 +1,4 @@
-/* Menu mobile (≤900px): nút hamburger mở menu toàn màn hình (Dự án / Về tôi / Hoạt động,
+/* Menu mobile (≤900px): nút hamburger mở menu toàn màn hình (Dự án / Tóm tắt / Hoạt động,
    mũi tên phải, vạch đứt) + nút X để đóng + nút chọn giao diện Hệ thống/Sáng/Tối. Desktop không dùng.
    Class "js" đã gắn sẵn trong <head> mỗi trang (tránh xô lệch bố cục). */
 (function(){
@@ -11,7 +11,7 @@
   var b=document.createElement('button');
   b.type='button';b.className='menu-toggle';
   b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mnav');
-  b.setAttribute('aria-label','Mở menu');
+  b.setAttribute('aria-label',cur?'Mở menu, đang ở mục '+cur.textContent.trim():'Mở menu');
   b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'+(cur?'<span class="menu-cur">'+cur.textContent.trim()+'</span>':'');
   nav.insertBefore(b,ul);
 
@@ -54,10 +54,13 @@
     t=setTimeout(function(){m.hidden=true;m.classList.remove('out')},RM.matches?0:620);
     if(back!==false)b.focus();
   }
+  /* Mục đang sáng chưa chắc là trang đang mở (trang dự án thuộc mục Dự án, trang CV thuộc mục Tóm tắt): chỉ đóng menu khi đúng là cùng một trang */
+  function path(u){return new URL(u,location.href).pathname.replace(/index\.html$/,'')}
+  function samePage(u){return path(u)===path(location.href)}
   /* Chọn trang khác: mục được chọn đẩy sang phải, các mục còn lại lùi đi, rồi chuyển trang (mobile có hiệu ứng chuyển trang mờ dần, xem mobile.css) */
   m.addEventListener('click',function(e){
     var a=e.target.closest('.mnav-list a');if(!a)return;
-    if(a.getAttribute('aria-current')){e.preventDefault();close(false);return}
+    if(samePage(a.href)){e.preventDefault();close(false);return}
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||RM.matches)return;
     e.preventDefault();a.parentNode.classList.add('pick');m.classList.add('go');
     setTimeout(function(){location.href=a.href},360);

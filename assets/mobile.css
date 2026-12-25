@@ -154,6 +154,9 @@ html.theme-anim .mnav .seg-thumb{transition:transform .4s cubic-bezier(.16,1,.3,
   html.mnav-open .menu-toggle{transform:none}
 }
 
+/* Bản sao thẻ của dải tự chạy (chỉ desktop): ẩn khi xoay máy hoặc thu cửa sổ xuống cỡ mobile */
+@media (max-width:900px){.q-card-dup{display:none}}
+
 /* Trang Electric Bird */
 @media (max-width:900px){
   .eb .q-sum{grid-template-columns:1fr;padding:16px}
