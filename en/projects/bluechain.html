@@ -8,7 +8,7 @@
 <meta name="description" content="BlueChain: an app that helps young Vietnamese stay disciplined with their goals. A Product Design case study: user research, insights, How Might We, solution, interface, usability testing and an interactive demo.">
 <meta property="og:title" content="BlueChain | Case study | Doan Cong Khai">
 <meta property="og:description" content="BlueChain: an app that helps young Vietnamese stay disciplined with their goals. A Product Design case study: user research, insights, How Might We, solution, interface, usability testing and an interactive demo.">
-<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/en/og.jpg?v=20261225e">
+<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/en/og.jpg?v=20261225f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,8 +20,8 @@
 <link rel="alternate" hreflang="vi" href="https://congkhaidoan.github.io/du-an/bluechain.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../assets/style.css?v=20261225e">
-<link rel="stylesheet" href="../../assets/mobile.css?v=20261225e">
+<link rel="stylesheet" href="../../assets/style.css?v=20261225f">
+<link rel="stylesheet" href="../../assets/mobile.css?v=20261225f">
 </head>
 <body class="bc3 case-clean">
 <a class="skip" href="#main">Skip to content</a>
@@ -57,7 +57,13 @@
     <div><dt>Tools</dt><dd>Figma&nbsp;| Claude</dd></div>
   </dl>
   <nav class="q-jump" aria-label="Case study sections"><a href="#research">01 Research</a><a href="#solution">02 Solution</a><a href="#interface">03 Interface</a><a href="#testing">04 Testing</a><a href="#demo">05 Demo</a></nav>
-  <img class="q-img q-cover" src="../../assets/img/en/bc4-cover.webp" srcset="../../assets/img/en/bc4-cover-960w.webp 960w, ../../assets/img/en/bc4-cover.webp 1824w" sizes="(max-width:900px) calc(100vw - 32px), 912px" alt="BlueChain cover: three app screens showing Home, the day streak and the check-in photo album" width="1824" height="1026" decoding="async">
+  <div class="q-cover q-video">
+    <video muted loop playsinline controls preload="none" poster="../../assets/img/en/bc4-cover.webp" width="1920" height="1080" aria-label="BlueChain introduction video, 1 minute 14 seconds, background music only">
+      <source src="../../assets/video/bluechain-en-720.mp4" type="video/mp4" media="(max-width:900px)">
+      <source src="../../assets/video/bluechain-en.mp4" type="video/mp4">
+    </video>
+    <button class="q-mute" type="button" aria-label="Unmute video" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4 6 7H3.5v6H6l3.5 3z"/><path class="on" d="M12.5 7.5a3.5 3.5 0 0 1 0 5M14.8 5.2a6.8 6.8 0 0 1 0 9.6"/><path class="off" d="m13 8 4 4m0-4-4 4"/></svg></button>
+  </div>
 </header>
 
 <section class="q-claim" aria-label="Product statement">
@@ -240,10 +246,11 @@
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.classList.add('on');a.setAttribute('aria-current','location')}}})},{rootMargin:'-30% 0px -60% 0px'});
 Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});})();
 </script>
-<script src="../../assets/theme.js?v=20261225e" defer></script>
-<script src="../../assets/menu.js?v=20261225e" defer></script>
-<script src="../../assets/motion.js?v=20261225e" defer></script>
-<script src="../../assets/reveal.js?v=20261225e" defer></script>
-<script src="../../assets/case-nav.js?v=20261225e" defer></script>
+<script src="../../assets/theme.js?v=20261225f" defer></script>
+<script src="../../assets/menu.js?v=20261225f" defer></script>
+<script src="../../assets/motion.js?v=20261225f" defer></script>
+<script src="../../assets/reveal.js?v=20261225f" defer></script>
+<script src="../../assets/case-nav.js?v=20261225f" defer></script>
+<script src="../../assets/cover-video.js?v=20261225f" defer></script>
 </body>
 </html>
