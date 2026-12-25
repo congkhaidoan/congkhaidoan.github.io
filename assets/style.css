@@ -787,7 +787,7 @@ p,li,dd,figcaption,.q-legend span,.q-demo-card-t span{text-wrap:pretty}
 }
 
 /* 25/12 – BlueChain: video thay ảnh bìa, điều khiển chỉ dùng icon (assets/cover-video.js) */
-.q-video{position:relative;width:100%;border-radius:var(--r-l);overflow:hidden;background:var(--bc-blue)}
+.q-video{position:relative;width:100%;border-radius:var(--r-l);overflow:hidden;background:var(--bg-subtle)}
 .q-video video{display:block;width:100%;height:100%;object-fit:cover}
 .q-ctl{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:8px;padding:48px 16px 16px;pointer-events:none}
 .q-ctl[hidden]{display:none}
