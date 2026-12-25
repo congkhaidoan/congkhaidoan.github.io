@@ -8,7 +8,7 @@
 <meta name="description" content="Portfolio of Doan Cong Khai, a B2B/SaaS UI/UX Designer: the Electric Bird solar operations platform and the BlueChain case study.">
 <meta property="og:title" content="Doan Cong Khai | UI/UX Designer | Portfolio">
 <meta property="og:description" content="Portfolio of Doan Cong Khai, a B2B/SaaS UI/UX Designer: the Electric Bird solar operations platform and the BlueChain case study.">
-<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/en/og.jpg?v=20261225h">
+<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/en/og.jpg?v=20261225i">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,8 +20,8 @@
 <link rel="alternate" hreflang="vi" href="https://congkhaidoan.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261225h">
-<link rel="stylesheet" href="../assets/mobile.css?v=20261225h">
+<link rel="stylesheet" href="../assets/style.css?v=20261225i">
+<link rel="stylesheet" href="../assets/mobile.css?v=20261225i">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
 <script>
 /* Bản tiếng Anh của index.html. Cột trái đổi sang thông tin dự án khi rê chuột vào card (theo khung Work: [Tên dự án] | [Tóm tắt] | Năm | [Role] | [Badge]) */
 (function(){var D={eb:["Electric Bird","2026","UI/UX Designer",["SaaS","Solar","Management","Web Application"],"Software that helps PMs follow every solar project the company runs O&M for. I designed the Dashboard, incident alerts and AI Insight so PMs can grasp the situation quickly without switching between tools."],bc:["BlueChain","2026","Product Designer",["Product Design","Mobile app","UX Research"],"An app that helps young people choose the right long-term goals, break them into daily tasks and recognizes every step forward instead of punishing a missed beat. I worked independently from user research and UI to the interactive demo."]};
-var side=document.querySelector('.side'),box=side.querySelector('.proj-info'),prof=side.querySelector('.profile');if(!matchMedia('(hover:hover) and (min-width:901px)').matches)return;
+var side=document.querySelector('.side'),box=side.querySelector('.proj-info'),prof=side.querySelector('.profile'),DESK=matchMedia('(hover:hover) and (min-width:901px)');
 function fill(k){var d=D[k];box.querySelector('[data-f=name]').textContent=d[0];box.querySelector('[data-f=sum]').textContent=d[4];box.querySelector('[data-f=year]').textContent=d[1];box.querySelector('[data-f=role]').textContent=d[2];box.querySelector('[data-f=badges]').innerHTML=d[3].map(function(x){return '<span class="badge">'+x+'</span>'}).join('')}
 /* 21/12 – Đổi nội dung cột trái: khối cũ trượt lên và mờ dần, khối mới từ dưới trượt lên và rõ dần, từng dòng lệch nhau một chút */
 var RM=matchMedia('(prefers-reduced-motion:reduce)'),cur='p',want='p',seq=0;
@@ -68,10 +68,12 @@ function go(k){
   }).catch(function(){});
 }
 var t;function hide(){clearTimeout(t);t=setTimeout(function(){go('p')},120)}
-document.querySelectorAll('.card[data-p]').forEach(function(c){function on(){clearTimeout(t);go(c.dataset.p)}c.addEventListener('mouseenter',on);c.addEventListener('focus',on);c.addEventListener('mouseleave',hide);c.addEventListener('blur',hide)});})();
+/* Thu cửa sổ xuống ≤900px khi đang xem thông tin dự án: trả về phần giới thiệu */
+DESK.addEventListener('change',function(){if(DESK.matches)return;clearTimeout(t);seq++;want='p';stop(prof);stop(box);clear(prof);clear(box);swap('p')});
+document.querySelectorAll('.card[data-p]').forEach(function(c){function on(){if(!DESK.matches)return;clearTimeout(t);go(c.dataset.p)}c.addEventListener('mouseenter',on);c.addEventListener('focus',on);c.addEventListener('mouseleave',hide);c.addEventListener('blur',hide)});})();
 </script>
-<script src="../assets/theme.js?v=20261225h" defer></script>
-<script src="../assets/menu.js?v=20261225h" defer></script>
-<script src="../assets/motion.js?v=20261225h" defer></script>
+<script src="../assets/theme.js?v=20261225i" defer></script>
+<script src="../assets/menu.js?v=20261225i" defer></script>
+<script src="../assets/motion.js?v=20261225i" defer></script>
 </body>
 </html>
