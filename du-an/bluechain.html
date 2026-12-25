@@ -18,8 +18,8 @@
 <link rel="canonical" href="https://congkhaidoan.github.io/du-an/bluechain.html">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261225d">
-<link rel="stylesheet" href="../assets/mobile.css?v=20261225d">
+<link rel="stylesheet" href="../assets/style.css?v=20261225e">
+<link rel="stylesheet" href="../assets/mobile.css?v=20261225e">
 </head>
 <body class="bc3 case-clean">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
@@ -55,7 +55,13 @@
     <div><dt>Công cụ</dt><dd>Figma&nbsp;| Claude</dd></div>
   </dl>
   <nav class="q-jump" aria-label="Các mục trong case study"><a href="#nghien-cuu">01 Nghiên cứu</a><a href="#giai-phap">02 Giải pháp</a><a href="#giao-dien">03 Giao diện</a><a href="#testing">04 Kiểm thử</a><a href="#demo">05 Demo</a></nav>
-  <img class="q-img q-cover" src="../assets/img/bc4-cover.webp" srcset="../assets/img/bc4-cover-960w.webp 960w, ../assets/img/bc4-cover.webp 1824w" sizes="(max-width:900px) calc(100vw - 32px), 912px" alt="Bìa BlueChain: ba màn hình app gồm Trang chủ, chuỗi ngày và album ảnh check-in" width="1824" height="1026" decoding="async">
+  <div class="q-cover q-video">
+    <video muted loop playsinline controls preload="none" poster="../assets/img/bc4-cover.webp" width="1920" height="1080" aria-label="Video giới thiệu BlueChain, dài 1 phút 14 giây, chỉ có nhạc nền">
+      <source src="../assets/video/bluechain-720.mp4" type="video/mp4" media="(max-width:900px)">
+      <source src="../assets/video/bluechain.mp4" type="video/mp4">
+    </video>
+    <button class="q-mute" type="button" aria-label="Bật tiếng video" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4 6 7H3.5v6H6l3.5 3z"/><path class="on" d="M12.5 7.5a3.5 3.5 0 0 1 0 5M14.8 5.2a6.8 6.8 0 0 1 0 9.6"/><path class="off" d="m13 8 4 4m0-4-4 4"/></svg></button>
+  </div>
 </header>
 
 <section class="q-claim" aria-label="Tuyên bố sản phẩm">
@@ -238,10 +244,11 @@
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.classList.add('on');a.setAttribute('aria-current','location')}}})},{rootMargin:'-30% 0px -60% 0px'});
 Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});})();
 </script>
-<script src="../assets/theme.js?v=20261225d" defer></script>
-<script src="../assets/menu.js?v=20261225d" defer></script>
-<script src="../assets/motion.js?v=20261225d" defer></script>
-<script src="../assets/reveal.js?v=20261225d" defer></script>
-<script src="../assets/case-nav.js?v=20261225d" defer></script>
+<script src="../assets/theme.js?v=20261225e" defer></script>
+<script src="../assets/menu.js?v=20261225e" defer></script>
+<script src="../assets/motion.js?v=20261225e" defer></script>
+<script src="../assets/reveal.js?v=20261225e" defer></script>
+<script src="../assets/case-nav.js?v=20261225e" defer></script>
+<script src="../assets/cover-video.js?v=20261225e" defer></script>
 </body>
 </html>
