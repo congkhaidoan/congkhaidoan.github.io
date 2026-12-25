@@ -61,7 +61,11 @@
   window.mountThemeSeg=function(el){el.appendChild(prefs(true))};
   document.querySelectorAll("[data-theme-slot-m]").forEach(function(el){if(!el.firstChild)window.mountThemeSeg(el)});
   var slot=document.querySelector("[data-theme-slot]");
-  if(slot)slot.appendChild(prefs(false));
+  if(slot){
+    slot.appendChild(prefs(false));
+    /* Trang dự án: bản cố định ở góc trên phải, đối xứng nút "Dự án"; case-nav.js cho hiện khi cuộn */
+    var fx=prefs(false);fx.classList.add("prefs-fix");document.body.appendChild(fx);
+  }
   else if(nav){var bx=prefs(false);bx.classList.add("in-menu");nav.appendChild(bx)}
   apply();sync();
 })();
