@@ -20,7 +20,11 @@
   var COVER={'.home .card[data-p=eb] .cover':1,'.home .card[data-p=bc] .cover':1,'.bc3 .q-cover':1,'.eb .eb-cover img':1};
   Object.keys(COVER).forEach(function(s){var el=document.querySelector(s);if(el)el.setAttribute('data-vt-cover','')});
 
-  if(RM.matches||!DESK.matches)return;
+  if(RM.matches)return;
+  /* Cửa sổ đang hẹp thì chờ tới lần đầu kéo rộng ≥901px mới dựng phần desktop; thu hẹp lại thì CSS ẩn các phần tử này */
+  if(DESK.matches)desk();else DESK.addEventListener('change',desk,{once:true});
+
+  function desk(){
 
   /* 1. Card dự án: nhãn "Xem dự án" đi theo chuột (có độ trễ nhẹ cho mượt) */
   var covers=document.querySelectorAll('.home .card .cover');
@@ -32,7 +36,7 @@
     function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;chip.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
       if(on||Math.abs(tx-cx)>.3||Math.abs(ty-cy)>.3)raf=requestAnimationFrame(loop);else raf=0}
     covers.forEach(function(c){
-      c.addEventListener('pointerenter',function(e){tx=cx=e.clientX;ty=cy=e.clientY;on=true;chip.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)});
+      c.addEventListener('pointerenter',function(e){if(!DESK.matches)return;tx=cx=e.clientX;ty=cy=e.clientY;on=true;chip.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)});
       c.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY});
       c.addEventListener('pointerleave',function(){on=false;chip.classList.remove('on')});
     });
@@ -74,11 +78,12 @@
     function place(){var b=seg.querySelector('[aria-pressed=true]');if(!b)return;th.style.width=b.offsetWidth+'px';th.style.transform='translateX('+(b.offsetLeft-3)+'px)'}
     place();requestAnimationFrame(function(){th.classList.add('ready')});
     new MutationObserver(place).observe(seg,{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
+    addEventListener('resize',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
     if(pages.length){
       seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;pages.forEach(function(p){p.classList.add('swap')})},true);
       pages.forEach(function(p){var im=p.querySelector('img');['load','error'].forEach(function(n){im.addEventListener(n,function(){requestAnimationFrame(function(){p.classList.remove('swap')})})})});
     }
+  }
   }
 })();
 
@@ -88,8 +93,9 @@
    nên màn rộng tới đâu cũng không có khoảng trống. Giảm chuyển động: giữ cuộn tay như cũ. */
 (function(){
   var DESK=matchMedia('(min-width:901px)');
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!DESK.matches)return;
-  document.querySelectorAll('.q-rail').forEach(function(rail){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  if(DESK.matches)init();else DESK.addEventListener('change',init,{once:true});
+  function init(){document.querySelectorAll('.q-rail').forEach(function(rail){
     var items=[].slice.call(rail.children);if(items.length<2)return;
     var wrap=document.createElement('div');wrap.className='q-marquee';
     rail.parentNode.insertBefore(wrap,rail);wrap.appendChild(rail);
@@ -122,7 +128,7 @@
       if(DESK.matches){rail.scrollLeft=0;rail.removeAttribute('tabindex');measure();play(seen)}
       else{play(false);rail.style.transform='';rail.setAttribute('tabindex','0')}
     });
-  });
+  })}
 })();
 
 /* 22/12 – Menu trái desktop: bấm sang trang khác thì mũi tên ở mục cũ rút đi mượt (cùng nhịp lúc xuất hiện) rồi mới chuyển trang */
