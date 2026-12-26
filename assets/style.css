@@ -838,3 +838,11 @@ p,li,dd,figcaption,.q-demo-card-t span{text-wrap:pretty}
 .q-p b{font-weight:600}
 .q-ul-plain{list-style:none;padding-left:0}
 @media (max-width:900px){.q-say{font-size:22px;line-height:30px;padding:0 24px}}
+
+/* 27/12 – Dự án tiếp theo: gạch chân tên dự án chạy trái → phải khi hover, rời chuột thì rút tiếp về bên phải */
+.z-next-t{position:relative}
+.z-next-t::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:4px;border-radius:2px;background:currentColor;transform:scaleX(0);transform-origin:right center;transition:transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
+.z-next:focus-visible .z-next-t::after{transform:scaleX(1);transform-origin:left center}
+@media (hover:hover){.z-next:hover .z-next-t::after{transform:scaleX(1);transform-origin:left center}}
+@media (max-width:760px){.z-next-t::after{height:3px}}
+@media (prefers-reduced-motion:reduce){.z-next-t::after{transition:none}}
