@@ -300,18 +300,13 @@ html,body{overflow-x:clip}
 .q-sum-i{display:flex;flex-direction:column;gap:8px}
 .q-sum-h{font:600 28px/36px var(--q-head);letter-spacing:-.56px;padding:0 12px}
 .q-c-problem{color:var(--accent-base)}.q-c-role{color:var(--content-base)}.q-c-action{color:var(--c-pos)}.q-c-result{color:var(--c-info)}
-.q-sum-c,.q-note,.q-item{display:flex;flex-direction:column;gap:8px}
+.q-sum-c{display:flex;flex-direction:column;gap:8px}
 .q-sum-c{padding:16px}
-.q-sum-c b,.q-note b,.q-item b{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.16px;color:var(--content-strongest)}
-.q-sum-c p,.q-note p,.q-item p,.q-item li{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--content-base)}
+.q-sum-c b{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.16px;color:var(--content-strongest)}
+.q-sum-c p{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--content-base)}
 .q-group{display:flex;flex-direction:column;gap:12px}
 .q-h28{font:600 28px/36px var(--q-head);letter-spacing:-.56px;color:var(--content-strongest)}
 .q-h20{font:600 20px/28px var(--q-head);letter-spacing:-.4px;color:var(--content-strongest)}
-.q-stack{display:flex;flex-direction:column;gap:12px}
-.q-stack-in{padding:0 16px}
-.q-note{background:var(--q-card);border-radius:var(--r-l);padding:16px}
-.q-panel{background:var(--q-card);border-radius:var(--r-l);padding:32px;gap:24px}
-.q-item ul{padding-left:24px;display:flex;flex-direction:column;gap:4px}
 .q-div{border:0;height:1px;background:var(--border-light);margin:0}
 .q-sec{display:flex;flex-direction:column;gap:40px;scroll-margin-top:40px}
 .q-sh{display:flex;flex-direction:column;gap:12px}
@@ -319,7 +314,6 @@ html,body{overflow-x:clip}
 .q-g8{display:flex;flex-direction:column;gap:8px}
 .q-g12{display:flex;flex-direction:column;gap:12px}
 .q-g16{display:flex;flex-direction:column;gap:16px}
-.q-steps{display:flex;flex-direction:column;gap:16px;margin-bottom:8px}
 .q-img{display:block;width:100%;height:auto;border-radius:var(--r-l)}
 .q-ol,.q-ul{padding-left:24px;display:flex;flex-direction:column;gap:8px}
 .q-ol li,.q-ul li{font-size:16px;line-height:24px;letter-spacing:-.16px;color:var(--content-base)}
@@ -350,8 +344,6 @@ html,body{overflow-x:clip}
   .q-info div:nth-last-child(-n+2){border-bottom:0}
   .q-sum{grid-template-columns:1fr;padding:8px}
   .q-sum-h{font-size:24px;line-height:32px}
-  .q-panel{padding:20px}
-  .q-stack-in{padding:0}
   .q-num{font-size:44px;line-height:48px}
   .q-h28{font-size:24px;line-height:32px}
   .q-split{grid-template-columns:1fr}
@@ -383,7 +375,6 @@ html,body{overflow-x:clip}
 .theme-seg button:focus-visible{outline:none;box-shadow:var(--ring)}
 @media (min-width:901px){.case-clean .case3>aside{display:none}.case-clean .case3>main{grid-column:2}}
 @media (max-width:900px){.btn-work{display:none!important}}
-.q-ul-tail{margin-bottom:4px}
 /* Mục 05 Demo trên điện thoại: card mở trang demo thay cho khung nhúng (13/12) */
 .q-demo-card{display:none}
 @media (max-width:900px){
@@ -494,14 +485,6 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .q-sub{margin-top:8px}
 .q-src{font-size:14px;line-height:20px;color:var(--content-base)}
 .q-big-n{font:600 28px/36px var(--q-head);letter-spacing:-.56px;color:var(--content-strongest)}
-.q-stackbar{display:flex;gap:1px;height:16px;border-radius:var(--r-pill);overflow:hidden;margin-top:4px}
-.q-stackbar i:nth-child(1),.q-legend li:nth-child(1)::before{background:var(--ink-dark)}
-.q-stackbar i:nth-child(2),.q-legend li:nth-child(2)::before{background:#8cb9ff}
-.q-stackbar i:nth-child(3),.q-legend li:nth-child(3)::before{background:var(--bc-blue)}
-.q-legend{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:0;margin:0}
-.q-legend li{display:flex;flex-direction:column;gap:4px;font-size:16px;line-height:24px;color:var(--content-base)}
-.q-legend li::before{content:"";width:12px;height:12px;border-radius:2px}
-.q-legend b{font:600 28px/36px var(--q-head);letter-spacing:-.56px;color:var(--content-strongest)}
 .q-bars{list-style:none;display:flex;flex-direction:column;gap:12px;padding:0;margin:0}
 .q-bars li{display:grid;grid-template-columns:1fr auto;gap:6px 12px;font-size:16px;line-height:24px;color:var(--content-base)}
 .q-bars b{font-weight:400;color:var(--content-strongest)}
@@ -515,16 +498,16 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .q-claim .fr.in{opacity:1}
 @media (max-width:900px){
   .bc3 .q-sum{grid-template-columns:1fr}
-  .q-2,.q-3,.q-legend{grid-template-columns:1fr}
+  .q-2,.q-3{grid-template-columns:1fr}
   .q-jump a{height:44px}
 }
 /* Spacing phân nhóm mục Nghiên cứu (Figma 441:2255): giữa nhóm 56, giữa card 12, tiêu đề tới khối 16–24, tiêu đề với câu dẫn 8 */
-#nghien-cuu.q-sec{gap:64px}
-#nghien-cuu .q-g8{gap:24px}
+.bc3 :is(#nghien-cuu,#research){gap:64px}
+:is(#nghien-cuu,#research) .q-g8{gap:24px}
 .bc3:not(.eb) .q-tiles{gap:12px}
 .bc3:not(.eb) .q-tiles+.q-tiles{margin-top:-4px}
-#nghien-cuu .q-g8>.q-h20+.q-p{margin-top:-16px}
-#nghien-cuu .q-g8>.q-sub{margin-top:32px;margin-bottom:-8px}
+:is(#nghien-cuu,#research) .q-g8>.q-h20+.q-p,:is(#nghien-cuu,#research) .q-g8>.q-near{margin-top:-16px}
+:is(#nghien-cuu,#research) .q-g8>.q-sub{margin-top:32px;margin-bottom:-8px}
 
 /* ---- Trang Electric Bird (dựng theo Figma "Work/Electric Bird – Đã chốt" 470:3211, 16/12) ---- */
 /* Từ 1181px: 2 bên đủ chỗ cho nút "Dự án" cố định. 901–1180px dùng chung khung với BlueChain (chừa cột trái 200px) để nút không đè lên chữ */
@@ -777,8 +760,8 @@ html.lb-open{overflow:hidden}
 .card:hover .cover>img,.home .card:hover .cover>img,.home .card:focus-visible .cover>img{transform:none}
 
 /* 23/12 – Ngắt dòng: tiêu đề chia đều các dòng, đoạn văn không để một chữ lẻ ở dòng cuối */
-h1,h2,h3,.display,.cap b,.q-tt,.q-sum-c b,.q-item b,.q-card b,.eb-dt,.eb-sub span,.q-demo-card-t b{text-wrap:balance}
-p,li,dd,figcaption,.q-legend span,.q-demo-card-t span{text-wrap:pretty}
+h1,h2,h3,.display,.cap b,.q-tt,.q-sum-c b,.q-card b,.eb-dt,.eb-sub span,.q-demo-card-t b{text-wrap:balance}
+p,li,dd,figcaption,.q-demo-card-t span{text-wrap:pretty}
 .nw{white-space:nowrap}
 
 /* 23/12 – Menu trái desktop: đang rê vào mục khác thì chỉ mục đó sáng + có mũi tên; mục hiện hành tạm về trạng thái thường, rời chuột khỏi menu thì quay lại */
@@ -850,3 +833,9 @@ p,li,dd,figcaption,.q-legend span,.q-demo-card-t span{text-wrap:pretty}
 .q-video:-webkit-full-screen{width:100%;height:100%;aspect-ratio:auto;border-radius:0;background:#000}
 .q-video:-webkit-full-screen video{object-fit:contain}
 @media (max-width:900px){.q-ctl{gap:4px;padding:32px 8px 8px}.q-video:not(:fullscreen) .q-time{display:none}.q-seek{margin:0 8px}}
+
+/* 26/12 – BlueChain rút gọn (Figma 592:5794) */
+.q-say{font:600 28px/36px var(--q-head);letter-spacing:-.56px;color:var(--content-strongest);margin-top:-24px;padding:0 32px;text-wrap:pretty}
+.q-p b{font-weight:600}
+.q-ul-plain{list-style:none;padding-left:0}
+@media (max-width:900px){.q-say{font-size:22px;line-height:30px;padding:0 24px}}
