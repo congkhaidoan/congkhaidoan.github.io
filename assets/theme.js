@@ -49,11 +49,11 @@
   mq.addEventListener("change",function(){if(pref()==="system")apply()});
   /* Chuyển ngôn ngữ: mở đúng trang đang xem ở bản kia. Đường dẫn ghi ở data-alt của <nav class="menu"> mỗi trang */
   var nav=document.querySelector("nav.menu"),alt=nav&&nav.dataset.alt;
-  /* 26/12: một nút duy nhất, ghi ngôn ngữ sẽ chuyển sang; nhấn là đổi */
+  /* 26/12: một nút duy nhất, ghi ngôn ngữ đang xem; nhấn là đổi sang bản kia */
   function lang(){
     var a=document.createElement("a");a.className="lang-sw";a.href=alt;a.lang=a.hreflang=EN?"vi":"en";
-    a.title=EN?"Xem bản tiếng Việt":"View in English";a.setAttribute("aria-label",EN?"VI, xem bản tiếng Việt":"EN, view in English");
-    a.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5s-1 5.4-3.2 7.5c-2.2-2.1-3.2-4.6-3.2-7.5s1-5.4 3.2-7.5Z"/></svg>'+(EN?"VI":"EN");
+    a.title=EN?"Xem bản tiếng Việt":"View in English";a.setAttribute("aria-label",EN?"EN, xem bản tiếng Việt":"VI, view in English");
+    a.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5s-1 5.4-3.2 7.5c-2.2-2.1-3.2-4.6-3.2-7.5s1-5.4 3.2-7.5Z"/></svg>'+(EN?"EN":"VI");
     return a;
   }
   function prefs(mobile){var w=document.createElement("div");w.className="prefs";w.appendChild(make(mobile));if(alt)w.appendChild(lang());return w}
