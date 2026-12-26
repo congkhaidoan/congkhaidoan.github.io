@@ -502,13 +502,7 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
   .q-2,.q-3{grid-template-columns:1fr}
   .q-jump a{height:44px}
 }
-/* Spacing phân nhóm mục Nghiên cứu (Figma 441:2255): giữa nhóm 56, giữa card 12, tiêu đề tới khối 16–24, tiêu đề với câu dẫn 8 */
-.bc3 :is(#nghien-cuu,#research){gap:64px}
-:is(#nghien-cuu,#research) .q-g8{gap:24px}
 .bc3:not(.eb) .q-tiles{gap:12px}
-.bc3:not(.eb) .q-tiles+.q-tiles{margin-top:-4px}
-:is(#nghien-cuu,#research) .q-g8>.q-h20+.q-p,:is(#nghien-cuu,#research) .q-g8>.q-near{margin-top:-16px}
-:is(#nghien-cuu,#research) .q-g8>.q-sub{margin-top:32px;margin-bottom:-8px}
 
 /* ---- Trang Electric Bird (dựng theo Figma "Work/Electric Bird – Đã chốt" 470:3211, 16/12) ---- */
 /* Từ 1181px: 2 bên đủ chỗ cho nút "Dự án" cố định. 901–1180px dùng chung khung với BlueChain (chừa cột trái 200px) để nút không đè lên chữ */
@@ -566,7 +560,6 @@ html.js .home .card:nth-child(2){animation-delay:80ms}
 .eb-zoomwrap>img{width:100%;height:auto}
 .eb-mk{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--q-orange);color:#fff;font:600 14px/28px var(--font);font-style:normal;text-align:center;pointer-events:none;box-shadow:0 0 0 2px #fff}
 .eb-crop{aspect-ratio:912/400;object-fit:cover;object-position:top;width:100%;height:auto}
-#ket-qua>.q-g12,#results>.q-g12{gap:16px}
 .eb .q-jump{margin-top:0}
 .lb{position:fixed;inset:0;z-index:100;background:rgba(10,9,8,.88);display:flex;align-items:center;justify-content:center;padding:56px 24px 24px;overflow:auto}
 .lb img{flex:none;width:min(var(--lb-w,1824px),100%);max-width:none;height:auto;margin:auto;border-radius:12px;background:#fff}
@@ -848,3 +841,35 @@ p,li,dd,figcaption,.q-demo-card-t span{text-wrap:pretty}
 @media (hover:hover){.z-next:hover .z-next-t::after{transform:scaleX(1);transform-origin:left center}}
 @media (max-width:760px){.z-next-t::after{height:3px}}
 @media (prefers-reduced-motion:reduce){.z-next-t::after{transition:none}}
+
+/* 27/12 – Khoảng cách đoạn văn ở trang dự án và mục Kinh nghiệm (Khải duyệt 27/12).
+   Tiêu đề nhỏ → đoạn 8 | đoạn → đoạn 16 | đoạn → thẻ, ảnh 24 | ảnh → chữ của ảnh kế tiếp 48 | nhóm → nhóm 64 */
+.bc3{--sp-title:8px;--sp-para:16px;--sp-media:24px;--sp-next:48px;--sp-first:40px;--sp-group:64px;--sp-card:12px}
+@media (max-width:900px){.bc3{--sp-media:16px;--sp-next:40px;--sp-first:32px;--sp-group:48px}}
+/* Giữa các nhóm trong một mục */
+.bc3 .q-sec{gap:0}
+.bc3 .q-sec>*+*{margin-top:var(--sp-group)}
+.bc3 .q-sec>.q-sh+*{margin-top:var(--sp-first)}
+.bc3 .q-sec>p+*,.bc3 .q-sec>*+.q-g8:has(>p:only-child),.bc3 .q-sec>img+div:has(>p:first-child){margin-top:var(--sp-media)}
+/* Trong một nhóm */
+.bc3 .q-sec :is(.q-g8,.q-g12,.q-g16,.q-g24):not(figure){gap:0}
+.bc3 .q-sec :is(.q-g8,.q-g12,.q-g16,.q-g24):not(figure)>*+*{margin-top:var(--sp-media)}
+.bc3 .q-sec :is(.q-g8,.q-g12,.q-g16,.q-g24):not(figure)>h3+:is(p,.q-g12:has(>p:first-child)){margin-top:var(--sp-title)}
+.bc3 .q-sec :is(.q-g8,.q-g12,.q-g16,.q-g24):not(figure)>p+p:not(.eb-order){margin-top:var(--sp-para)}
+.bc3 .q-sec :is(.q-g8,.q-g12,.q-g16,.q-g24):not(figure)>:is(p+.q-ul,:is(.q-tiles,.q-tile)+:is(.q-tiles,.q-tile)){margin-top:var(--sp-card)}
+.bc3 .q-sec :is(.q-g8,.q-g12,.q-g16,.q-g24):not(figure)>:is(img+p,.q-g8+.q-g8){margin-top:var(--sp-next)}
+.bc3 .q-sec :is(.q-g8,.q-g12,.q-g16,.q-g24):not(figure)>*+h3{margin-top:var(--sp-group)}
+.bc3 .q-sec :is(.q-g8,.q-g12,.q-g16,.q-g24):not(figure)>.eb-order+*{margin-top:8px}
+.bc3 .eb-hd{gap:var(--sp-title)}
+/* Trong thẻ */
+.bc3 .q-tile{gap:8px}
+.bc3 .q-tile>.q-tx+.q-tx{margin-top:4px}
+.eb-dec>.eb-k+*{margin-top:-4px}
+.bc3.eb .q-sum-h{padding-inline:16px}
+.bc3 .q-title{gap:16px}
+.bc3 .q-say{margin-top:0}
+/* Đoạn từ 2 dòng trở lên: dòng ngắn lại cho dễ đọc */
+.q-long{max-width:740px}
+/* Kinh nghiệm, Học vấn */
+.tl-item+.tl-item{margin-top:calc(32px - var(--gap-m))}
+.tl-item ul{gap:12px}
