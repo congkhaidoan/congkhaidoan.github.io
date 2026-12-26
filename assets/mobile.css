@@ -76,7 +76,7 @@
   /* Menu toàn màn hình */
   html.mnav-lock,html.mnav-lock body{overflow:hidden}
   html.js .mnav{--e-out:cubic-bezier(.16,1,.3,1);--e-in:cubic-bezier(.7,0,.84,0);
-    display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:var(--bg-surface);color:var(--content-strongest);
+    display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;/* Cùng màu nền trang: Safari iPhone tô thanh trạng thái theo nền trang, khác màu là lộ vệt */background:var(--bg-canvas);color:var(--content-strongest);
     padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
     /* Mở: lan tròn từ nút hamburger; đóng: thu về đúng chỗ đó */
     clip-path:circle(22px at var(--cx,50%) var(--cy,40px));visibility:hidden;
