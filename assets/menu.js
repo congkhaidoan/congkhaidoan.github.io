@@ -28,10 +28,13 @@
   m.innerHTML='<div class="mnav-top"><div class="mnav-theme" data-theme-slot-m></div><button type="button" class="mnav-x" aria-label="'+(EN?'Close menu':'Đóng menu')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
     '<nav aria-label="'+(EN?'Pages':'Trang')+'"><ul class="mnav-list">'+items+'</ul></nav>';
   document.body.appendChild(m);
+  /* Dải mỏng mép trên để thanh trạng thái iPhone cùng màu với menu (xem .mnav-edge trong mobile.css) */
+  var edge=document.createElement('div');edge.className='mnav-edge';edge.hidden=true;edge.setAttribute('aria-hidden','true');
+  document.body.appendChild(edge);
   var x=m.querySelector('.mnav-x'),slot=m.querySelector('[data-theme-slot-m]');
   if(window.mountThemeSeg)window.mountThemeSeg(slot);
 
-  var root=document.documentElement,t;
+  var root=document.documentElement,t,te;
   /* Hàng trên cùng (giao diện trái, X phải đúng chỗ nút hamburger) ngang hàng nút hamburger; menu mở lan ra từ tâm nút hamburger */
   function place(){
     var r=b.getBoundingClientRect();
@@ -46,12 +49,14 @@
     clearTimeout(t);m.hidden=false;place();root.classList.add('mnav-lock');
     requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on');x.focus()})});
     root.classList.add('mnav-open');
+    clearTimeout(te);te=setTimeout(function(){edge.hidden=false},120); /* chờ menu lan qua mép trên rồi mới hiện dải */
     b.setAttribute('aria-expanded','true');
   }
   var RM=matchMedia('(prefers-reduced-motion:reduce)');
   /* Đóng: chữ trượt lên và mờ dần (mục dưới đi trước), vạch đứt rút lại, rồi menu thu tròn về nút hamburger */
   function close(back){
     if(m.hidden)return;
+    clearTimeout(te);edge.hidden=true;
     m.classList.add('out');m.classList.remove('on','go');root.classList.remove('mnav-lock','mnav-open');b.setAttribute('aria-expanded','false');
     t=setTimeout(function(){m.hidden=true;m.classList.remove('out')},RM.matches?0:620);
     if(back!==false)b.focus();
@@ -80,7 +85,7 @@
   });
   matchMedia('(min-width:901px)').addEventListener('change',function(q){if(q.matches){close(false);m.hidden=true}});
   /* Quay lại trang bằng nút Back (bfcache): đảm bảo menu đã đóng */
-  addEventListener('pageshow',function(){m.classList.remove('on','out','go');[].forEach.call(m.querySelectorAll('.pick'),function(l){l.classList.remove('pick')});m.hidden=true;root.classList.remove('mnav-lock');b.setAttribute('aria-expanded','false')});
+  addEventListener('pageshow',function(){m.classList.remove('on','out','go');[].forEach.call(m.querySelectorAll('.pick'),function(l){l.classList.remove('pick')});m.hidden=true;clearTimeout(te);edge.hidden=true;root.classList.remove('mnav-lock','mnav-open');b.setAttribute('aria-expanded','false')});
 
   /* Thanh trên cùng (mobile): tạm ẩn khi cuộn xuống đọc, hiện lại ngay khi cuộn lên hoặc về đầu trang */
   var bar=document.querySelector('.case3>aside')||nav,mob=matchMedia('(max-width:900px)'),lastY=scrollY,tick=false;

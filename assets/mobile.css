@@ -55,7 +55,7 @@
 }
 
 /* ===== Menu hamburger (13/12/2026; menu toàn màn hình 16/12/2026) ===== */
-.menu-toggle,.mnav{display:none}
+.menu-toggle,.mnav,.mnav-edge{display:none}
 @media (max-width:900px){
   html.js .menu-toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;min-width:44px;padding:0 14px 0 12px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);font:500 15px/20px var(--font);cursor:pointer;transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease)}
   html.js .menu-toggle:active{background:var(--bg-subtle)}
@@ -82,6 +82,11 @@
     clip-path:circle(22px at var(--cx,50%) var(--cy,40px));visibility:hidden;
     transition:clip-path .38s var(--e-in),visibility 0s linear .38s}
   html.js .mnav[hidden]{display:none}
+  /* Safari iPhone tô thanh trạng thái theo phần tử fixed/sticky ở mép trên và bỏ qua lớp phủ toàn màn hình,
+     nên cần một dải mỏng (phải cao hơn 10px, rộng hết màn) cùng màu menu. Nền body đổi theo khi menu đã phủ kín, cho Safari cũ. */
+  .mnav-edge{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:101;background-color:var(--bg-surface);pointer-events:none}
+  .mnav-edge[hidden]{display:none}
+  html.mnav-open body{background-color:var(--bg-surface);transition:background-color 0s .62s}
   html.js .mnav.on{clip-path:circle(var(--rr,150vmax) at var(--cx,50%) var(--cy,40px));visibility:visible;transition:clip-path .62s var(--e-out),visibility 0s}
   /* Nút hamburger lùi nhẹ khi menu mở */
   html.js .menu-toggle{transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform .3s var(--e-out,ease),opacity .2s}
