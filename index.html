@@ -8,7 +8,7 @@
 <meta name="description" content="Portfolio của Đoàn Công Khải, UI/UX Designer B2B/SaaS: nền tảng vận hành điện mặt trời Electric Bird và case study BlueChain.">
 <meta property="og:title" content="Đoàn Công Khải | UI/UX Designer | Portfolio">
 <meta property="og:description" content="Portfolio của Đoàn Công Khải, UI/UX Designer B2B/SaaS: nền tảng vận hành điện mặt trời Electric Bird và case study BlueChain.">
-<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/og.jpg?v=20261227e">
+<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/og.jpg?v=20261227f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,10 +18,10 @@
 <link rel="canonical" href="https://congkhaidoan.github.io/">
 <link rel="alternate" hreflang="vi" href="https://congkhaidoan.github.io/">
 <link rel="alternate" hreflang="en" href="https://congkhaidoan.github.io/en/">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261227e">
-<link rel="stylesheet" href="assets/mobile.css?v=20261227e">
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=20261227f">
+<link rel="stylesheet" href="assets/mobile.css?v=20261227f">
 </head>
 <body class="home">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
@@ -35,8 +35,8 @@
 <main class="main" id="main">
 <h1 class="sr-only">Dự án của Đoàn Công Khải</h1>
 <div class="cards">
-<a class="card" data-p="eb" href="du-an/electricbird.html"><div class="cover"><img src="assets/img/eb-thumbnail.webp" srcset="assets/img/eb-thumbnail-960w.webp 960w, assets/img/eb-thumbnail.webp 1824w" sizes="(max-width:900px) calc(100vw - 32px), 524px" alt="Bìa Electric Bird: dashboard trên laptop và dòng Xây dựng phần mềm quản lý các dự án điện năng lượng mặt trời quy mô lớn" width="1824" height="1117"></div><div class="cap"><div><b>Electric Bird: Thiết kế hệ thống quản lý nhiều dự án điện năng lượng mặt trời</b><span>Product Design, 2026, 3 tháng</span></div></div></a>
-<a class="card" data-p="bc" href="du-an/bluechain.html"><div class="cover"><img src="assets/img/bc4-cover.webp" srcset="assets/img/bc4-cover-960w.webp 960w, assets/img/bc4-cover.webp 1824w" sizes="(max-width:900px) calc(100vw - 32px), 524px" alt="Bìa BlueChain: ba màn hình app và dòng Xây dựng giải pháp giúp Gen Z giữ kỷ luật với mục tiêu của chính mình" width="1824" height="1026"></div><div class="cap"><div><b>BlueChain: Giúp người trẻ giữ kỷ&nbsp;luật với mục tiêu dài hạn</b><span>Product Design, 2026, 12 tuần</span></div></div></a>
+<a class="card" data-p="eb" href="du-an/electricbird.html"><div class="cover"><img fetchpriority="high" src="assets/img/eb-thumbnail.webp" srcset="assets/img/eb-thumbnail-960w.webp 960w, assets/img/eb-thumbnail-1259w.webp 1259w, assets/img/eb-thumbnail.webp 1824w" sizes="(max-width:900px) calc(100vw - 32px), 524px" alt="Bìa Electric Bird: dashboard trên laptop và dòng Xây dựng phần mềm quản lý các dự án điện năng lượng mặt trời quy mô lớn" width="1824" height="1117"></div><div class="cap"><div><b>Electric Bird: Thiết kế hệ thống quản lý nhiều dự án điện năng lượng mặt trời</b><span>Product Design, 2026, 3 tháng</span></div></div></a>
+<a class="card" data-p="bc" href="du-an/bluechain.html"><div class="cover"><img src="assets/img/bc4-cover.webp" srcset="assets/img/bc4-cover-960w.webp 960w, assets/img/bc4-cover-1200w.webp 1200w, assets/img/bc4-cover.webp 1824w" sizes="(max-width:900px) calc(100vw - 32px), 524px" alt="Bìa BlueChain: ba màn hình app và dòng Xây dựng giải pháp giúp Gen Z giữ kỷ luật với mục tiêu của chính mình" width="1824" height="1026"></div><div class="cap"><div><b>BlueChain: Giúp người trẻ giữ kỷ&nbsp;luật với mục tiêu dài hạn</b><span>Product Design, 2026, 12 tuần</span></div></div></a>
 </div>
 
 </main>
@@ -72,8 +72,9 @@ var t;function hide(){clearTimeout(t);t=setTimeout(function(){go('p')},120)}
 DESK.addEventListener('change',function(){if(DESK.matches)return;clearTimeout(t);seq++;want='p';stop(prof);stop(box);clear(prof);clear(box);swap('p')});
 document.querySelectorAll('.card[data-p]').forEach(function(c){function on(){if(!DESK.matches)return;clearTimeout(t);go(c.dataset.p)}c.addEventListener('mouseenter',on);c.addEventListener('focus',on);c.addEventListener('mouseleave',hide);c.addEventListener('blur',hide)});})();
 </script>
-<script src="assets/theme.js?v=20261227e" defer></script>
-<script src="assets/menu.js?v=20261227e" defer></script>
-<script src="assets/motion.js?v=20261227e" defer></script>
+<script src="assets/theme.js?v=20261227f" defer></script>
+<script src="assets/menu.js?v=20261227f" defer></script>
+<script src="assets/motion.js?v=20261227f" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>

@@ -8,7 +8,7 @@
 <meta name="description" content="Electric Bird: dashboard gom số liệu của mọi dự án điện mặt trời về một chỗ cho PM vận hành. Dự án Product Design thực tế: chọn thông tin, thông báo sự cố gom nhóm, AI Insight và System Health bấm được.">
 <meta property="og:title" content="Electric Bird | Dự án | Đoàn Công Khải">
 <meta property="og:description" content="Electric Bird: dashboard gom số liệu của mọi dự án điện mặt trời về một chỗ cho PM vận hành. Dự án Product Design thực tế: chọn thông tin, thông báo sự cố gom nhóm, AI Insight và System Health bấm được.">
-<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/og-electricbird.jpg?v=20261227e">
+<meta property="og:image" content="https://congkhaidoan.github.io/assets/img/og-electricbird.jpg?v=20261227f">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="735">
 <meta name="twitter:card" content="summary_large_image">
@@ -18,10 +18,10 @@
 <link rel="canonical" href="https://congkhaidoan.github.io/du-an/electricbird.html">
 <link rel="alternate" hreflang="vi" href="https://congkhaidoan.github.io/du-an/electricbird.html">
 <link rel="alternate" hreflang="en" href="https://congkhaidoan.github.io/en/projects/electricbird.html">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=20261227e">
-<link rel="stylesheet" href="../assets/mobile.css?v=20261227e">
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/style.css?v=20261227f">
+<link rel="stylesheet" href="../assets/mobile.css?v=20261227f">
 </head>
 <body class="bc3 eb case-clean">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
@@ -58,7 +58,7 @@
   <nav class="q-jump" aria-label="Nhảy tới mục"><a href="#boi-canh">01 Bối cảnh</a><a href="#chon-thong-tin">02 Chọn thông tin</a><a href="#trien-khai">03 Triển khai</a><a href="#ket-qua">04 Kết quả</a></nav>
 </header>
 
-<figure class="eb-cover"><picture><source media="(max-width:900px)" srcset="../assets/img/eb-mockup-m2-600w.webp 600w, ../assets/img/eb-mockup-m2.webp 900w" sizes="100vw" width="900" height="1350"><img class="q-img eb-r12" src="../assets/img/eb-mockup.webp" srcset="../assets/img/eb-mockup-960w.webp 960w, ../assets/img/eb-mockup.webp 1824w" sizes="(max-width:900px) 100vw, 912px" alt="Dashboard Electric Bird trên MacBook Pro, phía sau là màn All Devices và màn Notifications" width="1824" height="983" decoding="async"></picture></figure>
+<figure class="eb-cover"><picture><source media="(max-width:900px)" srcset="../assets/img/eb-mockup-m2-600w.webp 600w, ../assets/img/eb-mockup-m2.webp 900w" sizes="100vw" width="900" height="1350"><img fetchpriority="high" class="q-img eb-r12" src="../assets/img/eb-mockup.webp" srcset="../assets/img/eb-mockup-960w.webp 960w, ../assets/img/eb-mockup-1195w.webp 1195w, ../assets/img/eb-mockup.webp 1824w" sizes="(max-width:900px) 100vw, 912px" alt="Dashboard Electric Bird trên MacBook Pro, phía sau là màn All Devices và màn Notifications" width="1824" height="983" decoding="async"></picture></figure>
 
 <section class="q-claim eb-claim" aria-label="Câu chốt">
   <p class="eb-claim-a" data-word-reveal>Xây dựng dashboard giúp <em>PM nắm được sự cố</em> một cách rõ ràng và nhanh chóng.</p>
@@ -207,11 +207,12 @@
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.classList.add('on');a.setAttribute('aria-current','location')}}})},{rootMargin:'-30% 0px -60% 0px'});
 Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});})();
 </script>
-<script src="../assets/theme.js?v=20261227e" defer></script>
-<script src="../assets/lightbox.js?v=20261227e" defer></script>
-<script src="../assets/menu.js?v=20261227e" defer></script>
-<script src="../assets/motion.js?v=20261227e" defer></script>
-<script src="../assets/reveal.js?v=20261227e" defer></script>
-<script src="../assets/case-nav.js?v=20261227e" defer></script>
+<script src="../assets/theme.js?v=20261227f" defer></script>
+<script src="../assets/lightbox.js?v=20261227f" defer></script>
+<script src="../assets/menu.js?v=20261227f" defer></script>
+<script src="../assets/motion.js?v=20261227f" defer></script>
+<script src="../assets/reveal.js?v=20261227f" defer></script>
+<script src="../assets/case-nav.js?v=20261227f" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
