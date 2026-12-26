@@ -1,4 +1,4 @@
-/* Cụm cài đặt chung: chọn giao diện + chuyển ngôn ngữ VI | EN (25/12), đặt cạnh nhau trên menu và trong menu mobile.
+/* Cụm cài đặt chung: chọn giao diện + nút chuyển ngôn ngữ (25/12), đặt cạnh nhau trên menu và trong menu mobile.
    Chọn giao diện: Hệ thống (mặc định) | Sáng | Tối. Màu tối theo ZEN Kaiz PRO › Mode Colors (Semantic).
    Lưu localStorage "theme" = light | dark; không có giá trị = theo hệ thống. Script trong <head> mỗi trang áp màu trước khi vẽ. */
 (function(){
@@ -49,12 +49,12 @@
   mq.addEventListener("change",function(){if(pref()==="system")apply()});
   /* Chuyển ngôn ngữ: mở đúng trang đang xem ở bản kia. Đường dẫn ghi ở data-alt của <nav class="menu"> mỗi trang */
   var nav=document.querySelector("nav.menu"),alt=nav&&nav.dataset.alt;
+  /* 26/12: một nút duy nhất, ghi ngôn ngữ sẽ chuyển sang; nhấn là đổi */
   function lang(){
-    var box=document.createElement("div");box.className="lang-sw";box.setAttribute("role","group");box.setAttribute("aria-label",EN?"Language":"Ngôn ngữ");
-    var on=function(t){return'<span class="lang-on" aria-current="true">'+t+'</span>'},bar='<i aria-hidden="true">|</i>';
-    box.innerHTML=EN?'<a href="'+alt+'" lang="vi" hreflang="vi" aria-label="VI, xem bản tiếng Việt" title="Xem bản tiếng Việt">VI</a>'+bar+on("EN")
-      :on("VI")+bar+'<a href="'+alt+'" lang="en" hreflang="en" aria-label="EN, view in English" title="View in English">EN</a>';
-    return box;
+    var a=document.createElement("a");a.className="lang-sw";a.href=alt;a.lang=a.hreflang=EN?"vi":"en";
+    a.title=EN?"Xem bản tiếng Việt":"View in English";a.setAttribute("aria-label",EN?"VI, xem bản tiếng Việt":"EN, view in English");
+    a.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5s-1 5.4-3.2 7.5c-2.2-2.1-3.2-4.6-3.2-7.5s1-5.4 3.2-7.5Z"/></svg>'+(EN?"VI":"EN");
+    return a;
   }
   function prefs(mobile){var w=document.createElement("div");w.className="prefs";w.appendChild(make(mobile));if(alt)w.appendChild(lang());return w}
   /* Menu mobile (menu.js) gọi hàm này để đặt nút trong menu toàn màn hình; nếu menu.js chạy trước thì gắn vào chỗ đã chừa sẵn */
