@@ -584,6 +584,8 @@ html.lb-open{overflow:hidden}
 /* .side .menu: trong cột menu không ăn kiểu chữ to và icon trượt của mục menu */
 .lang-sw,.side .menu .lang-sw{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;min-height:0;padding:0 14px 0 10px;border-radius:var(--r-pill);background:var(--bg-subtle);font:600 14px/20px var(--font);letter-spacing:0;text-transform:none;text-decoration:none;color:var(--content-strongest);transition:background-color var(--dur) var(--ease)}
 .lang-sw svg,.side .menu .lang-sw svg{display:block;position:static;flex:none;width:20px;height:20px;opacity:1;transform:none;transition:none}
+/* Ô chữ rộng cố định: VI và EN cùng kích thước nút, chuyển ngôn ngữ không bị nhảy */
+.lang-sw b{flex:none;width:20px;font-weight:inherit;text-align:center}
 .lang-sw:hover,.side .menu .lang-sw:hover{background:linear-gradient(var(--btn-tertiary-hover),var(--btn-tertiary-hover)),var(--bg-subtle)}
 .lang-sw:focus-visible{outline:none;box-shadow:var(--ring)}
 /* 25/12 – Trang dự án: cụm nút cố định góc trên phải, đối xứng .btn-work-fix. Nền lót màu trang để không lộ nội dung phía dưới */
