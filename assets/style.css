@@ -366,6 +366,7 @@ html,body{overflow-x:clip}
 .btn-work-fix:hover{background:linear-gradient(var(--btn-tertiary-hover),var(--btn-tertiary-hover)),var(--bg-canvas)}
 .q-head .btn-work{margin-bottom:0}
 .q-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:-8px}
+@media (min-width:901px){.q-top{margin-bottom:40px}} /* 26/12: cách nội dung 64px (thêm 48px) */
 .theme-seg{margin-left:auto;display:inline-flex;gap:2px;padding:4px;border-radius:var(--r-pill);background:var(--bg-subtle)}
 .theme-seg button{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border:0;border-radius:var(--r-pill);background:transparent;color:var(--content-light);cursor:pointer;transition:background-color var(--dur) var(--ease),color var(--dur) var(--ease)}
 .theme-seg button svg{width:20px;height:20px}
