@@ -2,8 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.classList.add("js");addEventListener("pagereveal",function(e){if(!e.viewTransition)return;var c=document.documentElement.classList,p;try{p=sessionStorage.getItem("vt-pair")}catch(x){}c.add("vt-nav");c.toggle("vt-plain",p!=="1")});try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add("js");addEventListener("pagereveal",function(e){if(!e.viewTransition)return;var c=document.documentElement.classList,p,d;try{p=sessionStorage.getItem("vt-pair");d=sessionStorage.getItem("vt-dir");sessionStorage.removeItem("vt-dir")}catch(x){}c.remove("vt-fwd","vt-back","vt-same","vt-menu");if(d)c.add("vt-"+d);c.add("vt-nav");c.toggle("vt-plain",p!=="1")});try{var t=localStorage.getItem("theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}</style>
 <title>Electric Bird | Dự án | Đoàn Công Khải</title>
 <meta name="description" content="Electric Bird: dashboard gom số liệu của mọi dự án điện mặt trời về một chỗ cho PM vận hành. Dự án Product Design thực tế: chọn thông tin, thông báo sự cố gom nhóm, AI Insight và System Health bấm được.">
 <meta property="og:title" content="Electric Bird | Dự án | Đoàn Công Khải">
@@ -20,8 +21,8 @@
 <link rel="alternate" hreflang="en" href="https://congkhaidoan.github.io/en/projects/electricbird.html">
 <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/bricolage-grotesque-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/style.css?v=20261227g">
-<link rel="stylesheet" href="../assets/mobile.css?v=20261227g">
+<link rel="stylesheet" href="../assets/style.css?v=20261227h">
+<link rel="stylesheet" href="../assets/mobile.css?v=20261227h">
 </head>
 <body class="bc3 eb case-clean">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
@@ -207,12 +208,12 @@
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on');l.removeAttribute('aria-current')});var a=map[e.target.id];if(a){a.classList.add('on');a.setAttribute('aria-current','location')}}})},{rootMargin:'-30% 0px -60% 0px'});
 Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});})();
 </script>
-<script src="../assets/theme.js?v=20261227g" defer></script>
-<script src="../assets/lightbox.js?v=20261227g" defer></script>
-<script src="../assets/menu.js?v=20261227g" defer></script>
-<script src="../assets/motion.js?v=20261227g" defer></script>
-<script src="../assets/reveal.js?v=20261227g" defer></script>
-<script src="../assets/case-nav.js?v=20261227g" defer></script>
+<script src="../assets/theme.js?v=20261227h" defer></script>
+<script src="../assets/lightbox.js?v=20261227h" defer></script>
+<script src="../assets/menu.js?v=20261227h" defer></script>
+<script src="../assets/motion.js?v=20261227h" defer></script>
+<script src="../assets/reveal.js?v=20261227h" defer></script>
+<script src="../assets/case-nav.js?v=20261227h" defer></script>
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.pdf*"}}]},"eagerness":"moderate"}]}</script>
 </body>
 </html>
