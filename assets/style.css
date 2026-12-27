@@ -437,6 +437,7 @@ html,body{overflow-x:clip}
 /* Lúc tải trang: 2 card hiện dần từ dưới lên, lệch nhau 80ms */
 html.js .home .card{animation:card-in 500ms var(--ease-out) backwards}
 html.js .home .card:nth-child(2){animation-delay:80ms}
+html.js.vt-nav .home .card{animation:none} /* 27/12 – đã mờ vào cùng cả trang khi chuyển trang, xem .vt-nav */
 @keyframes card-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 /* Bố cục: màn 1181–1600px để 2 card nằm cạnh nhau, thấy cả 2 dự án ngay màn đầu */
 @media (min-width:1181px) and (max-width:1600px){
@@ -630,6 +631,7 @@ html.lb-open{overflow:hidden}
   .home .card[data-p=bc] .cover,.bc3 .q-cover{view-transition-name:cover-bc}
   ::view-transition-old(root){animation:mv-fade-out .18s cubic-bezier(.4,0,1,1) both}
   ::view-transition-new(root){animation:mv-fade-in .36s var(--e-out) .06s both}
+  ::view-transition{background:var(--bg-canvas)}
   ::view-transition-group(cover-eb),::view-transition-group(cover-bc){animation-duration:.6s;animation-timing-function:var(--e-out);overflow:hidden;border-radius:16px}
   ::view-transition-old(cover-eb),::view-transition-old(cover-bc),::view-transition-new(cover-eb),::view-transition-new(cover-bc){height:100%;object-fit:cover;animation-duration:.6s;animation-timing-function:var(--e-out)}
   /* Menu trái đứng yên tuyệt đối khi chuyển trang (khung menu mỗi trang cao khác nhau nên không cho nội suy vị trí/kích thước) */
@@ -663,9 +665,15 @@ html.lb-open{overflow:hidden}
   html.js .grid3 .col>figure:nth-child(2){animation-delay:200ms}
   html.js .grid3 .col:nth-child(2)>figure:nth-child(2){animation-delay:280ms}
   html.js .grid3 .col:nth-child(3)>figure:nth-child(2){animation-delay:360ms}
+  /* 27/12 – Sang mục khác bằng menu: cả trang mới mờ vào và trượt lên trong MỘT chuyển động (class vt-nav do script trong <head> gắn khi có View Transition).
+     Không cho từng khối tự chạy hiệu ứng vào trang nữa: hai lớp hiệu ứng chồng nhau làm Safari giật và nội dung bật ra từng mảng. Vào thẳng trang thì vẫn hiện lần lượt như trên. */
+  html.js.vt-nav .side .profile>*,html.js.vt-nav .about .timeline>*,html.js.vt-nav .cv-bar,html.js.vt-nav .cv-page,html.js.vt-nav .cv-pages+.note,html.js.vt-nav .about3 .portrait img,html.js.vt-nav .q-head>*,html.js.vt-nav .grid3 .col>figure:nth-child(-n+2){animation:none}
+  /* Không có cặp ảnh bìa để bay (vd bấm menu): ảnh bìa đi chung với cả trang, không tách lớp riêng */
+  html.vt-plain .card .cover,html.vt-plain .eb .eb-cover img,html.vt-plain .bc3 .q-cover{view-transition-name:none!important}
+  html.vt-nav:not(.vt-theme)::view-transition-new(root){animation:mv-rise .5s var(--e-out) .04s both}
   /* Hiện khi cuộn (Về tôi, Hoạt động) – class do motion.js thêm */
-  .mv-rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .7s var(--e-out),transform .7s var(--e-out)}
-  .mv-rv.in{opacity:1;transform:none}
+  .mv-rv{opacity:0;transform:translate3d(0,18px,0)}
+  .mv-rv.in{opacity:1;transform:none;transition:opacity .7s var(--e-out),transform .7s var(--e-out)}
   /* Case study: thẻ trong lưới hiện lần lượt thay vì cả khối cùng lúc */
   .q .rv.rv-stg{opacity:1;transform:none}
   .q .rv.rv-stg>*{opacity:0;transform:translate3d(0,16px,0);transition:opacity .7s var(--e-out),transform .7s var(--e-out);transition-delay:calc(var(--si,0)*70ms)}

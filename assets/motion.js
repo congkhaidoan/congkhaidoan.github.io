@@ -10,13 +10,19 @@
 
   /* Chuyển trang: chỉ ghép ảnh bìa khi ảnh đang nằm trong màn hình, tránh ảnh bay từ ngoài khung vào */
   function inView(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+  /* Safari cũ không cho biết trang sắp mở, nên nhớ thêm link vừa bấm */
+  var clicked='';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');clicked=a?a.href:''},true);
+  function bare(u){return u?u.split(/[?#]/)[0].replace(/index\.html$/,''):''}
   addEventListener('pageswap',function(e){
     if(!e.viewTransition)return;
-    var dest=e.activation&&e.activation.entry&&e.activation.entry.url;
+    root.classList.remove('vt-plain');
+    var dest=bare(e.activation&&e.activation.entry&&e.activation.entry.url||clicked),home=document.querySelector('.btn-work'),pair=false;
     document.querySelectorAll('[data-vt-cover]').forEach(function(el){
-      var card=el.closest('a.card');
-      if(!inView(el)||(card&&dest&&card.href!==dest))el.style.viewTransitionName='none';
+      var card=el.closest('a.card'),to=card?card.href:home?home.href:'';
+      if(inView(el)&&dest&&bare(to)===dest)pair=true;else el.style.viewTransitionName='none';
     });
+    /* Trang mới đọc dấu này (script trong <head>) để biết ảnh bìa có bay sang hay không */
+    try{sessionStorage.setItem('vt-pair',pair?'1':'0')}catch(x){}
   });
   addEventListener('pageshow',function(){document.querySelectorAll('[data-vt-cover]').forEach(function(el){el.style.viewTransitionName=''})});
   var COVER={'.home .card[data-p=eb] .cover':1,'.home .card[data-p=bc] .cover':1,'.bc3 .q-cover':1,'.eb .eb-cover img':1};
@@ -146,4 +152,35 @@
   })});
   /* Quay lại bằng nút Back (bfcache): trả menu về đúng trang hiện tại */
   addEventListener('pageshow',function(){links.forEach(function(l){l.removeAttribute('aria-current')});if(orig)orig.setAttribute('aria-current','page')});
+})();
+
+/* 27/12 – Desktop: khi trang đã tải xong và đang rảnh, tải sẵn các mục khác trong menu (HTML + ảnh ở màn đầu) để lúc chuyển trang ảnh có ngay, không bật ra sau.
+   Safari không có Speculation Rules nên làm bằng JS; bỏ qua khi máy bật tiết kiệm dữ liệu. */
+(function(){
+  if(!window.fetch||!window.DOMParser||!matchMedia('(min-width:901px)').matches||(navigator.connection&&navigator.connection.saveData))return;
+  var keep=[]; /* giữ ảnh trong bộ nhớ để không phải giải nén lại */
+  function warm(url){
+    return fetch(url,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(h){
+      var d=new DOMParser().parseFromString(h,'text/html');
+      var list=[].slice.call(d.querySelectorAll('.cards img,.portrait img,.cv-page img,.eb-cover img,.grid3 .col figure:nth-child(-n+4) img'));
+      /* Ảnh bìa video BlueChain khai báo ở dòng preload trong <head> */
+      d.querySelectorAll('link[rel=preload][as=image]').forEach(function(l){if(!l.media||matchMedia(l.media).matches){var i=new Image();i.src=new URL(l.getAttribute('href'),url).href;keep.push(i)}});
+      return Promise.all(list.map(function(s){
+        var im=new Image();if(s.getAttribute('sizes'))im.sizes=s.getAttribute('sizes');
+        function abs(u){return new URL(u,url).href}
+        if(s.getAttribute('srcset'))im.srcset=s.getAttribute('srcset').split(',').map(function(x){x=x.trim().split(/\s+/);return abs(x[0])+' '+x[1]}).join(', ');
+        im.src=abs(s.getAttribute('src'));keep.push(im);
+        return im.decode?im.decode().catch(function(){}):0;
+      }));
+    }).catch(function(){});
+  }
+  function go(){
+    var seen={},q=Promise.resolve();seen[location.pathname.replace(/index\.html$/,'')]=1;
+    document.querySelectorAll('.side .menu ul a,.cv-pick a,.cards .card').forEach(function(a){
+      var p=a.pathname.replace(/index\.html$/,'');if(seen[p]||a.origin!==location.origin)return;seen[p]=1;
+      q=q.then(function(){return warm(a.href)}); /* lần lượt từng trang, không giành băng thông với trang đang xem */
+    });
+  }
+  function later(){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):go()},900)}
+  if(document.readyState==='complete')later();else addEventListener('load',later);
 })();
