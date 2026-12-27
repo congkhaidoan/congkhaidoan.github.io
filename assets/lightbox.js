@@ -1,10 +1,10 @@
 /* Bấm ảnh có [data-zoom] để phóng to; Esc hoặc nút X để đóng.
-   21/12 – Desktop: ảnh bay từ vị trí gốc ra giữa màn hình và bay về khi đóng (FLIP); nền mờ dần. */
+   21/12 – Ảnh bay từ vị trí gốc ra giữa màn hình và bay về khi đóng (FLIP); nền mờ dần. 27/12: mobile dùng chung. */
 (function(){
   /* Bản tiếng Anh (trang có <html lang="en">, thư mục en/): đổi chữ do JS tạo ra */
   var EN=document.documentElement.lang==="en";
-  var last,RM=matchMedia("(prefers-reduced-motion:reduce)"),DESK=matchMedia("(min-width:901px)");
-  function anim(){return !RM.matches&&DESK.matches&&!!Element.prototype.animate}
+  var last,RM=matchMedia("(prefers-reduced-motion:reduce)");
+  function anim(){return !RM.matches&&!!Element.prototype.animate}
   /* Tính transform đưa ảnh lớn về đúng khung ảnh gốc */
   function flip(im,from){
     var a=from.getBoundingClientRect(),b=im.getBoundingClientRect();if(!b.width||!a.width)return null;
@@ -35,6 +35,8 @@
     var full=src.naturalWidth;
     if(src.srcset){var big=src.srcset.split(",").map(function(x){x=x.trim().split(/\s+/);return [x[0],parseInt(x[1],10)||0]}).sort(function(a,b){return b[1]-a[1]})[0];im.src=big[0];full=big[1]||full}
     im.alt=src.alt;
+    /* Trong lúc ảnh lớn đang tải thì hiện tạm bản nhỏ đã có, để ảnh bay ra không bị trắng */
+    im.style.background='#fff url("'+(src.currentSrc||src.src)+'") center/100% 100% no-repeat';
     /* Giữ đúng tỉ lệ ngay từ đầu để tính vị trí bay khi ảnh lớn chưa tải xong */
     if(src.naturalWidth){im.style.setProperty("--lb-w",full+"px");im.style.aspectRatio=src.naturalWidth+"/"+src.naturalHeight}
     var x=document.createElement("button");x.className="lb-x";x.type="button";x.setAttribute("aria-label",EN?"Close":"Đóng");

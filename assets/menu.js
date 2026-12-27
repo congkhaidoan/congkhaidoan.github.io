@@ -25,7 +25,7 @@
     var c=a.getAttribute('aria-current')?' aria-current="page"':'';
     return '<li style="--n:'+i+'"><a href="'+a.getAttribute('href')+'"'+c+'><span>'+a.textContent.trim()+'</span>'+ARROW+'</a></li>';
   }).join('');
-  m.innerHTML='<div class="mnav-top"><div class="mnav-theme" data-theme-slot-m></div><button type="button" class="mnav-x" aria-label="'+(EN?'Close menu':'Đóng menu')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
+  m.innerHTML='<i class="mnav-bg" aria-hidden="true"></i><div class="mnav-top"><div class="mnav-theme" data-theme-slot-m></div><button type="button" class="mnav-x" aria-label="'+(EN?'Close menu':'Đóng menu')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>'+
     '<nav aria-label="'+(EN?'Pages':'Trang')+'"><ul class="mnav-list">'+items+'</ul></nav>';
   document.body.appendChild(m);
   /* Dải mỏng mép trên để thanh trạng thái iPhone cùng màu với menu (xem .mnav-edge trong mobile.css) */
@@ -37,17 +37,18 @@
   var root=document.documentElement,t,te;
   /* Hàng trên cùng (giao diện trái, X phải đúng chỗ nút hamburger) ngang hàng nút hamburger; menu mở lan ra từ tâm nút hamburger */
   function place(){
-    var r=b.getBoundingClientRect();
+    var r=b.getBoundingClientRect();if(r.top<0)r=new DOMRect(r.left,8,r.width,r.height); /* thanh đang trượt vào dở thì lấy vị trí khi đã đứng yên */
     var cs=getComputedStyle(m),top=m.querySelector('.mnav-top');
     top.style.marginTop=(r.top+(r.height-44)/2-parseFloat(cs.paddingTop))+'px';
     top.style.marginRight=(innerWidth-r.right-parseFloat(cs.paddingRight))+'px';
     var cx=r.left+r.width/2,cy=r.top+r.height/2;
     m.style.setProperty('--cx',cx+'px');m.style.setProperty('--cy',cy+'px');
-    m.style.setProperty('--rr',Math.ceil(Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy)))+'px');
+    /* Nền tròn cỡ gốc 200px (bán kính 100), phóng tới khi phủ kín góc xa nhất */
+    m.style.setProperty('--s',(Math.ceil(Math.hypot(Math.max(cx,innerWidth-cx),Math.max(cy,innerHeight-cy)))+8)/100);
   }
   function open(){
-    clearTimeout(t);m.hidden=false;place();root.classList.add('mnav-lock');
-    requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on');x.focus()})});
+    clearTimeout(t);m.classList.remove('out','go');m.hidden=false;place();root.classList.add('mnav-lock');
+    requestAnimationFrame(function(){requestAnimationFrame(function(){m.classList.add('on');x.focus({preventScroll:true})})});
     root.classList.add('mnav-open');
     clearTimeout(te);te=setTimeout(function(){edge.hidden=false},120); /* chờ menu lan qua mép trên rồi mới hiện dải */
     b.setAttribute('aria-expanded','true');
@@ -58,19 +59,19 @@
     if(m.hidden)return;
     clearTimeout(te);edge.hidden=true;
     m.classList.add('out');m.classList.remove('on','go');root.classList.remove('mnav-lock','mnav-open');b.setAttribute('aria-expanded','false');
-    t=setTimeout(function(){m.hidden=true;m.classList.remove('out')},RM.matches?0:620);
-    if(back!==false)b.focus();
+    t=setTimeout(function(){m.hidden=true;m.classList.remove('out')},RM.matches?0:480);
+    if(back!==false)b.focus({preventScroll:true});
   }
   /* Mục đang sáng chưa chắc là trang đang mở (trang dự án thuộc mục Dự án, trang CV thuộc mục Tóm tắt): chỉ đóng menu khi đúng là cùng một trang */
   function path(u){return new URL(u,location.href).pathname.replace(/index\.html$/,'')}
   function samePage(u){return path(u)===path(location.href)}
-  /* Chọn trang khác: mục được chọn đẩy sang phải, các mục còn lại lùi đi, rồi chuyển trang (mobile có hiệu ứng chuyển trang mờ dần, xem mobile.css) */
+  /* Chọn trang khác: mục được chọn đẩy sang phải, các mục còn lại lùi đi, rồi menu tan ra để lộ trang mới (html.vt-menu trong mobile.css). Chuyển trang ngay sau nhịp phản hồi ngắn, không bắt chờ hết hiệu ứng */
   m.addEventListener('click',function(e){
     var a=e.target.closest('.mnav-list a');if(!a)return;
     if(samePage(a.href)){e.preventDefault();close(false);return}
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||RM.matches)return;
     e.preventDefault();a.parentNode.classList.add('pick');m.classList.add('go');
-    setTimeout(function(){location.href=a.href},360);
+    setTimeout(function(){location.href=a.href},110);
   });
   b.addEventListener('click',open);
   x.addEventListener('click',function(){close()});
@@ -91,10 +92,14 @@
   var bar=document.querySelector('.case3>aside')||nav,mob=matchMedia('(max-width:900px)'),lastY=scrollY,tick=false;
   function hide(h){bar.classList.toggle('bar-hide',h)}
   function onScroll(){
-    tick=false;var y=Math.max(0,scrollY),d=y-lastY;
-    if(!mob.matches||!m.hidden||bar.contains(document.activeElement)||y<bar.offsetHeight+8){hide(false);lastY=y;return}
+    tick=false;
+    /* Chặn hai đầu trang: iPhone nảy khi cuộn quá mép, không tính là đổi hướng cuộn */
+    var y=Math.min(Math.max(0,scrollY),Math.max(0,root.scrollHeight-innerHeight)),d=y-lastY;
+    if(!mob.matches||!m.hidden||bar.querySelector(':focus-visible')||y<bar.offsetHeight+8){hide(false);lastY=y;return}
     if(d>6){hide(true);lastY=y}else if(d<-6){hide(false);lastY=y}
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});
   bar.addEventListener('focusin',function(){hide(false)});
+  /* Safari iPhone chỉ áp kiểu :active (nhấn lún) khi trang có lắng nghe chạm */
+  document.addEventListener('touchstart',function(){},{passive:true});
 })();

@@ -1,4 +1,4 @@
-/* 21/12 – Motion desktop (≥901px, có chuột). Mobile giữ nguyên hiệu ứng cũ.
+/* 21/12 – Motion desktop (≥901px, có chuột). 27/12 – Mobile dùng chung: hướng chuyển trang, hiện dần khi cuộn, nền trượt nút CV, tải sẵn trang.
    Gồm: chuyển trang (View Transitions, ảnh bìa card bay sang ảnh bìa case study), nhãn "Xem dự án" đi theo chuột trên card,
    thanh tiến độ đọc ở case study, đèn rọi theo chuột trên thẻ "Dự án tiếp theo", hiện dần khi cuộn ở Về tôi/Hoạt động,
    nền trượt của nút chọn ngôn ngữ CV. Tắt hết khi người dùng bật "giảm chuyển động". */
@@ -13,8 +13,18 @@
   /* Safari cũ không cho biết trang sắp mở, nên nhớ thêm link vừa bấm */
   var clicked='';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');clicked=a?a.href:''},true);
   function bare(u){return u?u.split(/[?#]/)[0].replace(/index\.html$/,''):''}
+  /* Hướng chuyển trang (mobile.css dùng): menu = từ menu đang mở, same = đổi ngôn ngữ, fwd = vào sâu hơn, back = trở ra, tab = cùng cấp */
+  function level(p){return /\/(du-an|projects)\/|\/cv\.html$/.test(p)?1:0}
+  function dir(dest,trav){
+    if(root.classList.contains('mnav-open'))return 'menu';
+    var here=location.pathname,to;try{to=new URL(dest).pathname}catch(x){return 'tab'}
+    if(/^\/en\//.test(here)!==/^\/en\//.test(to))return 'same';
+    var d=level(to)-level(here);return d>0||(!d&&level(to)&&!trav)?'fwd':d<0?'back':'tab';
+  }
   addEventListener('pageswap',function(e){
     if(!e.viewTransition)return;
+    /* Safari chụp menu ở trạng thái đầu của hiệu ứng đang chạy (chữ vừa mờ lại hiện lên): dừng hiệu ứng ở trạng thái cuối trước khi chụp */
+    root.classList.add('vt-still');
     root.classList.remove('vt-plain');
     var dest=bare(e.activation&&e.activation.entry&&e.activation.entry.url||clicked),home=document.querySelector('.btn-work'),pair=false;
     document.querySelectorAll('[data-vt-cover]').forEach(function(el){
@@ -22,15 +32,16 @@
       if(inView(el)&&dest&&bare(to)===dest)pair=true;else el.style.viewTransitionName='none';
     });
     /* Trang mới đọc dấu này (script trong <head>) để biết ảnh bìa có bay sang hay không */
-    try{sessionStorage.setItem('vt-pair',pair?'1':'0')}catch(x){}
+    try{sessionStorage.setItem('vt-pair',pair?'1':'0');sessionStorage.setItem('vt-dir',dir(dest,e.activation&&e.activation.navigationType==='traverse'))}catch(x){}
   });
-  addEventListener('pageshow',function(){document.querySelectorAll('[data-vt-cover]').forEach(function(el){el.style.viewTransitionName=''})});
+  addEventListener('pageshow',function(){root.classList.remove('vt-still');document.querySelectorAll('[data-vt-cover]').forEach(function(el){el.style.viewTransitionName=''})});
   var COVER={'.home .card[data-p=eb] .cover':1,'.home .card[data-p=bc] .cover':1,'.bc3 .q-cover':1,'.eb .eb-cover img':1};
   Object.keys(COVER).forEach(function(s){var el=document.querySelector(s);if(el)el.setAttribute('data-vt-cover','')});
 
   if(RM.matches)return;
   /* Cửa sổ đang hẹp thì chờ tới lần đầu kéo rộng ≥901px mới dựng phần desktop; thu hẹp lại thì CSS ẩn các phần tử này */
   if(DESK.matches)desk();else DESK.addEventListener('change',desk,{once:true});
+  common();
 
   function desk(){
 
@@ -66,16 +77,28 @@
     z.addEventListener('pointermove',function(e){var r=z.getBoundingClientRect();z.style.setProperty('--mx',(e.clientX-r.left)+'px');z.style.setProperty('--my',(e.clientY-r.top)+'px')});
   });
 
+  }
+
+  /* Phần dùng chung cho desktop và mobile */
+  function common(){
   /* 4. Về tôi + Hoạt động: khối nằm dưới màn hình đầu hiện dần khi cuộn tới (khối ở màn đầu đã có hiệu ứng lúc tải trang) */
   if('IntersectionObserver' in window){
-    var els=[].slice.call(document.querySelectorAll('.about .tl-item,.grid3 figure')).filter(function(el){return el.getBoundingClientRect().top>innerHeight*.92});
+    var els=[].slice.call(document.querySelectorAll('.about .tl-item,.grid3 figure'+(DESK.matches?'':',.home .card'))).filter(function(el){return el.getBoundingClientRect().top>innerHeight*.92});
     var batch=0,bt;
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);
-      el.style.transitionDelay=(batch++*70)+'ms';clearTimeout(bt);bt=setTimeout(function(){batch=0},60);
-      el.classList.add('in');
-      setTimeout(function(){el.classList.remove('mv-rv','in');el.style.transitionDelay=''},1200);
-    })},{threshold:.08,rootMargin:'0px 0px -6% 0px'});
+      el.style.transitionDelay=(DESK.matches?batch++*70:Math.min(batch++,3)*50)+'ms';clearTimeout(bt);bt=setTimeout(function(){batch=0},60);
+      ready(el,function(){
+        el.classList.add('in');
+        setTimeout(function(){el.classList.remove('mv-rv','in');el.style.transitionDelay=''},1200);
+      });
+    })},DESK.matches?{threshold:.08,rootMargin:'0px 0px -6% 0px'}:{threshold:0,rootMargin:'0px 0px -3% 0px'});
+    /* Mobile: chờ ảnh tải xong (tối đa 0,6 giây) rồi mới hiện, để ảnh không bật ra sau khung */
+    function ready(el,go){
+      var im=!DESK.matches&&el.querySelector('img');if(!im||im.complete){go();return}
+      var done=false;function once(){if(!done){done=true;go()}}
+      im.addEventListener('load',once);im.addEventListener('error',once);setTimeout(once,600);
+    }
     els.forEach(function(el){el.classList.add('mv-rv');io.observe(el)});
   }
 
@@ -154,31 +177,36 @@
   addEventListener('pageshow',function(){links.forEach(function(l){l.removeAttribute('aria-current')});if(orig)orig.setAttribute('aria-current','page')});
 })();
 
-/* 27/12 – Desktop: khi trang đã tải xong và đang rảnh, tải sẵn các mục khác trong menu (HTML + ảnh ở màn đầu) để lúc chuyển trang ảnh có ngay, không bật ra sau.
+/* 27/12 – Khi trang đã tải xong và đang rảnh, tải sẵn các mục khác trong menu (HTML + ảnh ở màn đầu) để lúc chuyển trang ảnh có ngay, không bật ra sau.
    Safari không có Speculation Rules nên làm bằng JS; bỏ qua khi máy bật tiết kiệm dữ liệu. */
 (function(){
-  if(!window.fetch||!window.DOMParser||!matchMedia('(min-width:901px)').matches||(navigator.connection&&navigator.connection.saveData))return;
+  if(!window.fetch||!window.DOMParser||(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType))))return;
+  /* Mobile chỉ tải ảnh thật sự nằm ở màn đầu: ảnh bìa trang dự án nằm dưới phần chữ nên bỏ qua, đỡ tốn dữ liệu */
+  var DESK=matchMedia('(min-width:901px)').matches;
   var keep=[]; /* giữ ảnh trong bộ nhớ để không phải giải nén lại */
   function warm(url){
     return fetch(url,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(h){
       var d=new DOMParser().parseFromString(h,'text/html');
-      var list=[].slice.call(d.querySelectorAll('.cards img,.portrait img,.cv-page img,.eb-cover img,.grid3 .col figure:nth-child(-n+4) img'));
+      var list=[].slice.call(d.querySelectorAll(DESK?'.cards img,.portrait img,.cv-page img,.eb-cover img,.grid3 .col figure:nth-child(-n+4) img':'.cards img,.portrait img,.cv-page:first-child img,.grid3 .col figure:nth-child(-n+2) img'));
       /* Ảnh bìa video BlueChain khai báo ở dòng preload trong <head> */
-      d.querySelectorAll('link[rel=preload][as=image]').forEach(function(l){if(!l.media||matchMedia(l.media).matches){var i=new Image();i.src=new URL(l.getAttribute('href'),url).href;keep.push(i)}});
+      if(DESK)d.querySelectorAll('link[rel=preload][as=image]').forEach(function(l){if(!l.media||matchMedia(l.media).matches){var i=new Image();i.src=new URL(l.getAttribute('href'),url).href;keep.push(i)}});
       return Promise.all(list.map(function(s){
         var im=new Image();if(s.getAttribute('sizes'))im.sizes=s.getAttribute('sizes');
         function abs(u){return new URL(u,url).href}
         if(s.getAttribute('srcset'))im.srcset=s.getAttribute('srcset').split(',').map(function(x){x=x.trim().split(/\s+/);return abs(x[0])+' '+x[1]}).join(', ');
         im.src=abs(s.getAttribute('src'));keep.push(im);
-        return im.decode?im.decode().catch(function(){}):0;
+        return DESK&&im.decode?im.decode().catch(function(){}):0; /* mobile: chỉ tải về, không giải nén sẵn (tốn máy, dễ khựng) */
       }));
     }).catch(function(){});
   }
+  /* Mobile: đang chạm, cuộn hoặc mở menu thì chờ tay nghỉ 1,2 giây mới tải tiếp, không chen vào hiệu ứng đang chạy */
+  var busy=0;if(!DESK)['touchstart','click','scroll'].forEach(function(n){addEventListener(n,function(){busy=Date.now()},{passive:true,capture:true})});
+  function quiet(){return new Promise(function(r){(function c(){var w=busy+1200-Date.now();if(w>0)setTimeout(c,w);else r()})()})}
   function go(){
     var seen={},q=Promise.resolve();seen[location.pathname.replace(/index\.html$/,'')]=1;
-    document.querySelectorAll('.side .menu ul a,.cv-pick a,.cards .card').forEach(function(a){
+    document.querySelectorAll(DESK?'.side .menu ul a,.cv-pick a,.cards .card':'nav.menu ul a,.cv-pick a,.cards .card').forEach(function(a){
       var p=a.pathname.replace(/index\.html$/,'');if(seen[p]||a.origin!==location.origin)return;seen[p]=1;
-      q=q.then(function(){return warm(a.href)}); /* lần lượt từng trang, không giành băng thông với trang đang xem */
+      q=q.then(quiet).then(function(){return warm(a.href)}); /* lần lượt từng trang, không giành băng thông với trang đang xem */
     });
   }
   function later(){setTimeout(function(){window.requestIdleCallback?requestIdleCallback(go,{timeout:2000}):go()},900)}

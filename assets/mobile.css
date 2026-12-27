@@ -74,20 +74,24 @@
   html.js .menu ul,html.js .prefs.in-menu,html.js [data-theme-slot]{display:none}
 
   /* Menu toàn màn hình */
-  html.mnav-lock,html.mnav-lock body{overflow:hidden}
+  /* Chỉ khoá ở html: khoá cả body thì thanh trên cùng (sticky) nhảy khỏi màn hình khi mở menu giữa trang */
+  html.mnav-lock{overflow:hidden}
   html.js .mnav{--e-out:cubic-bezier(.16,1,.3,1);--e-in:cubic-bezier(.7,0,.84,0);
-    display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;background:var(--bg-surface);color:var(--content-strongest);
+    display:flex;flex-direction:column;position:fixed;inset:0;z-index:100;overflow:hidden;color:var(--content-strongest);
     padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
-    /* Mở: lan tròn từ nút hamburger; đóng: thu về đúng chỗ đó */
-    clip-path:circle(22px at var(--cx,50%) var(--cy,40px));visibility:hidden;
-    transition:clip-path .38s var(--e-in),visibility 0s linear .38s}
+    visibility:hidden;transition:visibility 0s linear .46s}
+  /* Nền menu: hình tròn lan ra từ nút hamburger, đóng thì thu về đúng chỗ đó.
+     Phóng to bằng transform để card đồ hoạ tự chạy; clip-path bắt Safari vẽ lại cả màn hình mỗi khung hình nên bị khựng (27/12) */
+  .mnav-bg{position:absolute;left:var(--cx,50%);top:var(--cy,40px);width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:var(--bg-surface);transform:scale(.22);pointer-events:none;transition:transform .38s cubic-bezier(.5,0,.2,1) .08s}
+  .mnav.on .mnav-bg{transform:scale(var(--s,12));transition:transform .6s var(--e-out)}
+  .mnav-top,.mnav>nav{position:relative}
   html.js .mnav[hidden]{display:none}
   /* Safari iPhone tô thanh trạng thái theo phần tử fixed/sticky ở mép trên và bỏ qua lớp phủ toàn màn hình,
      nên cần một dải mỏng (phải cao hơn 10px, rộng hết màn) cùng màu menu. Nền body đổi theo khi menu đã phủ kín, cho Safari cũ. */
   .mnav-edge{display:block;position:fixed;top:0;left:0;right:0;height:12px;z-index:101;background-color:var(--bg-surface);pointer-events:none}
   .mnav-edge[hidden]{display:none}
   html.mnav-open body{background-color:var(--bg-surface);transition:background-color 0s .62s}
-  html.js .mnav.on{clip-path:circle(var(--rr,150vmax) at var(--cx,50%) var(--cy,40px));visibility:visible;transition:clip-path .62s var(--e-out),visibility 0s}
+  html.js .mnav.on{visibility:visible;transition:visibility 0s}
   /* Nút hamburger lùi nhẹ khi menu mở */
   html.js .menu-toggle{transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),transform .3s var(--e-out,ease),opacity .2s}
   html.mnav-open .menu-toggle{transform:scale(.85);opacity:0}
@@ -140,31 +144,99 @@
 @media (max-width:900px) and (prefers-reduced-motion:reduce){html.js .case3>aside,html.js .shell .menu{transition:none}}
 /* Thoát menu (17/12): .out = đang đóng, .go = đang chuyển sang trang khác */
 @media (max-width:900px){
-  html.js .mnav.out{transition:clip-path .44s var(--e-in) .16s,visibility 0s linear .6s}
   .mnav.out .mnav-list a span,.mnav.out .mnav-list a svg{opacity:0;transform:translateY(-18px);
-    transition:opacity .2s calc((2 - var(--n,0)) * .05s),transform .3s var(--e-in) calc((2 - var(--n,0)) * .05s)}
-  .mnav.out .mnav-list li+li::before{transform:scaleX(0);transform-origin:right;transition:transform .3s var(--e-in)}
+    transition:opacity .14s calc((2 - var(--n,0)) * .03s),transform .2s var(--e-in) calc((2 - var(--n,0)) * .03s)}
+  .mnav.out .mnav-list li+li::before{transform:scaleX(0);transform-origin:right;transition:transform .2s var(--e-in)}
   .mnav.out .mnav-x{opacity:0;transform:rotate(90deg) scale(.6);transition:opacity .2s,transform .3s var(--e-in)}
   .mnav.out .mnav-theme{opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .3s var(--e-in)}
-  .mnav.go .mnav-list li:not(.pick) a span,.mnav.go .mnav-list li:not(.pick) a svg{opacity:0;transform:translateX(-24px);transition:opacity .22s,transform .32s var(--e-in)}
+  .mnav.go .mnav-list li:not(.pick) a span,.mnav.go .mnav-list li:not(.pick) a svg{opacity:0;transform:translateX(-12px);transition:opacity .16s,transform .24s var(--e-out)}
   .mnav.go .mnav-list li.pick a span{transform:translateX(10px);transition:transform .35s var(--e-out)}
-  .mnav.go .mnav-list li.pick a svg{transform:translateX(24px);opacity:0;transition:transform .32s var(--e-in),opacity .2s .14s}
+  .mnav.go .mnav-list li.pick a svg{transform:translateX(16px);transition:transform .35s var(--e-out)}
   .mnav.go .mnav-list li+li::before,.mnav.go .mnav-top{opacity:0;transition:opacity .2s}
 }
-/* Chuyển trang trên mobile: trang cũ mờ đi, trang mới trồi lên nhẹ (View Transitions; trình duyệt cũ chuyển trang bình thường) */
+/* Chuyển trang trên mobile (27/12): thanh trên cùng đứng yên, chỉ phần nội dung chuyển động theo hướng đi.
+   Class trên <html> của trang mới do motion.js + script trong <head> đặt: vt-fwd (vào dự án, CV), vt-back (trở ra), vt-same (đổi ngôn ngữ),
+   vt-menu (chọn mục trong menu: menu tan ra, trang mới đã nằm sẵn bên dưới), còn lại là chuyển giữa các mục cùng cấp. */
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
-  ::view-transition-old(root){animation:vt-out .22s cubic-bezier(.7,0,.84,0) both}
-  ::view-transition-new(root){animation:vt-in .42s cubic-bezier(.16,1,.3,1) both}
+  .shell .menu,.case3>aside{view-transition-name:m-bar}
+  .shell .menu.bar-hide,.case3>aside.bar-hide,html.mnav-open .shell .menu,html.mnav-open .case3>aside{view-transition-name:none}
+  html.mnav-open .mnav{view-transition-name:m-menu}
+  html.vt-still .mnav *,html.vt-still .mnav *::before{transition:none!important}
+  ::view-transition{background:var(--bg-canvas)}
+  ::view-transition-old(root){animation:mt-out .16s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:mt-up .46s var(--e-out) .09s both}
+  html.vt-fwd::view-transition-old(root){animation-name:mt-out-l}
+  html.vt-fwd::view-transition-new(root){animation-name:mt-in-r}
+  html.vt-back::view-transition-old(root){animation-name:mt-out-r}
+  html.vt-back::view-transition-new(root){animation-name:mt-in-l}
+  html.vt-same::view-transition-new(root){animation-name:mt-in}
+  ::view-transition-group(m-bar){animation:none;z-index:5;background:var(--bg-canvas)}
+  ::view-transition-old(m-bar){animation:mt-out .16s linear both}
+  ::view-transition-new(m-bar){animation:mt-in .28s linear both}
+  ::view-transition-group(m-menu){animation:none;z-index:10}
+  ::view-transition-old(m-menu){animation:mt-menu .34s cubic-bezier(.3,0,.2,1) both}
+  html.vt-menu::view-transition-old(root){display:none}
+  html.vt-menu::view-transition-new(root){animation:mt-rise .5s var(--e-out) both}
+  html.vt-menu::view-transition-new(m-bar){animation:none}
+  /* Đổi giao diện sáng/tối: hoà cả màn hình một lần */
+  html.vt-theme *{view-transition-name:none!important}
+  html.vt-theme::view-transition-old(root){display:block;animation:mt-out .3s linear both}
+  html.vt-theme::view-transition-new(root){animation:mt-in .3s linear both}
 }
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0;transform:translateY(16px)}}
+@keyframes mt-out{to{opacity:0}}
+@keyframes mt-in{from{opacity:0}}
+@keyframes mt-up{from{opacity:0;transform:translate3d(0,12px,0)}}
+@keyframes mt-rise{from{transform:translate3d(0,16px,0)}}
+@keyframes mt-out-l{to{opacity:0;transform:translate3d(-20px,0,0)}}
+@keyframes mt-out-r{to{opacity:0;transform:translate3d(20px,0,0)}}
+@keyframes mt-in-r{from{opacity:0;transform:translate3d(36px,0,0)}}
+@keyframes mt-in-l{from{opacity:0;transform:translate3d(-36px,0,0)}}
+@keyframes mt-menu{to{opacity:0;transform:translate3d(0,-12px,0)}}
+
+/* Chạm, cuộn (27/12) */
+@media (max-width:900px){
+  /* Cột .side chỉ cao bằng phần giới thiệu nên thanh trên cùng (sticky) trôi mất khi đọc xuống dưới.
+     display:contents để thanh bám theo cả trang: cuộn xuống thì ẩn, cuộn lên là hiện. Khoảng cách giữ như cũ. */
+  .shell{padding-top:16px}
+  .shell>.side{display:contents}
+  .shell>.side>.menu{margin-bottom:24px}
+  .shell>.side>.side-swap,.shell>.side>.profile{padding-bottom:24px;border-bottom:1px solid var(--border-light)}
+
+  /* Bỏ ô xám chớp lên khi chạm của Safari, thay bằng nhấn lún nhẹ rồi nảy về */
+  a,button,[role=button]{-webkit-tap-highlight-color:transparent}
+  .btn,.q-btn,.q-jump a,.lang-sw,.q-demo-card,.z-next{transition:transform .4s var(--e-out),background-color .2s var(--ease)}
+  html.js .menu-toggle{transition:transform .4s var(--e-out),opacity .2s,background-color .2s var(--ease)}
+  .btn:active,.q-btn:active,.q-jump a:active,.lang-sw:active,.q-demo-card:active,html.js .menu-toggle:active{transform:scale(.96);transition-duration:.12s}
+  .home .card .cover{transition:transform .5s var(--e-out)}
+  /* Chờ 60ms để lúc vuốt cuộn trang card không bị nháy */
+  .home .card:active .cover,.z-next:active{transform:scale(.975);transition:transform .18s var(--e-out) .06s}
+  .btn-tertiary:active,.q-jump a:active{background:var(--bg-subtle)}
+  .contact a:active,.back:active,.note a:active,.tl-item li a:active{opacity:.55}
+
+  /* Không giữ sẵn lớp đồ hoạ cho mọi khối chờ hiện: nhiều lớp lớn cùng lúc làm iPhone khựng khi cuộn */
+  .q .rv{will-change:auto}
+
+  /* Trang CV: nền trượt dưới ngôn ngữ đang chọn, ảnh CV đổi bằng mờ dần */
+  .seg.has-glide{position:relative}
+  .seg.has-glide button{z-index:1}
+  .seg.has-glide button[aria-pressed=true]{background:transparent;box-shadow:none}
+  .seg-glide{display:block;position:absolute;top:3px;left:3px;height:calc(100% - 6px);border-radius:var(--r-pill);background:var(--bg-surface);box-shadow:var(--shadow-2);pointer-events:none}
+  .seg-glide.ready{transition:transform .4s var(--e-out),width .4s var(--e-out)}
+  .cv-page img{transition:opacity .28s var(--e-out)}
+  .cv-page.swap img{opacity:.15}
+}
+@media (max-width:900px) and (prefers-reduced-motion:no-preference){
+  .mv-rv{opacity:0;transform:translate3d(0,14px,0)}
+  .mv-rv.in{opacity:1;transform:none;transition:opacity .5s var(--e-out),transform .6s var(--e-out)}
+}
 /* Khi đổi giao diện, style.css ép transition màu cho mọi phần tử: giữ chuyển động trượt của nền segmented */
 html.theme-anim .mnav .seg-thumb{transition:transform .4s cubic-bezier(.16,1,.3,1),background-color .25s!important}
 @media (max-width:900px) and (prefers-reduced-motion:reduce){
-  html.js .mnav,html.js .mnav.on{clip-path:none;opacity:0;transition:opacity .15s,visibility 0s linear .15s}
+  html.js .mnav,html.js .mnav.on{opacity:0;transition:opacity .15s,visibility 0s linear .15s}
   html.js .mnav.on{opacity:1;transition:opacity .15s}
   .mnav *,.mnav *::before,.mnav.on *,.mnav.on *::before{transition:none!important;transform:none!important;opacity:1!important}
+  .mnav .mnav-bg{inset:0;width:auto;height:auto;margin:0;border-radius:0}
   html.mnav-open .menu-toggle{transform:none}
 }
 

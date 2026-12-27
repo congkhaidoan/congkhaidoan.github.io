@@ -31,15 +31,17 @@
     try{if(k==="system")localStorage.removeItem("theme");else localStorage.setItem("theme",k)}catch(e){}
     var before=root.dataset.theme;
     /* Desktop (21/12): màu mới lan tròn từ nút vừa bấm (View Transitions). Trình duyệt không hỗ trợ thì đổi màu mờ dần như cũ. */
-    if(!rm&&document.startViewTransition&&matchMedia("(min-width:901px)").matches&&btn){
+    if(!rm&&document.startViewTransition&&btn){
       sync();
+      var desk=matchMedia("(min-width:901px)").matches;
       var r=btn.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
       var rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
       apply();var after=root.dataset.theme;root.dataset.theme=before;
       if(after===before)return;
       root.classList.add("vt-theme");
       var vt=document.startViewTransition(function(){root.dataset.theme=after});
-      vt.ready.then(function(){root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+rad+"px at "+x+"px "+y+"px)"]},{duration:560,easing:"cubic-bezier(.65,0,.35,1)",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
+      /* Mobile (27/12): chỉ hoà màu cả màn hình một lần (mobile.css), nhẹ hơn đổi màu từng phần tử */
+      if(desk)vt.ready.then(function(){root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+rad+"px at "+x+"px "+y+"px)"]},{duration:560,easing:"cubic-bezier(.65,0,.35,1)",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
       vt.finished.finally(function(){root.classList.remove("vt-theme")});
       return;
     }
