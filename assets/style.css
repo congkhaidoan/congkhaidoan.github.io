@@ -945,3 +945,51 @@ p,li,dd,figcaption,.q-demo-card-t span{text-wrap:pretty}
 /* Kinh nghiệm, Học vấn */
 .tl-item+.tl-item{margin-top:calc(32px - var(--gap-m))}
 .tl-item ul{gap:12px}
+
+/* ===== 28/12 – Cuộn và tương tác ===== */
+/* Ảnh bìa chỉ bay khi chỗ đến nằm trong màn hình; còn lại ảnh bìa trang cũ đi cùng hướng với cả trang */
+@media (min-width:901px) and (prefers-reduced-motion:no-preference){
+  html.vt-nav.vt-fwd.vt-plain:not(.vt-theme)::view-transition-old(cover-eb):only-child,html.vt-nav.vt-fwd.vt-plain:not(.vt-theme)::view-transition-old(cover-bc):only-child{animation:mv-out-l .14s cubic-bezier(.4,0,1,1) both}
+  html.vt-nav.vt-back.vt-plain:not(.vt-theme)::view-transition-old(cover-eb):only-child,html.vt-nav.vt-back.vt-plain:not(.vt-theme)::view-transition-old(cover-bc):only-child{animation:mv-out-r .14s cubic-bezier(.4,0,1,1) both}
+}
+/* Ảnh BlueChain bấm để phóng to (lightbox.js) */
+img[data-zoom]{cursor:zoom-in}
+.bc3:not(.eb) .q-cap{font-size:14px;line-height:20px;color:var(--content-base)}
+/* Bản demo nhúng: lớp phủ trong suốt để trang cuộn qua được, bấm mới dùng thử (case-nav.js) */
+.q-demo{position:relative}
+@supports (overflow:clip){.q-demo{overflow:clip}} /* clip: nhãn bên trong bám được theo màn hình */
+.q-demo-on{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-start;justify-content:center;width:100%;padding:24px;border:0;border-radius:inherit;background:none;cursor:pointer}
+.q-demo-on span{position:sticky;top:calc(100vh - 88px);display:inline-flex;align-items:center;height:40px;padding:0 16px;border-radius:var(--r-pill);background:#fefdfb;color:#131210;font:600 14px/20px var(--font);box-shadow:0 8px 24px -8px rgba(0,0,0,.5);transition:transform .24s var(--e-out)}
+@media (hover:hover){.q-demo-on:hover span{transform:translateY(-2px)}}
+.q-demo-on:active span{transform:scale(.97)}
+.q-demo-on:focus-visible{outline:2px solid var(--brand-9);outline-offset:-4px}
+.q-demo.is-live .q-demo-on{display:none}
+/* Mục lục đi theo khi đọc (case-nav.js) */
+.toc{opacity:0;visibility:hidden;transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease),visibility var(--dur)}
+.toc.show{opacity:1;visibility:visible;transform:none}
+.toc-b{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 10px 0 14px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--bg-surface);color:var(--content-strongest);font:600 14px/20px var(--font);cursor:pointer;white-space:nowrap}
+.toc-b:focus-visible{outline:none;box-shadow:var(--ring)}
+.toc-b svg{width:16px;height:16px;flex:none;transition:transform .28s var(--e-out)}
+.toc.open .toc-b svg{transform:rotate(180deg)}
+.toc-n{color:var(--q-orange);font-variant-numeric:tabular-nums}.toc-n:empty{display:none}
+.toc-l{list-style:none;margin:0;padding:0}
+.toc-l a{display:flex;align-items:center;gap:8px;min-height:32px;font:500 14px/20px var(--font);color:var(--content-base);text-decoration:none;transition:color .16s var(--ease)}
+.toc-l a span{width:20px;flex:none;font-variant-numeric:tabular-nums}
+.toc-l a[aria-current]{color:var(--content-strongest);font-weight:600}
+.toc-l a[aria-current] span{color:var(--q-orange)}
+@media (hover:hover){.toc-l a:hover{color:var(--content-strongest)}}
+.q-sec:focus,main:focus{outline:none}
+@media (min-width:901px){.toc{position:fixed;left:40px;top:92px;z-index:30;transform:translateY(-6px)}}
+@media (min-width:1426px){
+  .toc-b{display:none}
+  .toc{top:100px;max-width:172px}
+  .toc.away{opacity:0;visibility:hidden}
+}
+@media (max-width:1425px){
+  .toc-l{position:absolute;left:0;top:48px;min-width:216px;padding:8px;border:1px solid var(--border);border-radius:var(--r-l);background:var(--bg-surface);box-shadow:var(--shadow-2);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--e-out),transform .28s var(--e-out),visibility .2s}
+  .toc.open .toc-l{opacity:1;visibility:visible;transform:none}
+  .toc-l a{min-height:44px;padding:0 12px;border-radius:8px}
+  .toc-l a:active{background:var(--bg-subtle)}
+}
+/* Lề trái hẹp: nút chỉ ghi số mục */
+@media (min-width:901px) and (max-width:1425px){.toc-n:not(:empty)+.toc-t{display:none}}

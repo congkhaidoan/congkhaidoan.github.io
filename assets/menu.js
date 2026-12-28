@@ -37,7 +37,8 @@
   var root=document.documentElement,t,te;
   /* Hàng trên cùng (giao diện trái, X phải đúng chỗ nút hamburger) ngang hàng nút hamburger; menu mở lan ra từ tâm nút hamburger */
   function place(){
-    var r=b.getBoundingClientRect();if(r.top<0)r=new DOMRect(r.left,8,r.width,r.height); /* thanh đang trượt vào dở thì lấy vị trí khi đã đứng yên */
+    var q=b.getBoundingClientRect(),w=b.offsetWidth,h=b.offsetHeight,r=new DOMRect(q.left+(q.width-w)/2,q.top+(q.height-h)/2,w,h); /* cỡ thật, không tính lúc nút đang thu nhỏ */
+    if(r.top<0)r=new DOMRect(r.left,8,r.width,r.height); /* thanh đang trượt vào dở thì lấy vị trí khi đã đứng yên */
     var cs=getComputedStyle(m),top=m.querySelector('.mnav-top');
     top.style.marginTop=(r.top+(r.height-44)/2-parseFloat(cs.paddingTop))+'px';
     top.style.marginRight=(innerWidth-r.right-parseFloat(cs.paddingRight))+'px';
@@ -53,6 +54,13 @@
     clearTimeout(te);te=setTimeout(function(){edge.hidden=false},120); /* chờ menu lan qua mép trên rồi mới hiện dải */
     b.setAttribute('aria-expanded','true');
   }
+  /* 28/12 – Xoay máy khi menu đang mở: đặt lại tâm và cỡ nền tròn cho phủ kín màn hình mới, không chạy hiệu ứng */
+  var bg=m.querySelector('.mnav-bg');
+  addEventListener('resize',function(){
+    if(m.hidden||!m.classList.contains('on'))return;
+    bg.style.transition='none';place();void bg.offsetWidth;
+    requestAnimationFrame(function(){bg.style.transition=''});
+  });
   var RM=matchMedia('(prefers-reduced-motion:reduce)');
   /* Đóng: chữ trượt lên và mờ dần (mục dưới đi trước), vạch đứt rút lại, rồi menu thu tròn về nút hamburger */
   function close(back){

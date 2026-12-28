@@ -58,6 +58,23 @@
     a.innerHTML='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2.1 3.2 4.6 3.2 7.5s-1 5.4-3.2 7.5c-2.2-2.1-3.2-4.6-3.2-7.5s1-5.4 3.2-7.5Z"/></svg><b>'+(EN?"EN":"VI")+"</b>";
     return a;
   }
+  /* 28/12: đổi ngôn ngữ thì mở bản kia ở đúng đoạn đang đọc. Hai bản cùng cấu trúc nên nhớ thứ tự khối đang ở đầu màn hình; lệch cấu trúc thì dùng tỉ lệ cuộn */
+  function blocks(){return [].filter.call(document.querySelectorAll("main h1,main h2,main h3,main p,main li,main figure,main img,main hr"),function(n){return !n.closest("[aria-hidden=true]")&&n.offsetHeight>1})}
+  document.addEventListener("click",function(e){
+    var a=e.target.closest&&e.target.closest("a.lang-sw");if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var o={to:a.pathname,r:scrollY/Math.max(1,root.scrollHeight-innerHeight)},b=blocks(),i;
+    if(scrollY<80)return;
+    for(i=b.length-1;i>0;i--)if(b[i].getBoundingClientRect().top<=innerHeight*.3)break;
+    var q=b[i].getBoundingClientRect();o.n=b.length;o.i=i;o.f=(innerHeight*.3-q.top)/q.height;
+    try{sessionStorage.setItem("lang-pos",JSON.stringify(o))}catch(x){}
+  });
+  (function(){
+    var o;try{o=JSON.parse(sessionStorage.getItem("lang-pos"));sessionStorage.removeItem("lang-pos")}catch(x){}
+    if(!o||o.to!==location.pathname)return;
+    var b=blocks(),y=o.r*(root.scrollHeight-innerHeight);
+    if(b.length===o.n){var q=b[o.i].getBoundingClientRect();y=scrollY+q.top+Math.min(o.f,1)*q.height+Math.max(0,o.f-1)*q.height-innerHeight*.3}
+    scrollTo({top:y,behavior:"instant"});
+  })();
   function prefs(mobile){var w=document.createElement("div");w.className="prefs";w.appendChild(make(mobile));if(alt)w.appendChild(lang());return w}
   /* Menu mobile (menu.js) gọi hàm này để đặt nút trong menu toàn màn hình; nếu menu.js chạy trước thì gắn vào chỗ đã chừa sẵn */
   window.mountThemeSeg=function(el){el.appendChild(prefs(true))};

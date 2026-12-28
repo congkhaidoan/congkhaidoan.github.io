@@ -9,7 +9,8 @@
   var root=document.documentElement;
 
   /* Chuyển trang: chỉ ghép ảnh bìa khi ảnh đang nằm trong màn hình, tránh ảnh bay từ ngoài khung vào */
-  function inView(el){var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+  /* 28/12: phải thấy từ 40% ảnh trở lên; cửa sổ thấp thì ảnh bìa trang dự án nằm dưới mép màn hình, bay xuống đó là mất hút (script trong <head> kiểm phía trang mới) */
+  function inView(el){var r=el.getBoundingClientRect();return Math.min(r.bottom,innerHeight)-Math.max(r.top,0)>=r.height*.4}
   /* Safari cũ không cho biết trang sắp mở, nên nhớ thêm link vừa bấm */
   var clicked='';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');clicked=a?a.href:''},true);
   function bare(u){return u?u.split(/[?#]/)[0].replace(/index\.html$/,''):''}
