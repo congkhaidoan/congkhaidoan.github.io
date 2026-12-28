@@ -14,15 +14,37 @@
   var clicked='';document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');clicked=a?a.href:''},true);
   function bare(u){return u?u.split(/[?#]/)[0].replace(/index\.html$/,''):''}
   /* Hướng chuyển trang (mobile.css dùng): menu = từ menu đang mở, same = đổi ngôn ngữ, fwd = vào sâu hơn, back = trở ra, tab = cùng cấp */
+  /* Desktop: đi xuống trong menu thì nội dung trượt lên, đi ngược lên thì nội dung trượt xuống (class vt-up, style.css) */
+  function order(p){p=p.replace(/index\.html$/,'');var a=[].slice.call(document.querySelectorAll('.side .menu ul a'));for(var i=0;i<a.length;i++)if(a[i].pathname.replace(/index\.html$/,'')===p)return i;return -1}
   function level(p){return /\/(du-an|projects)\/|\/cv\.html$/.test(p)?1:0}
   function dir(dest,trav){
     if(root.classList.contains('mnav-open'))return 'menu';
     var here=location.pathname,to;try{to=new URL(dest).pathname}catch(x){return 'tab'}
     if(/^\/en\//.test(here)!==/^\/en\//.test(to))return 'same';
-    var d=level(to)-level(here);return d>0||(!d&&level(to)&&!trav)?'fwd':d<0?'back':'tab';
+    var d=level(to)-level(here);return d>0||(!d&&level(to)&&!trav)?'fwd':d<0?'back':order(to)>-1&&order(to)<order(here)?'up':'tab';
   }
+  /* Desktop: bấm khi hiệu ứng rê chuột còn dang dở thì giữ nguyên đúng hình đang thấy để chụp. Không có bước này Safari chụp lại trạng thái trước lúc rê chuột, trang cũ nháy về rồi mới chuyển */
+  var frozen=[];
+  function freeze(){
+    var run=document.getAnimations?document.getAnimations():[];
+    run.forEach(function(a){
+      var el=a.effect&&a.effect.target;if(!el||a.effect.pseudoElement||!a.commitStyles)return;
+      if(!frozen.some(function(f){return f[0]===el}))frozen.push([el,el.getAttribute('style')]);
+      try{a.commitStyles()}catch(x){}
+    });
+    root.classList.add('vt-still');
+    run.forEach(function(a){try{a.cancel()}catch(x){}});
+  }
+  /* Quay lại trang bằng nút Back: trả kiểu dáng như trước khi giữ hình */
+  function thaw(){frozen.forEach(function(f){if(f[1]===null)f[0].removeAttribute('style');else f[0].setAttribute('style',f[1])});frozen=[]}
   addEventListener('pageswap',function(e){
     if(!e.viewTransition)return;
+    if(DESK.matches){
+      freeze();
+      /* Trang mới so chữ và cỡ khung cột trái với trang cũ (script trong <head>): giống nhau thì trượt tới chỗ mới, khác nhau thì mờ ra rồi mờ vào */
+      var sd={};['display','bio','contact'].forEach(function(k){var n=document.querySelector('.side .profile>.'+k);if(n)sd[k]=[n.textContent,n.offsetWidth,n.offsetHeight]});
+      try{sessionStorage.setItem('vt-side',JSON.stringify(sd))}catch(x){}
+    }
     /* Safari chụp menu ở trạng thái đầu của hiệu ứng đang chạy (chữ vừa mờ lại hiện lên): dừng hiệu ứng ở trạng thái cuối trước khi chụp */
     root.classList.add('vt-still');
     root.classList.remove('vt-plain');
@@ -34,9 +56,17 @@
     /* Trang mới đọc dấu này (script trong <head>) để biết ảnh bìa có bay sang hay không */
     try{sessionStorage.setItem('vt-pair',pair?'1':'0');sessionStorage.setItem('vt-dir',dir(dest,e.activation&&e.activation.navigationType==='traverse'))}catch(x){}
   });
-  addEventListener('pageshow',function(){root.classList.remove('vt-still');document.querySelectorAll('[data-vt-cover]').forEach(function(el){el.style.viewTransitionName=''})});
+  addEventListener('pageshow',function(){thaw();root.classList.remove('vt-still');document.querySelectorAll('[data-vt-cover]').forEach(function(el){el.style.viewTransitionName=''})});
   var COVER={'.home .card[data-p=eb] .cover':1,'.home .card[data-p=bc] .cover':1,'.bc3 .q-cover':1,'.eb .eb-cover img':1};
   Object.keys(COVER).forEach(function(s){var el=document.querySelector(s);if(el)el.setAttribute('data-vt-cover','')});
+
+  /* 28/12 – Bấm tiếp khi hiệu ứng chuyển trang chưa chạy hết: trình duyệt chặn bấm trong lúc đó, nên kết thúc hiệu ứng ngay và chuyển cú bấm cho đúng nút nằm dưới con trỏ */
+  document.addEventListener('click',function(e){
+    var vt=window.vtNow; /* script trong <head> đặt, hết hiệu ứng thì về null */
+    if(!vt||e.target!==root||!e.isTrusted||e.button)return;
+    vt.finished.finally(function(){var n=document.elementFromPoint(e.clientX,e.clientY);n=n&&n.closest('a[href],button');if(n)n.click()});
+    vt.skipTransition();
+  },true);
 
   if(RM.matches)return;
   /* Cửa sổ đang hẹp thì chờ tới lần đầu kéo rộng ≥901px mới dựng phần desktop; thu hẹp lại thì CSS ẩn các phần tử này */
@@ -52,11 +82,15 @@
     chip.innerHTML=(EN?'View project':'Xem dự án')+'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10h13m0 0-5-5m5 5-5 5"/></svg>';
     document.body.appendChild(chip);document.body.classList.add('has-chip');
     var tx=0,ty=0,cx=0,cy=0,raf=0,on=false;
-    function loop(){cx+=(tx-cx)*.22;cy+=(ty-cy)*.22;chip.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
-      if(on||Math.abs(tx-cx)>.3||Math.abs(ty-cy)>.3)raf=requestAnimationFrame(loop);else raf=0}
+    /* Tính theo thời gian thật giữa hai khung hình: màn hình 60Hz và 120Hz trượt cùng một nhịp */
+    var prev=0;
+    function loop(t){var k=1-Math.pow(.78,(prev?Math.min(t-prev,64):16.7)/16.7);prev=t;cx+=(tx-cx)*k;cy+=(ty-cy)*k;chip.style.transform='translate3d('+cx+'px,'+cy+'px,0)';
+      if(on||Math.abs(tx-cx)>.3||Math.abs(ty-cy)>.3)raf=requestAnimationFrame(loop);else raf=prev=0}
     covers.forEach(function(c){
-      c.addEventListener('pointerenter',function(e){if(!DESK.matches)return;tx=cx=e.clientX;ty=cy=e.clientY;on=true;chip.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)});
-      c.addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY});
+      function show(e){if(!DESK.matches)return;tx=cx=e.clientX;ty=cy=e.clientY;on=true;chip.classList.add('on');if(!raf)raf=requestAnimationFrame(loop)}
+      c.addEventListener('pointerenter',show);
+      /* Cuộn trang làm nhãn ẩn đi: nhích chuột trên card là hiện lại, không để mất cả con trỏ lẫn nhãn */
+      c.addEventListener('pointermove',function(e){if(!on)show(e);tx=e.clientX;ty=e.clientY});
       c.addEventListener('pointerleave',function(){on=false;chip.classList.remove('on')});
     });
     addEventListener('scroll',function(){if(on){on=false;chip.classList.remove('on')}},{passive:true});
@@ -66,10 +100,12 @@
   /* 2. Case study: thanh tiến độ đọc trên cùng */
   if(document.querySelector('.q')){
     var bar=document.createElement('div');bar.className='read-prog';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
-    var tick=false;
-    function upd(){tick=false;var h=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')'}
+    var tick=false,h=0;
+    /* Chiều cao trang chỉ đo lại khi trang đổi cỡ, không đo ở từng nhịp cuộn */
+    function size(){h=document.documentElement.scrollHeight-innerHeight;upd()}
+    function upd(){tick=false;bar.style.transform='scaleX('+(h>0?Math.min(1,Math.max(0,scrollY/h)):0)+')'}
     addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
-    addEventListener('resize',upd);upd();
+    addEventListener('resize',size);if('ResizeObserver' in window)new ResizeObserver(size).observe(document.body);size();
   }
 
   /* 3. Thẻ "Dự án tiếp theo": đèn rọi nhẹ theo vị trí chuột */
@@ -87,15 +123,15 @@
     var batch=0,bt;
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);
-      el.style.transitionDelay=(DESK.matches?batch++*70:Math.min(batch++,3)*50)+'ms';clearTimeout(bt);bt=setTimeout(function(){batch=0},60);
+      el.style.transitionDelay=(DESK.matches?Math.min(batch++,4)*60:Math.min(batch++,3)*50)+'ms';clearTimeout(bt);bt=setTimeout(function(){batch=0},60);
       ready(el,function(){
         el.classList.add('in');
         setTimeout(function(){el.classList.remove('mv-rv','in');el.style.transitionDelay=''},1200);
       });
     })},DESK.matches?{threshold:.08,rootMargin:'0px 0px -6% 0px'}:{threshold:0,rootMargin:'0px 0px -3% 0px'});
-    /* Mobile: chờ ảnh tải xong (tối đa 0,6 giây) rồi mới hiện, để ảnh không bật ra sau khung */
+    /* Chờ ảnh tải xong (tối đa 0,6 giây) rồi mới hiện, để ảnh không bật ra sau khung */
     function ready(el,go){
-      var im=!DESK.matches&&el.querySelector('img');if(!im||im.complete){go();return}
+      var im=el.querySelector('img');if(!im||im.complete){go();return}
       var done=false;function once(){if(!done){done=true;go()}}
       im.addEventListener('load',once);im.addEventListener('error',once);setTimeout(once,600);
     }
@@ -162,16 +198,19 @@
   })}
 })();
 
-/* 22/12 – Menu trái desktop: bấm sang trang khác thì mũi tên ở mục cũ rút đi mượt (cùng nhịp lúc xuất hiện) rồi mới chuyển trang */
+/* 22/12 – Menu trái desktop: bấm sang trang khác thì mũi tên ở mục cũ rút đi mượt (cùng nhịp lúc xuất hiện) */
 (function(){
   if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
   var links=[].slice.call(document.querySelectorAll('.side .menu ul a'));if(!links.length)return;
   var orig=links.filter(function(a){return a.getAttribute('aria-current')})[0];
   links.forEach(function(a){a.addEventListener('click',function(e){
     if(!matchMedia('(min-width:901px)').matches||a.getAttribute('aria-current')||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
-    e.preventDefault();
+    /* 28/12 – Đang rê chuột thì mũi tên đã ở đúng mục từ trước: chuyển trang ngay. Chạm (iPad) hoặc bàn phím: chờ một nhịp ngắn cho mũi tên chạy sang */
+    var hov=matchMedia('(hover:hover)').matches&&a.matches(':hover');
     links.forEach(function(l){l.removeAttribute('aria-current')});a.setAttribute('aria-current','page');
-    setTimeout(function(){location.href=a.href},200);
+    if(hov)return;
+    e.preventDefault();
+    setTimeout(function(){location.href=a.href},120);
   })});
   /* Quay lại bằng nút Back (bfcache): trả menu về đúng trang hiện tại */
   addEventListener('pageshow',function(){links.forEach(function(l){l.removeAttribute('aria-current')});if(orig)orig.setAttribute('aria-current','page')});
@@ -182,7 +221,7 @@
 (function(){
   if(!window.fetch||!window.DOMParser||(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType))))return;
   /* Mobile chỉ tải ảnh thật sự nằm ở màn đầu: ảnh bìa trang dự án nằm dưới phần chữ nên bỏ qua, đỡ tốn dữ liệu */
-  var DESK=matchMedia('(min-width:901px)').matches;
+  var DESK=matchMedia('(min-width:901px)').matches,TOUCH=matchMedia('(hover:none)').matches;
   var keep=[]; /* giữ ảnh trong bộ nhớ để không phải giải nén lại */
   function warm(url){
     return fetch(url,{credentials:'same-origin'}).then(function(r){return r.ok?r.text():''}).then(function(h){
@@ -195,12 +234,12 @@
         function abs(u){return new URL(u,url).href}
         if(s.getAttribute('srcset'))im.srcset=s.getAttribute('srcset').split(',').map(function(x){x=x.trim().split(/\s+/);return abs(x[0])+' '+x[1]}).join(', ');
         im.src=abs(s.getAttribute('src'));keep.push(im);
-        return DESK&&im.decode?im.decode().catch(function(){}):0; /* mobile: chỉ tải về, không giải nén sẵn (tốn máy, dễ khựng) */
+        return DESK&&!TOUCH&&im.decode?im.decode().catch(function(){}):0; /* mobile, iPad: chỉ tải về, không giải nén sẵn (tốn máy, dễ khựng) */
       }));
     }).catch(function(){});
   }
-  /* Mobile: đang chạm, cuộn hoặc mở menu thì chờ tay nghỉ 1,2 giây mới tải tiếp, không chen vào hiệu ứng đang chạy */
-  var busy=0;if(!DESK)['touchstart','click','scroll'].forEach(function(n){addEventListener(n,function(){busy=Date.now()},{passive:true,capture:true})});
+  /* Đang chạm, cuộn hoặc mở menu thì chờ tay nghỉ 1,2 giây mới tải tiếp, không chen vào hiệu ứng đang chạy */
+  var busy=0;['touchstart','click','scroll'].forEach(function(n){addEventListener(n,function(){busy=Date.now()},{passive:true,capture:true})});
   function quiet(){return new Promise(function(r){(function c(){var w=busy+1200-Date.now();if(w>0)setTimeout(c,w);else r()})()})}
   function go(){
     var seen={},q=Promise.resolve();seen[location.pathname.replace(/index\.html$/,'')]=1;
