@@ -17,10 +17,14 @@
   }
   function close(l){
     document.removeEventListener("keydown",onKey);lock(false);
-    var im=l.querySelector("img"),src=last&&last.querySelector("img"),t=src&&anim()?flip(im,src):null;
+    var im=l.querySelector("img"),src=last&&last.querySelector("img"),now="none",t=null;
+    if(src&&anim()){
+      /* Đóng khi ảnh còn đang bay ra: bay về từ đúng chỗ đang đứng, không giật về giữa màn hình trước */
+      now=getComputedStyle(im).transform;im.getAnimations().forEach(function(a){a.cancel()});t=flip(im,src);
+    }
     if(t){
       l.classList.add("lb-pre");l.style.overflow="hidden";
-      var a=im.animate([{transform:"none"},{transform:t}],{duration:420,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"});
+      var a=im.animate([{transform:now},{transform:t}],{duration:420,easing:"cubic-bezier(.65,0,.35,1)",fill:"forwards"});
       a.onfinish=function(){l.remove()};
     }else l.remove();
     if(last)last.focus({preventScroll:true});
