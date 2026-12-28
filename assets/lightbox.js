@@ -4,6 +4,8 @@
   /* Bản tiếng Anh (trang có <html lang="en">, thư mục en/): đổi chữ do JS tạo ra */
   var EN=document.documentElement.lang==="en";
   var last,RM=matchMedia("(prefers-reduced-motion:reduce)");
+  /* [data-zoom] đặt ở khung bọc ảnh (Electric Bird) hoặc ở chính ảnh (BlueChain) */
+  function pic(w){return w.matches("img")?w:w.querySelector("img")}
   function anim(){return !RM.matches&&!!Element.prototype.animate}
   /* Tính transform đưa ảnh lớn về đúng khung ảnh gốc */
   function flip(im,from){
@@ -17,7 +19,7 @@
   }
   function close(l){
     document.removeEventListener("keydown",onKey);lock(false);
-    var im=l.querySelector("img"),src=last&&last.querySelector("img"),now="none",t=null;
+    var im=l.querySelector("img"),src=last&&pic(last),now="none",t=null;
     if(src&&anim()){
       /* Đóng khi ảnh còn đang bay ra: bay về từ đúng chỗ đang đứng, không giật về giữa màn hình trước */
       now=getComputedStyle(im).transform;im.getAnimations().forEach(function(a){a.cancel()});t=flip(im,src);
@@ -32,7 +34,7 @@
   function onKey(e){if(e.key==="Escape"){var l=document.querySelector(".lb");if(l)close(l)}
     else if(e.key==="Tab"){var x=document.querySelector(".lb-x");if(x){e.preventDefault();x.focus()}}} /* giữ focus trong khung ảnh */
   function open(w){
-    var src=w.querySelector("img");if(!src)return;last=w;
+    var src=pic(w);if(!src)return;last=w;
     var l=document.createElement("div");l.className="lb";l.setAttribute("role","dialog");l.setAttribute("aria-modal","true");l.setAttribute("aria-label",EN?"Zoomed image":"Ảnh phóng to");
     var im=new Image();im.src=src.currentSrc||src.src;
     /* Bề rộng thật của bản ảnh lớn nhất: naturalWidth của ảnh có srcset chỉ trả về bề rộng đang hiển thị, dùng nó thì ảnh không to lên */
@@ -57,7 +59,7 @@
     document.addEventListener("keydown",onKey);
   }
   document.querySelectorAll("[data-zoom]").forEach(function(w){
-    w.tabIndex=0;w.setAttribute("role","button");w.setAttribute("aria-label",EN?"Zoom image":"Phóng to ảnh");
+    w.tabIndex=0;w.setAttribute("role","button");w.setAttribute("aria-label",(EN?"Zoom image":"Phóng to ảnh")+(w.alt?": "+w.alt:""));
     w.addEventListener("click",function(){open(w)});
     w.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(w)}});
   });

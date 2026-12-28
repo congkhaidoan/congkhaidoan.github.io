@@ -13,7 +13,7 @@ Tài nguyên:
 
 - `assets/style.css`: toàn bộ giao diện (token CSS khai báo ở `:root` đầu file)
 - `assets/mobile.css`: chỉnh riêng cho màn hình ≤ 900px, nạp sau `style.css`
-- `assets/menu.js`: menu hamburger trên mobile | `assets/case-nav.js`: nút "Work" cố định khi cuộn ở trang dự án
+- `assets/menu.js`: menu hamburger trên mobile | `assets/case-nav.js`: nút "Work" cố định khi cuộn ở trang dự án, mục lục đi theo khi đọc, lớp phủ khung demo
 - `assets/img/`: ảnh webp; ảnh `*-600w.webp`, `*-960w.webp` là bản nhỏ cho `srcset`
 
 Xem tại https://congkhaidoan.github.io

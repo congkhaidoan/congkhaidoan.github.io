@@ -253,3 +253,11 @@ html.theme-anim .mnav .seg-thumb{transition:transform .4s cubic-bezier(.16,1,.3,
   .eb-steps{align-items:stretch}
   .eb .z-next{min-height:220px}
 }
+
+/* 28/12 – Mục lục khi đọc trang dự án: nút nằm giữa thanh trên cùng */
+@media (max-width:900px){
+  .toc{position:relative;min-width:0;transform:translateY(-4px)}
+  .toc-b{height:44px;max-width:100%}
+  .toc-t{overflow:hidden;text-overflow:ellipsis}
+  .toc-l{left:50%;top:52px;width:min(280px,calc(100vw - 32px));margin-left:max(-140px,calc(16px - 50vw))}
+}
